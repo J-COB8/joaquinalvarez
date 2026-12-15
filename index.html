@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Joaquín Álvarez Mercado</title>
-<meta name="description" content="Hago cosas. Algunas funcionan. Un movimiento ambiental en Ciudad Acuña, una serie que explica negocios, páginas web, una carpeta que se abre plana y una app para iOS." data-en-content="I make things. Some of them work. An environmental movement in Ciudad Acuña, a series that explains businesses, websites, a binder that opens flat and an iOS app." />
+<meta name="description" content="Hago cosas. Algunas funcionan. Empresas entre India, China y México, un movimiento ambiental en Ciudad Acuña, una serie que explica negocios y páginas web." data-en-content="I make things. Some of them work. Ventures between India, China and Mexico, an environmental movement in Ciudad Acuña, a series that explains businesses and websites." />
 <meta name="theme-color" content="#ffffff" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -408,6 +408,16 @@ html[lang="en"] q{ quotes:"“" "”"; }
 .links{ display:flex; flex-wrap:wrap; gap:0 22px; margin-top:16px; }
 .links a{ display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
 /* colaboraciones: un enlace a contacto, con un punto verde de "abierto" */
+/* Empresas: una tarjeta por proyecto, con su estado */
+.empresas-lista{ list-style:none; display:grid; gap:14px; }
+.empresa{ border:1px solid var(--line); border-radius:12px; padding:18px 20px; background:var(--paper); box-shadow:var(--sh-print); }
+.empresa-top{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; }
+.empresa-nombre{ font-size:clamp(20px, 1.8vw, 24px); font-weight:800; font-stretch:115%; letter-spacing:-.02em; line-height:1.15; }
+.empresa-rol{ color:var(--graphite); font-size:14px; }
+.empresa p{ margin-top:8px; line-height:1.45; }
+.empresa-estado{ display:inline-block; margin-top:12px; font-size:13px; font-weight:650; padding:2px 8px; background:var(--yellow); border-radius:4px; }
+.empresa a{ font-weight:650; }
+@media (min-width:900px){ .empresas-lista{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; } }
 .colabora{ display:inline-flex; align-items:center; gap:10px; min-height:44px; margin-top:6px; font-weight:650; }
 .colabora::before{ content:""; width:9px; height:9px; border-radius:50%; background:#22a55b; box-shadow:0 0 0 4px rgba(34,165,91,.18); }
 .fuerte{ font-weight:750; }
@@ -812,7 +822,7 @@ html[lang="en"] q{ quotes:"“" "”"; }
 <div class="intro" data-intro>
 <section class="hero" id="mesa" aria-labelledby="hero-t">
   <h1 class="hero-title" id="hero-t" data-l1="Hago cosas." data-l2="Algunas funcionan."><span class="t-bandas" aria-hidden="true"></span><span class="t-frente"><span class="t-l" data-en="I make things.">Hago cosas.</span> <span class="t-l" data-en="Some of them work.">Algunas funcionan.</span></span></h1>
-  <p class="hero-sub" data-en-html="I'm Joaquín Álvarez Mercado, from Mexico. What you see here is what I have created: an &lt;a class=&quot;clave&quot; href=&quot;#acuna&quot;&gt;environmental movement&lt;/a&gt;, &lt;a class=&quot;clave&quot; href=&quot;#hdn&quot;&gt;videos about business&lt;/a&gt; and &lt;a class=&quot;clave&quot; href=&quot;#web&quot;&gt;websites&lt;/a&gt;.">Soy Joaquín Álvarez Mercado, de México. Lo que ves aquí es lo que he creado: un <a class="clave" href="#acuna">movimiento ambiental</a>, <a class="clave" href="#hdn">videos sobre negocios</a> y <a class="clave" href="#web">páginas web</a>.</p>
+  <p class="hero-sub" data-en-html="I'm Joaquín Álvarez Mercado, from Mexico. I study business at TETR, rotating between India, Dubai and Shanghai, and I build &lt;a class=&quot;clave&quot; href=&quot;#empresas&quot;&gt;companies&lt;/a&gt; along the way. Before that: an &lt;a class=&quot;clave&quot; href=&quot;#acuna&quot;&gt;environmental movement&lt;/a&gt;, &lt;a class=&quot;clave&quot; href=&quot;#hdn&quot;&gt;videos about business&lt;/a&gt; and &lt;a class=&quot;clave&quot; href=&quot;#web&quot;&gt;websites&lt;/a&gt;.">Soy Joaquín Álvarez Mercado, de México. Estudio negocios en TETR, rotando entre India, Dubái y Shanghái, y construyo <a class="clave" href="#empresas">empresas</a> en el camino. Antes: un <a class="clave" href="#acuna">movimiento ambiental</a>, <a class="clave" href="#hdn">videos sobre negocios</a> y <a class="clave" href="#web">páginas web</a>.</p>
 
   <div class="mesa" data-mesa>
     <p class="hint" data-en="Go ahead, move things around.">Puedes mover las cosas.</p>
@@ -855,6 +865,7 @@ html[lang="en"] q{ quotes:"“" "”"; }
   </div>
 
   <ul class="indice" aria-label="Lo que he hecho" data-en-aria-label="What I've made">
+    <li><a href="#empresas"><img class="ic-foto" src="assets/img/ahora-build-400.webp" width="400" height="533" alt="" loading="lazy" /><span><b data-en="What I'm building now">Lo que construyo ahora</b><small data-en="Berri, Pee Safe México, ScaNxt México and Hachi">Berri, Pee Safe México, ScaNxt México y Hachi</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
     <li><a href="#acuna"><img src="assets/img/acuna-280.webp" width="280" height="356" alt="" /><span><b>Acuña Sin Huella</b><small data-en="An environmental movement I co-founded">Movimiento ambiental que cofundé</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
     <li><a href="#hdn"><img class="ic-foto" src="assets/img/abre-trisol-360.webp" width="360" height="640" alt="" loading="lazy" /><span><b>Hablemos de Negocios</b><small data-en="Videos about real businesses, 1.4M views">Videos sobre negocios reales, 1.4 M de vistas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
     <li><a href="#web"><img src="assets/img/indice-web.webp" width="88" height="88" alt="" loading="lazy" /><span><b data-en="Websites">Páginas web</b><small data-en="Web design, from this page to Berri">Diseño web, de esta página a Berri</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
@@ -862,6 +873,49 @@ html[lang="en"] q{ quotes:"“" "”"; }
   <p class="cue-intro" aria-hidden="true"><span data-en="Scroll">Desliza</span><i></i></p>
 </section>
 </div>
+
+<!-- ===================== EMPRESAS ===================== -->
+<!-- Lo que construyo ahora: cambia el estado de cada tarjeta cuando avance -->
+<section class="proj empresas" id="empresas" aria-labelledby="empresas-t">
+  <div class="wrap proj-grid">
+    <div class="proj-head">
+      <p class="cinta-sec" data-etiqueta><span data-en="Ventures">Empresas</span></p>
+      <h2 class="proj-name" id="empresas-t" data-en="What I'm building now">Lo que construyo ahora</h2>
+      <p class="proj-what" data-en="Real projects with real partners, while I study.">Proyectos reales, con socios reales, mientras estudio.</p>
+    </div>
+    <div class="proj-media">
+      <ul class="empresas-lista">
+        <li class="empresa">
+          <div class="empresa-top"><b class="empresa-nombre">Berri.co</b><span class="empresa-rol" data-en="Co-founder · Logistics &amp; Digital Lead">Cofundador · Líder de logística y digital</span></div>
+          <p data-en="Whole raspberries dipped in chocolate, made to order in Gurugram and delivered across Delhi NCR. I built the online store, the ordering system, the ERP and the WhatsApp and Instagram bots.">Frambuesas enteras bañadas en chocolate, hechas al momento en Gurugram y entregadas en Delhi NCR. Construí la tienda en línea, el sistema de pedidos, el ERP y los bots de WhatsApp e Instagram.</p>
+          <span class="empresa-estado" data-en="Selling">Vendiendo</span>
+        </li>
+        <li class="empresa">
+          <div class="empresa-top"><b class="empresa-nombre">Pee Safe → México</b><span class="empresa-rol" data-en="Founder">Fundador</span></div>
+          <p data-en="Bringing Pee Safe's toilet seat sanitizer, an Indian brand, to Mexico: a first order of about 2,340 units in negotiation, plus import, customs and COFEPRIS registration.">Estoy trayendo a México el sanitizante para asiento de baño de Pee Safe, marca de India: un primer pedido de unas 2,340 unidades en negociación, más importación, aduana y registro ante COFEPRIS.</p>
+          <span class="empresa-estado" data-en="In progress">En proceso</span>
+        </li>
+        <li class="empresa">
+          <div class="empresa-top"><b class="empresa-nombre">ScaNxt → México</b><span class="empresa-rol" data-en="With Emiliano">Con Emiliano</span></div>
+          <p data-en="Exploring how to bring ScaNxt's IoT farm sensors, from an Indian precision-agriculture company, to Mexico's Bajío region.">Explorando llevar al Bajío los sensores agrícolas IoT de ScaNxt, una empresa india de agricultura de precisión.</p>
+          <span class="empresa-estado" data-en="Exploring">Explorando</span>
+        </li>
+        <li class="empresa">
+          <div class="empresa-top"><b class="empresa-nombre">Hachi</b><span class="empresa-rol" data-en="With Franco, Tiago and Lázaro">Con Franco, Tiago y Lázaro</span></div>
+          <p data-en="A dog collar we'll launch on Kickstarter from China.">Un collar para perro que vamos a lanzar en Kickstarter desde China.</p>
+          <span class="empresa-estado" data-en="Just starting">Empezando</span>
+        </li>
+      </ul>
+    </div>
+    <div class="proj-rest">
+      <ul class="hechos">
+        <li data-en-html="For Berri I also made 4 short videos: &lt;b&gt;30K+&lt;/b&gt; organic views.">Para Berri también hice 4 videos cortos: más de <b>30K</b> vistas orgánicas.</li>
+        <li data-en="I study at TETR College of Business, one term in each country: India, Dubai and Shanghai.">Estudio en TETR College of Business, un semestre en cada país: India, Dubái y Shanghái.</li>
+      </ul>
+      <p class="links"><a href="https://berri.co.in" target="_blank" rel="noopener" data-en="Visit Berri">Ver Berri</a></p>
+    </div>
+  </div>
+</section>
 
 <!-- ===================== ACUÑA SIN HUELLA ===================== -->
 <section class="proj acuna" id="acuna" aria-labelledby="acuna-t">
@@ -883,7 +937,7 @@ html[lang="en"] q{ quotes:"“" "”"; }
         </figure>
         <figure class="foto foto--alta foto--arboles">
           <span class="marco"><img data-diferir fetchpriority="low" data-src="assets/img/acuna-arboles-320.webp" data-srcset="assets/img/acuna-arboles-320.webp 320w, assets/img/acuna-arboles-500.webp 500w" sizes="(min-width:900px) 15vw, 54vw" width="320" height="427" loading="lazy" decoding="async" alt="Los árboles del canje, todavía en sus bolsas de vivero, listos para plantarse en el campus." data-en-alt="The trees from the trade, still in their nursery bags, ready to be planted on campus." /></span>
-          <figcaption data-en="The 13 trees">Los 13 árboles</figcaption>
+          <figcaption data-en="The 14 trees">Los 14 árboles</figcaption>
         </figure>
         <figure class="foto foto--alta foto--letrero">
           <span class="marco"><img data-diferir fetchpriority="low" data-src="assets/img/acuna-letrero-320.webp" data-srcset="assets/img/acuna-letrero-320.webp 320w, assets/img/acuna-letrero-500.webp 500w" sizes="(min-width:900px) 15vw, 54vw" width="320" height="427" loading="lazy" decoding="async" alt="Joaquín sostiene un letrero pintado a mano que dice «No tirar basura en este lugar», frente a bolsas de basura." data-en-alt="Joaquín holds a hand-painted sign that reads “No tirar basura en este lugar” (Don't dump trash here), in front of trash bags." /></span>
@@ -893,9 +947,10 @@ html[lang="en"] q{ quotes:"“" "”"; }
     </div>
     <div class="proj-rest">
       <ul class="hechos">
-        <li data-en-html="&lt;b&gt;50+&lt;/b&gt; volunteers and &lt;b&gt;44+&lt;/b&gt; bags of trash across two clean-up drives.">Más de <b>50</b> voluntarios y más de <b>44</b> bolsas de basura en dos jornadas de limpieza.</li>
-        <li data-en-html="&lt;b&gt;1,300&lt;/b&gt; plastic bottles traded for &lt;b&gt;13&lt;/b&gt; trees planted on campus, with the city's Ecology Department.">Cambiamos <b>1,300</b> botellas de plástico por <b>13</b> árboles plantados en el campus, con el Departamento de Ecología del municipio.</li>
+        <li data-en-html="&lt;b&gt;100&lt;/b&gt; and &lt;b&gt;160&lt;/b&gt; volunteers across two clean-up drives, with about &lt;b&gt;60&lt;/b&gt; bags of trash.">Dos jornadas de limpieza con <b>100</b> y <b>160</b> voluntarios, y unas <b>60</b> bolsas de basura.</li>
+        <li data-en-html="&lt;b&gt;1,400&lt;/b&gt; plastic bottles traded for &lt;b&gt;14&lt;/b&gt; trees planted on campus, with the city's Ecology Department.">Cambiamos <b>1,400</b> botellas de plástico por <b>14</b> árboles plantados en el campus, con el Departamento de Ecología del municipio.</li>
         <li data-en-html="Talks on saving water at &lt;b&gt;3&lt;/b&gt; middle schools, together with the Museo del Agua.">Pláticas sobre el cuidado del agua en <b>3</b> secundarias, junto con el Museo del Agua.</li>
+        <li data-en="In 2024–2025 I was also an elected student representative on the University Council of UAdeC.">En 2024–2025 también fui representante estudiantil electo en el Consejo Universitario de la UAdeC.</li>
       </ul>
       <p class="links"><a href="https://www.instagram.com/acuna.sin.huella/" target="_blank" rel="noopener" data-en="Acuña Sin Huella on Instagram">Acuña Sin Huella en Instagram</a></p>
     </div>
@@ -970,20 +1025,6 @@ html[lang="en"] q{ quotes:"“" "”"; }
             </a>
           </li>
           <li>
-            <a class="sitio" href="https://foliomx.vercel.app" target="_blank" rel="noopener">
-              <span class="navegador"><span class="barra" aria-hidden="true"><i></i><i></i><i></i><span>foliomx.vercel.app</span></span><img data-diferir data-src="assets/img/sitio-folio-720.webp" data-srcset="assets/img/sitio-folio-720.webp 720w, assets/img/sitio-folio-1080.webp 1080w" sizes="(min-width:900px) 22vw, 78vw" width="720" height="450" loading="lazy" decoding="async" fetchpriority="low" alt="Página de FOLIO: el render del mecanismo y la etiqueta «Prototipo 1, en desarrollo»." data-en-alt="FOLIO's website: the render of the mechanism and the “Prototype 1, in development” tag." /></span>
-              <b>FOLIO</b>
-              <small data-en="The prototype, with a waitlist">El prototipo, con lista de espera</small>
-            </a>
-          </li>
-          <li id="sitio-paratu">
-            <a class="sitio" href="https://j-cob8.github.io/App-FLINT-support/" target="_blank" rel="noopener">
-              <span class="navegador"><span class="barra" aria-hidden="true"><i></i><i></i><i></i><span>j-cob8.github.io</span></span><img data-diferir data-src="assets/img/sitio-paratu-720.webp" data-srcset="assets/img/sitio-paratu-720.webp 720w, assets/img/sitio-paratu-1080.webp 1080w" sizes="(min-width:900px) 22vw, 78vw" width="720" height="450" loading="lazy" decoding="async" fetchpriority="low" alt="Página de Paratu: descarga en la App Store, política de privacidad y soporte." data-en-alt="Paratu's website: App Store download, privacy policy and support." /></span>
-              <b>Paratu</b>
-              <small data-en="The app's download, privacy and support page">Descarga, privacidad y soporte de la app</small>
-            </a>
-          </li>
-          <li>
             <a class="sitio" href="#mesa">
               <span class="navegador"><span class="barra" aria-hidden="true"><i></i><i></i><i></i><span>joaquinalvarezmercado.vercel.app</span></span><img data-diferir data-src="assets/img/sitio-portafolio-720.webp" data-srcset="assets/img/sitio-portafolio-720.webp 720w, assets/img/sitio-portafolio-1080.webp 1080w" sizes="(min-width:900px) 22vw, 78vw" width="720" height="450" loading="lazy" decoding="async" fetchpriority="low" alt="Esta misma página: el inicio con la mesa de objetos." data-en-alt="This very page: the start, with the table of objects." /></span>
               <b>Esta página</b>
@@ -996,7 +1037,6 @@ html[lang="en"] q{ quotes:"“" "”"; }
       <ul class="hechos">
         <li data-en="My approach: design and user experience first.">Mi enfoque: primero el diseño y la experiencia de usuario.</li>
         <li data-en="All of them work just as well on a phone as on a computer.">Todas funcionan igual de bien en el teléfono que en la computadora.</li>
-        <li data-en-html="I've also designed the user experience of &lt;button type=&quot;button&quot; class=&quot;resalta&quot; data-resalta aria-controls=&quot;sitio-paratu&quot; aria-pressed=&quot;false&quot;&gt;apps&lt;/button&gt;.">También he diseñado la experiencia de usuario de <button type="button" class="resalta" data-resalta aria-controls="sitio-paratu" aria-pressed="false">aplicaciones</button>.</li>
       </ul>
     </div>
   </div>
@@ -1013,9 +1053,9 @@ html[lang="en"] q{ quotes:"“" "”"; }
       <div class="nota">
         <h2 class="nota-t" id="ahora-t"><span data-en="Now" data-etiqueta>Ahora</span><svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5c18-3.2 44-5 70-4.2 16 .5 30 1.6 46 3.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></h2>
         <ul>
-          <li data-en="Studying at TETR College in India.">Estudiando en TETR College, en India.</li>
+          <li data-en="Studying at TETR College: India now, Shanghai from January.">Estudiando en TETR College: India ahora, Shanghái desde enero.</li>
+          <li data-en="Building Berri, Pee Safe México, ScaNxt México and Hachi.">Construyendo Berri, Pee Safe México, ScaNxt México y Hachi.</li>
           <li data-en="Making content about business and school.">Haciendo contenido sobre negocios y la escuela.</li>
-          <li data-en="Launching a business here and there.">Lanzando algún negocio por aquí y por allá.</li>
         </ul>
       </div>
     </div>
