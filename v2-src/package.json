@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --minify --format=esm --target=es2020 --outfile=../v2/app.js",
-    "dev": "esbuild src/main.js --bundle --sourcemap=inline --format=esm --target=es2020 --outfile=../v2/app.js --watch"
+    "build": "esbuild app=src/main.js inicio=src/inicio.js --bundle --minify --format=esm --target=es2020 --outdir=../v2",
+    "dev": "esbuild app=src/main.js inicio=src/inicio.js --bundle --sourcemap=inline --format=esm --target=es2020 --outdir=../v2 --watch"
   },
   "dependencies": {
     "esbuild": "^0.28.2",

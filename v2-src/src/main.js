@@ -26,7 +26,7 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let gl = !quieto && !new URLSearchParams(location.search).has('simple');
 if (gl) { try { const c = document.createElement('canvas').getContext('webgl2'); gl = !!c; c?.getExtension('WEBGL_lose_context')?.loseContext(); } catch { gl = false; } }
 
-if (!gl) { raiz.classList.add('simple'); ponerIdioma(guardado === 'en' ? 'en' : 'es'); } else iniciar().catch((e) => { console.error(e); raiz.classList.remove('gl'); raiz.classList.add('simple'); });
+if (!gl) { raiz.classList.remove('gl'); raiz.classList.add('simple'); ponerIdioma(guardado === 'en' ? 'en' : 'es'); } else iniciar().catch((e) => { console.error(e); raiz.classList.remove('gl'); raiz.classList.add('simple'); });
 
 async function iniciar() {
   raiz.classList.add('gl');
@@ -83,12 +83,12 @@ async function iniciar() {
 
   // ---------- Scroll ----------
   let W, H, HT; const medir = () => { W = innerWidth; H = innerHeight; HT = secciones[0].offsetHeight / LARGOS[0]; P.medir(W, H); cam.aspect = W / H; };
-  const lenis = new Lenis({ lerp: .085, wheelMultiplier: .9, syncTouch: false, anchors: false });
-  medir(); let ancho = W; addEventListener('resize', () => { if (movil && innerWidth === ancho && Math.abs(innerHeight - H) < 160) return; ancho = innerWidth; medir(); lenis.resize(); });
-  const ir = (T, o = {}) => lenis.scrollTo(T * HT, { duration: 1.8, ...o });
+  let lenis; // nace al final: mientras carga, el scroll de la toma es el nativo
+  medir(); let ancho = W; addEventListener('resize', () => { if (movil && innerWidth === ancho && Math.abs(innerHeight - H) < 160) return; ancho = innerWidth; medir(); lenis?.resize(); });
+  const ir = (T, o = {}) => lenis?.scrollTo(T * HT, { duration: 1.8, ...o });
   const DESTINO = [0, 3.0, 7.95, 14.35, 18.2, 23.7, 29.0, 37.6];
-  $$('[data-ir]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const c = +a.dataset.ir; ir(DESTINO[c], { duration: 2.2 }); history.replaceState(null, '', c ? `#cap-${c}` : location.pathname); }));
-  document.addEventListener('focusin', (e) => { const x = textos.find((t) => t.e.contains(e.target)); if (x && e.target.matches(':focus-visible')) { const T = lenis.scroll / HT; if (T < x.a + .45 || T > x.b) ir(Math.min(x.a + .55, TOTAL - 1), { immediate: true }); } });
+  $$('[data-ir]').forEach((a) => a.addEventListener('click', (e) => { if (!lenis) return; e.preventDefault(); const c = +a.dataset.ir; ir(DESTINO[c], { duration: 2.2 }); history.replaceState(null, '', c ? `#cap-${c}` : location.pathname); }));
+  document.addEventListener('focusin', (e) => { const x = textos.find((t) => t.e.contains(e.target)); if (lenis && x && e.target.matches(':focus-visible')) { const T = lenis.scroll / HT; if (T < x.a + .45 || T > x.b) ir(Math.min(x.a + .55, TOTAL - 1), { immediate: true }); } });
 
   const raton = { x: 0, y: 0, sx: 0, sy: 0 }; addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { raton.x = e.clientX / W * 2 - 1; raton.y = e.clientY / H * 2 - 1; } }, { passive: true });
   const son = new Sonido(), bs = $('[data-sonido]'); bs.addEventListener('click', () => { const on = son.alternar(); bs.setAttribute('aria-pressed', on); });
@@ -147,15 +147,18 @@ async function iniciar() {
   fotos.hojas.forEach((h) => { const q = h.material.uniforms.m.value; if (!q.isVideoTexture) P.r.initTexture(q); });
 
   let T0 = performance.now(), lento = 0, n = 0; const ini = T0; let listoIntro = false;
+  // los capítulos aparecen hasta ahora; al recargar se vuelve a donde se estaba
+  raiz.classList.add('lista'); medir(); lenis = new Lenis({ lerp: .085, wheelMultiplier: .9, syncTouch: false, anchors: false });
+  const tipo = performance.getEntriesByType('navigation')[0]?.type; let previo = 0; try { previo = +sessionStorage.getItem('v2-T') || 0; } catch {} if ((tipo === 'reload' || tipo === 'back_forward') && previo > 2.3 && !location.hash) lenis.scrollTo(previo * HT, { immediate: true, force: true });
+  addEventListener('pagehide', () => { try { sessionStorage.setItem('v2-T', lenis.scroll / HT); } catch {} });
   const h = /^#cap-([1-7])$/.exec(location.hash); if (h) lenis.scrollTo(DESTINO[+h[1]] * HT, { immediate: true, force: true });
-  raiz.classList.add('lista');
   function bucle(ahora) {
     if (!bucle.off) requestAnimationFrame(bucle);
     if (document.hidden) { T0 = ahora; return; }
     const dt = Math.min(100, ahora - T0); T0 = ahora; lenis.raf(ahora);
     const t = (ahora - ini) / 1000, T = lenis.scroll / HT; intro = clamp((t - .25) / 1.25); if (intro === 1 && !listoIntro) { listoIntro = true; raiz.classList.add('abierta'); }
     vel += ((T - tAnt) / dt * 16 * 9 - vel) * .12; tAnt = T;
-    cuadro(T, t); moverTextos(T); son.mover(T, marco(T), vel);
+    if (T > 2.15 || !window.__toma?.activa) cuadro(T, t); moverTextos(T); son.mover(T, marco(T), vel);
     // si el equipo no puede, baja resolución poco a poco; nunca se traba
     if (t > 4 && ++n > 40) { lento += ((dt > 22 ? 1 : 0) - lento) * .04; if (lento > .55 && P.escala > .5) { P.escala = Math.max(.5, P.escala - .12); P.medir(W, H); lento = 0; n = 0; } }
     M.dt = dt; M.T = T;

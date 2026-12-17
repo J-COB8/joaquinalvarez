@@ -6,10 +6,13 @@
 <title>Joaquín Álvarez Mercado: la historia en 7 capítulos</title>
 <meta name="robots" content="noindex, nofollow" />
 <meta name="description" content="Hago cosas. Algunas funcionan. La historia corta de cómo llegué aquí, contada por una caja de cartón." />
-<meta name="theme-color" content="#fccb04" />
+<meta name="theme-color" content="#ffe326" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="modulepreload" href="/v2/app.js" />
+<link rel="preload" as="image" href="/v2/inicio/r/000.webp" media="(max-aspect-ratio:58/100)" fetchpriority="high" />
+<link rel="preload" as="image" href="/v2/inicio/t/000.webp" media="(min-aspect-ratio:58/100) and (max-aspect-ratio:110/100)" fetchpriority="high" />
+<link rel="preload" as="image" href="/v2/inicio/p/000.webp" media="(min-aspect-ratio:110/100)" fetchpriority="high" />
+<link rel="modulepreload" href="/v2/inicio.js" />
 <!-- La caja. Código fuente en /v2-src (npm run build genera /v2/app.js).
      Rutas absolutas a propósito: la página vive en /v2 sin diagonal final. -->
 <style>
@@ -55,13 +58,18 @@ h1,h2,.g{ font-weight:700; font-stretch:108%; font-size:clamp(40px,5.1vw,104px);
 .datos{ display:flex; gap:34px; margin-top:1.4em; } .datos b{ display:block; font-size:2.3em; line-height:1; letter-spacing:-.04em; font-weight:750; } .datos span{ font-size:.88em; font-weight:500; display:block; max-width:15ch; margin-top:.35em; }
 .gl figure{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 
-/* Carga: se estira la cinta, se despega y cae la caja */
-.carga{ position:fixed; z-index:20; inset:0; background:var(--amarillo); display:none; place-items:center; transition:opacity .45s .1s, visibility 0s .6s; } .gl .carga{ display:grid; }
-.carga div{ width:min(62vw,620px); } .carga i{ display:block; height:34px; background:var(--cinta) url(/assets/img/cinta-textura.webp) 0 50%/auto 150%; transform:scaleX(0); transform-origin:0 50%; transition:transform .3s; } .carga span{ display:block; margin-top:12px; font-weight:600; font-variant-numeric:tabular-nums; color:var(--tinta); }
-.lista .carga{ opacity:0; visibility:hidden; pointer-events:none; }
+/* El inicio: la toma de Cycles va encima del lienzo 3D y se disuelve en el corte al capítulo 1 */
+#toma{ position:fixed; z-index:1; inset:0 0 auto; height:calc(var(--vh)*100); background:#ffe326; } #toma img,#toma canvas{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.gl:not(.lista) section:not(#inicio){ display:none; } .gl #inicio{ height:calc(var(--vh)*250); } .gl:not(.lista) main{ padding-bottom:calc(var(--vh)*80); }
+.gl #inicio .abajo{ bottom:auto; top:calc(var(--vh)*21); } .gl #inicio .derab{ left:var(--m); right:auto; bottom:auto; top:calc(var(--vh)*21 + clamp(40px,4.2vw,74px)); text-align:left; max-width:30ch; } .gl #inicio .derab p{ margin-left:0; }
+@media (min-aspect-ratio:16/10){ #toma img,#toma canvas{ object-position:50% 57%; } } @media (min-aspect-ratio:75/100) and (max-aspect-ratio:110/100){ #toma img,#toma canvas{ object-position:50% 25%; } }
+@media (min-aspect-ratio:901/1000) and (max-aspect-ratio:13/10){ .gl #inicio .t{ display:none; } }
+/* Solo si alguien llega al final de la toma antes que los capítulos */
+.carga{ position:fixed; z-index:4; inset:0; display:grid; place-items:center; opacity:0; visibility:hidden; pointer-events:none; transition:opacity .3s,visibility 0s .3s; } .espera .carga{ opacity:1; visibility:visible; transition:opacity .3s; }
+.carga div{ width:min(56vw,420px); } .carga i{ display:block; height:26px; background:var(--cinta) url(/assets/img/cinta-textura.webp) 0 50%/auto 150%; transform:scaleX(0); transform-origin:0 50%; transition:transform .3s; } .carga span{ display:block; margin-top:10px; font-weight:600; font-variant-numeric:tabular-nums; color:var(--papel); }
 
 /* Sin 3D (movimiento reducido o equipo sin WebGL): la misma historia, quieta */
-.simple #lienzo,.simple .guia,.simple [data-sonido],.simple .carga{ display:none; }
+.simple #toma{ position:relative; } .simple #toma canvas{ display:none; } .simple #lienzo,.simple .guia,.simple [data-sonido],.simple .carga{ display:none; }
 .simple{ --fg:var(--tinta)!important; } .simple header{ position:absolute; } .simple .esc{ position:static; height:auto; overflow:visible; padding:88px var(--m); display:grid; gap:40px; max-width:980px; margin:auto; } .simple .t p{ max-width:60ch; } .simple section:nth-of-type(even){ background:#d3dce4; } .simple section:nth-of-type(odd){ background:#fff; } .simple section:first-of-type{ background:var(--amarillo); } .simple h1.oculto{ position:static; width:auto; height:auto; clip-path:none; white-space:normal; overflow:visible; }
 .simple figure img{ width:100%; max-width:520px; height:auto; border:12px solid #efece4; } .simple figure{ margin:0; }
 
@@ -70,13 +78,15 @@ h1,h2,.g{ font-weight:700; font-stretch:108%; font-size:clamp(40px,5.1vw,104px);
   h1,h2,.g{ font-size:clamp(38px,11.4vw,76px); } .num{ font-size:clamp(70px,22vw,150px); } .t p{ margin-top:.8em; max-width:34ch; } .datos{ gap:22px; margin-top:1em; }
   header{ font-size:14px; } header div{ gap:16px; } [data-sonido] span,.vieja{ display:none!important; }
   .num[data-num="1100000"]{ font-size:min(17vw,120px); }
-  .gl #inicio .abajo{ bottom:calc(142px + env(safe-area-inset-bottom)); }
+  .gl #inicio .esc{ height:100vh; height:100svh; }
+  .gl #inicio .t{ top:auto; bottom:calc(36px + env(safe-area-inset-bottom)); } .gl #inicio .abajo{ right:auto; } .gl #inicio .derab{ left:auto; right:var(--m); max-width:200px!important; text-align:right; font-size:13.5px; line-height:1.3; } .gl #inicio .derab p{ margin-left:auto; } .gl #inicio .mano{ font-size:17px; line-height:1.05; max-width:9em; }
   .guia ol{ display:none; } .guia [data-rotulo]{ display:block; min-height:29px; }
 }
 </style>
 </head>
 <body>
 <canvas id="lienzo" aria-hidden="true"></canvas>
+<div id="toma" aria-hidden="true"><picture><source media="(max-aspect-ratio:58/100)" srcset="/v2/inicio/r/000.webp" /><source media="(min-aspect-ratio:110/100)" srcset="/v2/inicio/p/000.webp" /><img src="/v2/inicio/t/000.webp" alt="" fetchpriority="high" /></picture><canvas></canvas></div>
 <div class="carga" aria-hidden="true"><div><i data-carga></i><span data-cuenta>0%</span></div></div>
 
 <header>
@@ -160,6 +170,6 @@ h1,h2,.g{ font-weight:700; font-stretch:108%; font-size:clamp(40px,5.1vw,104px);
   <figure><img src="/v2/img/fotos/ch07-mirador-poster.webp" width="762" height="1020" loading="lazy" alt="Joaquín en un mirador frente a las montañas." data-en-alt="Joaquín at a mountain viewpoint." /></figure>
 </div></section>
 </main>
-<script type="module" src="/v2/app.js"></script>
+<script type="module" src="/v2/inicio.js"></script>
 </body>
 </html>
