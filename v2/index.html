@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Joaquín Álvarez Mercado · v2 (borrador)</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="Hago cosas. Algunas funcionan." data-en-content="I make things. Some of them work." />
+<meta name="theme-color" content="#0b0b0b" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/kalam-latin.woff2" as="font" type="font/woff2" crossorigin />
+<script>
+(function(d){ d.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('mov'); })(document.documentElement);
+</script>
+
+<!-- ============================================================
+  V2 · BORRADOR CON MOTION DESIGN
+  Vive en /v2 y no cambia la página principal (/).
+  · Mismos datos que la versión actual; el inglés vive en data-en.
+  · Todo el movimiento respeta "reducir movimiento" del sistema:
+    sin él, la página se ve completa y quieta.
+  · Las secciones largas (inicio, ruta, empresas, contenido) son
+    "pistas": mientras bajas, lo de adentro se queda fijo y se anima.
+============================================================ -->
+
+<style>
+@font-face{ font-family:"Archivo"; src:url("/assets/fonts/archivo-latin.woff2") format("woff2"); font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
+@font-face{ font-family:"Kalam"; src:url("/assets/fonts/kalam-latin.woff2") format("woff2"); font-weight:400; font-display:swap; }
+
+:root{
+  --ink:#0b0b0b;
+  --paper:#ffffff;
+  --cream:#f6f3ea;
+  --yellow:#fcd404;
+  --mostaza:#efc54e;      /* el amarillo del retrato: el inicio se funde con la foto */
+  --tape:#3b62bd;
+  --red:#d7263d;
+  --green:#1f9d55;
+  --gris:#8a8a8a;
+  --g:clamp(18px, 4.6vw, 64px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ background:var(--ink); -webkit-text-size-adjust:100%; }
+body{
+  font-family:"Archivo", system-ui, sans-serif; font-size:17px; line-height:1.5;
+  color:var(--ink); background:var(--paper); overflow-x:clip;
+  -webkit-font-smoothing:antialiased; font-synthesis:none;
+}
+img,video,svg{ display:block; max-width:100%; }
+a{ color:inherit; }
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+::selection{ background:var(--yellow); color:var(--ink); }
+:focus-visible{ outline:2px solid currentColor; outline-offset:4px; }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.wrap{ max-width:1320px; margin-inline:auto; padding-inline:var(--g); }
+.mano{ font-family:"Kalam", cursive; font-weight:400; }
+.ch{ display:inline-block; will-change:transform; }
+.sp{ display:inline-block; width:.26em; }
+
+/* ---------------- PRECARGA ---------------- */
+.pre{ position:fixed; inset:0; z-index:90; pointer-events:none; display:none; }
+.mov .pre{ display:block; pointer-events:auto; }
+.pre-panel{ position:absolute; inset:0; background:var(--ink); color:var(--paper); transition:transform 1s var(--ease); }
+.pre-panel--2{ background:var(--yellow); transition-delay:.08s; z-index:-1; }
+.pre-num{
+  position:absolute; left:var(--g); bottom:calc(var(--g) - .12em);
+  font-size:clamp(96px, 26vw, 360px); line-height:.8; font-weight:900;
+  font-variation-settings:"wdth" 125; letter-spacing:-.04em; font-variant-numeric:tabular-nums;
+}
+.pre-palabra{
+  position:absolute; right:var(--g); top:var(--g); text-align:right;
+  font-size:clamp(14px,1.4vw,18px); letter-spacing:.12em; text-transform:uppercase; color:#cfcfcf;
+}
+.pre-palabra b{ display:block; font-size:clamp(28px,4vw,56px); letter-spacing:-.02em; text-transform:none; color:var(--yellow); font-weight:800; }
+.pre.is-fuera .pre-panel{ transform:translateY(-101%); }
+.pre.is-ido{ display:none; }
+
+/* ---------------- CURSOR (solo con mouse) ---------------- */
+.cur, .cur-anillo{ display:none; }
+@media (pointer:fine){
+  .mov .cur, .mov .cur-anillo{ display:block; position:fixed; left:0; top:0; z-index:95; pointer-events:none; border-radius:50%; mix-blend-mode:difference; }
+  .mov .cur{ width:8px; height:8px; margin:-4px 0 0 -4px; background:#fff; }
+  .mov .cur-anillo{
+    width:40px; height:40px; margin:-20px 0 0 -20px; border:1.5px solid #fff;
+    transition:width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), background .35s, border-color .35s;
+    display:grid; place-items:center; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#000;
+  }
+  .mov .cur-anillo.is-grande{ width:84px; height:84px; margin:-42px 0 0 -42px; background:#fff; }
+}
+
+/* ---------------- CABECERA ---------------- */
+.top{
+  position:fixed; inset:0 0 auto; z-index:80; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:14px var(--g); color:#fff; mix-blend-mode:difference; font-size:14px; font-weight:600;
+}
+.top a{ text-decoration:none; }
+.top-nom{ letter-spacing:-.01em; }
+.top-der{ display:flex; gap:8px; align-items:center; }
+.chip{ border:1.5px solid currentColor; border-radius:99px; padding:5px 12px; line-height:1.2; }
+.chip--b{ background:#fff; color:#000; }
+.top-prog{ position:fixed; left:0; top:0; height:3px; width:100%; transform-origin:0 50%; transform:scaleX(0); background:var(--yellow); z-index:81; }
+
+/* ---------------- INICIO ---------------- */
+.hero-pista{ height:220svh; position:relative; background:var(--yellow); }
+.hero{
+  position:sticky; top:0; height:100svh; overflow:hidden; background:var(--yellow);
+  display:grid; grid-template-rows:1fr auto; color:var(--ink);
+}
+.hero-foto{
+  position:absolute; z-index:3; left:50%; bottom:0; width:min(74vw, 470px, 52svh); transform:translateX(-50%);
+  will-change:transform; transform-origin:50% 100%;
+}
+.hero-foto img{ width:100%; height:auto; filter:drop-shadow(0 30px 40px rgba(0,0,0,.18)); }
+.hero-t{
+  position:relative; z-index:2; grid-area:1 / 1; align-self:center; padding:0 var(--g);
+  font-weight:900; text-transform:uppercase; line-height:.8; letter-spacing:-.045em;
+  font-size:clamp(76px, 19.5vw, 330px);
+  font-variation-settings:"wdth" 112, "wght" 900;
+}
+/* la copia de encima: solo el contorno, para que las letras que tapa la foto se sigan leyendo */
+.hero-t--borde{ z-index:4; color:transparent; -webkit-text-stroke:1.5px var(--ink); pointer-events:none; }
+.hero-l{ display:block; white-space:nowrap; will-change:transform; }
+.hero-l--2{ text-align:right; }
+.hero-l .ch{ font-variation-settings:"wdth" var(--w,112), "wght" var(--p,900); }
+.hero-pie{
+  position:relative; z-index:4; grid-area:2 / 1; display:flex; justify-content:space-between; align-items:flex-end; gap:20px;
+  padding:0 var(--g) calc(var(--g) * .8);
+}
+.chiste{ font-size:clamp(26px, 4vw, 54px); line-height:1.05; transform:rotate(-3deg); transform-origin:0 100%; }
+.chiste s{ position:relative; text-decoration:none; color:rgba(11,11,11,.55); }
+.chiste s::after{
+  content:""; position:absolute; left:-4%; right:-4%; top:52%; height:.12em; background:var(--red); border-radius:9px;
+  transform:scaleX(var(--tacha,1)); transform-origin:0 50%; rotate:-4deg;
+}
+.chiste .alg{ display:inline-block; color:var(--ink); }
+.hero-dato{ max-width:340px; font-size:15px; line-height:1.4; font-weight:500; text-align:right; }
+.hero-dato b{ font-weight:800; }
+.cue{ position:absolute; z-index:3; left:50%; bottom:14px; translate:-50% 0; font-size:11px; letter-spacing:.2em; text-transform:uppercase; font-weight:700; display:none; }
+.iris{ position:absolute; inset:0; z-index:6; background:var(--ink); clip-path:circle(0% at 50% 62%); pointer-events:none; }
+
+/* entrada del inicio */
+.mov .hero-l .ch{ transform:translateY(105%); }
+.mov .hero-l{ overflow:hidden; padding-bottom:.02em; }
+.mov.is-listo .hero-l .ch{ transform:none; transition:transform 1.1s var(--ease); transition-delay:calc(var(--i) * 45ms + var(--d,0ms)); }
+.mov .hero-l--2{ --d:180ms; }
+.mov .hero-foto img{ transform:translateY(30%) scale(.96); opacity:0; }
+.mov.is-listo .hero-foto img{ transform:none; opacity:1; transition:transform 1.4s var(--ease) .2s, opacity .8s .2s; }
+.mov .chiste{ --tacha:0; opacity:0; }
+.mov.is-listo .chiste{ opacity:1; transition:opacity .5s .9s; }
+.mov.is-listo .chiste s::after{ transform:scaleX(1); transition:transform .45s var(--ease) 1.5s; }
+.mov .chiste .alg{ clip-path:inset(0 100% 0 0); }
+.mov.is-listo .chiste .alg{ clip-path:inset(0 0 0 0); transition:clip-path .7s steps(7) 1.95s; }
+.mov .hero-dato{ opacity:0; transform:translateY(14px); }
+.mov.is-listo .hero-dato{ opacity:1; transform:none; transition:all .8s var(--ease) 1.2s; }
+.mov .cue{ display:block; animation:flota 2s ease-in-out infinite; z-index:5; }
+@media (max-width:700px){
+  .hero{ grid-template-rows:auto auto 1fr; padding-top:84px; }
+  .hero-t{ grid-area:1 / 1; align-self:start; }
+  .hero-pie{ grid-area:2 / 1; flex-direction:column; align-items:flex-start; padding-top:18px; padding-bottom:0; gap:12px; }
+  .hero-dato{ display:none; }
+  .hero-foto{ width:min(74vw, 44svh); }
+}
+@keyframes flota{ 50%{ transform:translateY(-6px); } }
+
+/* ---------------- CINTA DE NÚMEROS ---------------- */
+.cinta{ background:var(--ink); color:#fff; padding:clamp(40px,7vw,90px) 0; overflow:hidden; }
+.fila{ display:flex; white-space:nowrap; will-change:transform; }
+.fila > span{ display:inline-flex; align-items:center; gap:.5em; padding-right:.5em; font-size:clamp(44px, 8vw, 120px); font-weight:900; letter-spacing:-.04em; text-transform:uppercase; line-height:1.02; font-variation-settings:"wdth" 75; }
+.fila > span i{ font-style:normal; color:var(--yellow); font-variation-settings:"wdth" 125; }
+.fila--2 > span{ color:transparent; -webkit-text-stroke:1.5px #fff; font-variation-settings:"wdth" 125; }
+.fila--2 > span i{ -webkit-text-stroke:0; color:var(--yellow); }
+.fila svg{ width:.62em; height:.62em; flex:none; color:var(--yellow); }
+
+/* ---------------- LA RUTA ---------------- */
+.ruta-pista{ height:320svh; background:var(--ink); position:relative; }
+.ruta{ position:sticky; top:0; height:100svh; color:#fff; display:grid; grid-template-rows:auto minmax(0,1fr) auto; padding:calc(var(--g) + 44px) var(--g) var(--g); overflow:hidden; }
+.eti{ font-size:12px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--yellow); display:flex; gap:10px; align-items:center; }
+.eti::before{ content:""; width:26px; height:2px; background:currentColor; }
+.ruta h2{ font-size:clamp(34px, 5.4vw, 84px); line-height:.95; letter-spacing:-.035em; font-weight:800; margin-top:14px; max-width:14ch; }
+.mapa{ align-self:center; width:100%; height:100%; max-width:1200px; margin-inline:auto; }
+.mapa .grid line{ stroke:#262626; stroke-width:1; }
+.mapa .eje{ fill:#555; font-size:11px; letter-spacing:.1em; }
+.mapa .linea{ fill:none; stroke:var(--yellow); stroke-width:3; stroke-linecap:round; }
+.mapa .linea-fantasma{ fill:none; stroke:#333; stroke-width:2; stroke-dasharray:4 8; }
+.mapa .ciudad circle.pt{ fill:#fff; transform-box:fill-box; transform-origin:center; transform:scale(0); transition:transform .5s var(--spring); }
+.mapa .ciudad circle.halo{ fill:none; stroke:var(--yellow); stroke-width:1.5; transform-box:fill-box; transform-origin:center; opacity:0; }
+.mapa .ciudad text{ fill:#fff; font-size:20px; font-weight:800; letter-spacing:-.01em; opacity:0; transition:opacity .4s; }
+.mapa .ciudad text.sub{ font-size:13px; font-weight:500; fill:#aaa; }
+.mapa .ciudad.on circle.pt{ transform:scale(1); }
+.mapa .ciudad.on text{ opacity:1; }
+.mapa .ciudad.on circle.halo{ animation:halo 1.8s ease-out infinite; }
+@keyframes halo{ 0%{ transform:scale(1); opacity:.9; } 100%{ transform:scale(4); opacity:0; } }
+.mapa .avion{ fill:var(--yellow); }
+.ruta-txt{ display:grid; grid-template-columns:repeat(5,1fr); gap:10px; border-top:1px solid #2a2a2a; padding-top:16px; }
+.ruta-txt p{ font-size:14px; line-height:1.35; color:#777; transition:color .4s; }
+.ruta-txt p b{ display:block; color:#999; font-size:15px; transition:color .4s; }
+.ruta-txt p.on{ color:#ddd; }
+.ruta-txt p.on b{ color:var(--yellow); }
+@media (max-width:760px){
+  .ruta-txt{ grid-template-columns:1fr; gap:0; position:relative; min-height:64px; }
+  .ruta-txt p{ position:absolute; inset:16px 0 auto; opacity:0; transition:opacity .4s; }
+  .ruta-txt p.on{ opacity:1; }
+  .mapa{ width:150%; max-width:none; margin-left:-25%; }
+}
+
+/* ---------------- EMPRESAS (horizontal) ---------------- */
+.emp-pista{ position:relative; background:var(--cream); }
+.emp{ position:sticky; top:0; height:100svh; overflow:hidden; display:flex; align-items:center; }
+.emp-fila{ display:flex; gap:clamp(16px,2.4vw,32px); padding-inline:var(--g); will-change:transform; align-items:stretch; }
+.emp-intro{ flex:0 0 min(78vw, 520px); display:flex; flex-direction:column; justify-content:center; }
+.emp-intro .eti{ color:var(--tape); }
+.emp-intro h2{ font-size:clamp(46px, 7.4vw, 120px); line-height:.86; letter-spacing:-.045em; font-weight:900; margin:16px 0 18px; text-transform:uppercase; font-variation-settings:"wdth" 80; }
+.emp-intro p{ font-size:18px; max-width:30ch; color:#333; }
+.emp-intro .flecha{ margin-top:26px; font-size:14px; font-weight:700; display:flex; gap:10px; align-items:center; }
+.emp-intro .flecha i{ display:inline-block; width:46px; height:2px; background:currentColor; position:relative; animation:empuja 1.6s var(--ease) infinite; }
+.emp-intro .flecha i::after{ content:""; position:absolute; right:-1px; top:-4px; width:10px; height:10px; border-top:2px solid; border-right:2px solid; transform:rotate(45deg); }
+@keyframes empuja{ 50%{ transform:translateX(10px); } }
+
+.tarj{
+  flex:0 0 min(84vw, 760px); height:min(76svh, 620px); border-radius:28px; padding:clamp(20px,2.6vw,34px);
+  display:grid; grid-template-rows:auto 1fr auto; gap:14px; position:relative; overflow:hidden;
+  background:#fff; box-shadow:0 1px 0 rgba(0,0,0,.04), 0 30px 60px -30px rgba(0,0,0,.25);
+}
+.tarj--berri{ background:#ffd3dc; color:#3a0d17; }
+.tarj--pee{ background:#111; color:#fff; }
+.tarj--scan{ background:#e9f3e4; }
+.tarj--hachi{ background:var(--yellow); }
+.tarj-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.tarj-num{ font-size:13px; font-weight:800; letter-spacing:.18em; opacity:.6; }
+.tarj h3{ font-size:clamp(38px, 5.6vw, 84px); line-height:.86; letter-spacing:-.045em; font-weight:900; margin-top:6px; font-variation-settings:"wdth" 88; }
+.tarj .rol{ font-size:14px; font-weight:600; opacity:.75; margin-top:8px; }
+.estado{ display:inline-flex; align-items:center; gap:8px; white-space:nowrap; border-radius:99px; padding:6px 12px; font-size:13px; font-weight:800; background:rgba(127,127,127,.16); }
+.estado::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--c, var(--green)); box-shadow:0 0 0 0 var(--c, var(--green)); animation:late 1.6s infinite; }
+@keyframes late{ 70%{ box-shadow:0 0 0 8px transparent; } 100%{ box-shadow:0 0 0 0 transparent; } }
+.tarj-esc{ position:relative; min-height:0; display:grid; place-items:center; }
+.tarj-esc svg{ width:100%; height:100%; max-height:300px; overflow:visible; }
+.tarj-pie{ display:grid; grid-template-columns:1fr auto; gap:16px; align-items:end; }
+.tarj-pie p{ font-size:clamp(15px,1.3vw,17px); line-height:1.4; max-width:46ch; }
+.tarj-pie .dato{ text-align:right; }
+.tarj-pie .dato b{ display:block; font-size:clamp(34px,4vw,56px); line-height:.9; font-weight:900; letter-spacing:-.04em; }
+.tarj-pie .dato small{ font-size:12px; opacity:.7; }
+.tarj a.ir{ font-weight:700; font-size:14px; }
+@media (max-width:600px){ .tarj-pie{ grid-template-columns:1fr; } .tarj-pie .dato{ text-align:left; } }
+
+/* escenas animadas de cada tarjeta (solo corren cuando la tarjeta está a la vista) */
+.esc *{ animation-play-state:paused; }
+.esc.is-viva *{ animation-play-state:running; }
+/* Berri: la frambuesa entra al chocolate y sale cubierta */
+.baya{ animation:baya 3.2s var(--ease) infinite; transform-box:view-box; }
+@keyframes baya{ 0%,15%{ transform:translateY(-40px); } 45%,55%{ transform:translateY(58px); } 85%,100%{ transform:translateY(-40px); } }
+.cubierta{ animation:cubre 3.2s var(--ease) infinite; }
+@keyframes cubre{ 0%,40%{ transform:scaleY(0); } 55%,100%{ transform:scaleY(1); } }
+.ola{ animation:ola 3s ease-in-out infinite alternate; }
+@keyframes ola{ to{ transform:translateX(-40px); } }
+.gota{ animation:gota 3.2s ease-in infinite; opacity:0; }
+@keyframes gota{ 0%,58%{ opacity:0; transform:translateY(0); } 62%{ opacity:1; } 90%{ opacity:1; transform:translateY(26px); } 100%{ opacity:0; transform:translateY(30px); } }
+/* Pee Safe: la caja cruza de India a México */
+.caja{ offset-path:path("M60 200 C 220 30, 520 30, 680 200"); animation:cruza 4.5s var(--ease) infinite; offset-rotate:0deg; }
+@keyframes cruza{ 0%,8%{ offset-distance:0%; } 70%,100%{ offset-distance:100%; } }
+.paso-on{ animation:parpadea 1.4s ease-in-out infinite; }
+@keyframes parpadea{ 50%{ opacity:.35; } }
+/* ScaNxt: sensores con radar */
+.radar{ transform-box:fill-box; transform-origin:center; animation:radar 2.4s ease-out infinite; }
+@keyframes radar{ 0%{ transform:scale(.2); opacity:1; } 100%{ transform:scale(3); opacity:0; } }
+/* Hachi: la placa del collar se balancea */
+.placa{ transform-box:view-box; transform-origin:200px 196px; animation:balancea 2.2s ease-in-out infinite alternate; }
+@keyframes balancea{ from{ transform:rotate(-16deg); } to{ transform:rotate(16deg); } }
+.collar{ transform-box:fill-box; transform-origin:center; animation:gira 18s linear infinite; }
+@keyframes gira{ to{ transform:rotate(360deg); } }
+
+/* ---------------- ACUÑA ---------------- */
+.acuna{ background:var(--paper); padding:clamp(90px,12vw,170px) 0; position:relative; overflow:hidden; }
+.acuna .eti{ color:var(--green); }
+.gran-t{ font-size:clamp(52px, 10vw, 168px); line-height:.84; letter-spacing:-.05em; font-weight:900; text-transform:uppercase; font-variation-settings:"wdth" 78; margin:16px 0 22px; }
+.gran-t .ln{ display:block; overflow:hidden; }
+.gran-t .ln > span{ display:block; }
+.mov .gran-t .ln > span{ transform:translateY(102%); transition:transform 1s var(--ease); }
+.mov .gran-t.in .ln > span{ transform:none; }
+.mov .gran-t.in .ln:nth-child(2) > span{ transition-delay:.12s; }
+.lead{ font-size:clamp(18px,1.8vw,23px); max-width:36ch; line-height:1.35; }
+.stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(12px,2vw,28px); margin:clamp(48px,6vw,80px) 0; border-top:2px solid var(--ink); }
+.stat{ padding-top:16px; }
+.stat b{ display:block; font-size:clamp(52px, 8vw, 128px); line-height:.9; font-weight:900; letter-spacing:-.05em; font-variant-numeric:tabular-nums; }
+.stat span{ font-size:15px; color:#444; }
+@media (max-width:700px){ .stats{ grid-template-columns:1fr; } }
+
+/* odómetro: cada dígito es una columna que gira */
+.odo{ display:inline-flex; overflow:hidden; line-height:1; height:1em; vertical-align:top; }
+.odo .col{ display:flex; flex-direction:column; transition:transform 1.8s var(--ease); transition-delay:calc(var(--k) * 90ms); }
+.odo .col i{ font-style:normal; height:1em; display:block; }
+
+.canje{ display:grid; grid-template-columns:auto 1fr; gap:clamp(20px,4vw,60px); align-items:center; background:var(--cream); border-radius:28px; padding:clamp(22px,3.4vw,44px); }
+.canje-num{ font-size:clamp(40px,6vw,92px); font-weight:900; letter-spacing:-.05em; line-height:.9; }
+.canje-num small{ display:block; font-size:15px; letter-spacing:0; font-weight:600; color:#555; margin-top:8px; }
+.arboles{ display:grid; grid-template-columns:repeat(7, 1fr); gap:8px; max-width:520px; }
+.arboles svg{ width:100%; height:auto; color:var(--green); transform-origin:50% 100%; }
+.mov .arboles svg{ transform:scaleY(0); }
+.mov .canje.in .arboles svg{ transform:none; transition:transform .7s var(--spring); transition-delay:calc(var(--k) * 70ms + .5s); }
+@media (max-width:700px){ .canje{ grid-template-columns:1fr; } }
+
+.collage{ display:grid; grid-template-columns:repeat(12,1fr); gap:clamp(10px,1.6vw,20px); margin-top:clamp(48px,6vw,80px); align-items:start; }
+.collage figure{ position:relative; }
+.collage img{ width:100%; height:auto; border-radius:14px; }
+.collage figcaption{ font-family:"Kalam", cursive; font-size:18px; margin-top:6px; }
+.c1{ grid-column:1 / 7; }
+.c2{ grid-column:8 / 13; margin-top:12vw; }
+.c3{ grid-column:2 / 6; margin-top:-6vw; }
+.c4{ grid-column:7 / 11; margin-top:4vw; }
+.mov .revela img{ clip-path:inset(100% 0 0 0 round 14px); transition:clip-path 1.2s var(--ease); }
+.mov .revela.in img{ clip-path:inset(0 0 0 0 round 14px); }
+.otro{ margin-top:clamp(40px,5vw,70px); font-size:16px; display:flex; flex-wrap:wrap; gap:10px 28px; align-items:center; }
+.otro a{ font-weight:700; }
+
+/* ---------------- HABLEMOS DE NEGOCIOS ---------------- */
+.hdn-pista{ height:260svh; position:relative; background:var(--ink); }
+.hdn{ position:sticky; top:0; height:100svh; overflow:hidden; color:#fff; display:grid; grid-template-rows:auto minmax(0,1fr) auto; padding:calc(var(--g) + 44px) var(--g) var(--g); }
+.hdn-cab{ display:flex; justify-content:space-between; gap:24px; align-items:flex-end; flex-wrap:wrap; }
+.hdn h2{ font-size:clamp(40px,6.4vw,104px); line-height:.86; letter-spacing:-.045em; font-weight:900; text-transform:uppercase; margin-top:14px; font-variation-settings:"wdth" 82; }
+.hdn-big{ text-align:right; }
+.hdn-big b{ display:block; font-size:clamp(56px,9vw,150px); line-height:.85; letter-spacing:-.05em; font-weight:900; color:var(--yellow); }
+.hdn-big small{ font-size:14px; color:#bbb; }
+.abanico{ position:relative; display:grid; place-items:center; perspective:1400px; min-height:0; }
+.tel{
+  --tw:clamp(92px, min(14vw, 16svh), 200px);
+  position:absolute; left:50%; top:50%; width:var(--tw); margin:calc(var(--tw) * -1.0667) 0 0 calc(var(--tw) / -2);
+  aspect-ratio:9/19.2; border-radius:clamp(18px,2.2vw,30px);
+  background:#1a1a1a; padding:5px; box-shadow:0 30px 60px -20px rgba(0,0,0,.8), inset 0 0 0 1.5px #333;
+  will-change:transform;
+}
+.tel video, .tel img{ width:100%; height:100%; object-fit:cover; border-radius:calc(clamp(18px,2.2vw,30px) - 5px); background:#222; }
+.tel span{ position:absolute; left:50%; bottom:-30px; translate:-50% 0; font-size:13px; font-weight:700; white-space:nowrap; color:#ddd; }
+.subs{ display:flex; justify-content:center; gap:.28em; flex-wrap:wrap; font-size:clamp(24px,3.4vw,46px); font-weight:900; text-transform:uppercase; letter-spacing:-.02em; }
+.subs span{ padding:0 .14em; border-radius:6px; transition:background .15s, color .15s; }
+.subs span.on{ background:var(--yellow); color:var(--ink); }
+.hdn-pie{ display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; align-items:flex-end; margin-top:18px; }
+.hdn-pie p{ max-width:44ch; color:#bbb; font-size:15px; }
+.hdn-pie p b{ color:#fff; }
+.links{ display:flex; flex-wrap:wrap; gap:8px; }
+.btn{ display:inline-flex; align-items:center; gap:8px; border:1.5px solid currentColor; border-radius:99px; padding:9px 16px; font-size:14px; font-weight:700; text-decoration:none; transition:background .25s, color .25s; }
+.btn:hover{ background:var(--yellow); color:var(--ink); border-color:var(--yellow); }
+@media (max-width:700px){ .hdn-pie p{ display:none; } .hdn-big{ text-align:left; } .hdn-big b{ font-size:52px; } }
+.btn--lleno{ background:var(--yellow); color:var(--ink); border-color:var(--yellow); }
+
+/* ---------------- PÁGINAS WEB ---------------- */
+.web{ background:var(--paper); padding:clamp(90px,11vw,160px) 0; }
+.web .eti{ color:var(--tape); }
+.sitios{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(18px,3vw,40px); margin-top:clamp(40px,5vw,70px); perspective:1200px; list-style:none; }
+.sitio{ display:block; text-decoration:none; }
+.nav{ border-radius:14px; overflow:hidden; background:#eee; box-shadow:0 40px 70px -40px rgba(0,0,0,.45); transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .5s var(--ease); transform-style:preserve-3d; }
+.nav-barra{ display:flex; align-items:center; gap:6px; padding:9px 12px; background:#e4e4e4; font-size:12px; color:#555; }
+.nav-barra i{ width:10px; height:10px; border-radius:50%; background:#c9c9c9; }
+.nav-barra span{ margin-left:10px; background:#fff; border-radius:6px; padding:2px 10px; }
+.nav img{ width:100%; height:auto; }
+.sitio b{ display:block; font-size:22px; letter-spacing:-.02em; margin-top:16px; }
+.sitio small{ color:#555; font-size:15px; }
+@media (max-width:700px){ .sitios{ grid-template-columns:1fr; } }
+
+/* ---------------- AHORA ---------------- */
+.ahora{ background:var(--cream); padding:clamp(90px,11vw,160px) 0 clamp(70px,8vw,120px); overflow:hidden; }
+.ahora-cab{ display:grid; grid-template-columns:1fr auto; gap:30px; align-items:end; }
+@media (max-width:760px){ .ahora-cab{ grid-template-columns:1fr; } }
+.postit{
+  background:var(--yellow); width:min(100%, 420px); padding:28px 28px 30px; transform:rotate(-2.5deg);
+  box-shadow:0 2px 2px rgba(0,0,0,.08), 6px 22px 30px -10px rgba(0,0,0,.28); font-family:"Kalam", cursive; font-size:20px; line-height:1.35;
+}
+.postit h2{ font-size:34px; line-height:1; margin-bottom:10px; }
+.postit li{ list-style:none; padding-left:1.1em; position:relative; margin-top:6px; }
+.postit li::before{ content:"→"; position:absolute; left:0; }
+.mov .postit{ transform:rotate(-14deg) translateY(-60px) scale(1.15); opacity:0; }
+.mov .postit.in{ transform:rotate(-2.5deg); opacity:1; transition:transform .7s var(--spring), opacity .3s; }
+.tira{ display:flex; gap:clamp(14px,2vw,26px); overflow-x:auto; scroll-snap-type:x mandatory; padding:50px var(--g) 30px; margin-top:20px; scrollbar-width:none; cursor:grab; list-style:none; }
+.tira::-webkit-scrollbar{ display:none; }
+.tira.is-arrastra{ cursor:grabbing; scroll-snap-type:none; }
+.foto{ flex:0 0 auto; scroll-snap-align:center; background:#fff; padding:10px 10px 14px; box-shadow:0 2px 2px rgba(0,0,0,.08), 4px 16px 26px -8px rgba(0,0,0,.22); transform:rotate(var(--r)); transition:transform .5s var(--spring); }
+.foto:hover{ transform:rotate(0deg) scale(1.04); }
+.foto img{ height:clamp(220px, 32vw, 380px); width:auto; pointer-events:none; user-select:none; }
+.foto p{ font-family:"Kalam", cursive; font-size:17px; margin-top:8px; }
+.tira-pista{ padding-inline:var(--g); font-size:13px; color:#777; display:flex; align-items:center; gap:8px; }
+
+/* ---------------- HABLEMOS ---------------- */
+.hab{ background:var(--yellow); padding:clamp(80px,10vw,150px) 0 40px; overflow:hidden; }
+.hab-t{ font-size:clamp(40px, 14vw, 260px); line-height:.8; letter-spacing:-.06em; font-weight:900; text-transform:uppercase; font-variation-settings:"wdth" 100; white-space:nowrap; }
+.hab-t .ch{ transition:transform .5s var(--spring), font-variation-settings .5s var(--ease); }
+.hab-t:hover .ch{ font-variation-settings:"wdth" 125, "wght" 900; }
+.hab-t .ch:hover{ transform:translateY(-.12em) rotate(-6deg); }
+.hab-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(28px,5vw,80px); margin-top:clamp(30px,4vw,60px); align-items:start; }
+@media (max-width:820px){ .hab-grid{ grid-template-columns:1fr; } }
+.hab-sub{ font-size:clamp(19px,1.9vw,24px); line-height:1.35; max-width:32ch; }
+.correo{ display:inline-flex; align-items:center; gap:10px; margin-top:26px; background:var(--ink); color:#fff; border-radius:99px; padding:16px 22px; font-size:clamp(15px,1.6vw,20px); font-weight:700; text-decoration:none; will-change:transform; transition:transform .4s var(--ease); }
+.correo em{ font-style:normal; background:var(--yellow); color:var(--ink); border-radius:99px; padding:4px 10px; font-size:12px; }
+.hora{ margin-top:18px; font-size:15px; font-weight:600; display:flex; gap:8px; align-items:center; }
+.hora::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--green); }
+.redes{ list-style:none; border-top:2px solid var(--ink); }
+.redes a{ display:grid; grid-template-columns:1fr auto; padding:16px 0; border-bottom:1.5px solid rgba(0,0,0,.2); text-decoration:none; font-weight:800; font-size:clamp(20px,2.2vw,28px); letter-spacing:-.02em; overflow:hidden; position:relative; }
+.redes a small{ display:block; font-size:13px; font-weight:500; letter-spacing:0; color:#3d3d3d; }
+.redes a::after{ content:"↗"; align-self:center; transition:transform .4s var(--ease); }
+.redes a:hover::after{ transform:translate(4px,-4px) rotate(45deg); }
+.redes a::before{ content:""; position:absolute; inset:0; background:var(--ink); transform:translateY(101%); transition:transform .45s var(--ease); z-index:-1; }
+.redes li{ position:relative; isolation:isolate; }
+.redes a:hover{ color:var(--yellow); }
+.redes a:hover small{ color:#ccc; }
+.redes a:hover::before{ transform:none; }
+.kit{ display:flex; gap:16px; align-items:center; margin-top:22px; text-decoration:none; font-weight:700; }
+.kit small{ display:block; font-weight:500; color:#3d3d3d; font-size:13px; }
+.pie{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:clamp(60px,8vw,110px); font-size:13px; font-weight:600; }
+
+/* ---------------- APARECER AL VER ---------------- */
+.mov [data-rev]{ opacity:0; transform:translateY(40px); transition:opacity .9s var(--ease), transform .9s var(--ease); transition-delay:var(--dl,0s); }
+.mov [data-rev].in{ opacity:1; transform:none; }
+
+/* ---------------- LA HISTORIA: CAPÍTULOS ---------------- */
+.saltar{
+  display:inline-flex; margin-top:14px; padding:8px 14px; border:1.5px solid var(--ink); border-radius:99px;
+  font-size:14px; font-weight:700; text-decoration:none; background:rgba(255,255,255,.35); backdrop-filter:blur(4px);
+  transition:background .3s, color .3s;
+}
+.saltar:hover{ background:var(--ink); color:var(--yellow); }
+.hero-der{ display:flex; flex-direction:column; align-items:flex-end; }
+.mov .saltar{ opacity:0; transform:translateY(14px); }
+.mov.is-listo .saltar{ opacity:1; transform:none; transition:opacity .8s var(--ease) 1.4s, transform .8s var(--ease) 1.4s, background .3s, color .3s; }
+@media (max-width:700px){ .hero-der{ align-items:flex-start; } .saltar{ margin-top:0; } }
+
+.cap-pista{ --bg:var(--paper); --fg:var(--ink); --acc:var(--tape); --borde:rgba(11,11,11,.9); height:150svh; position:relative; background:var(--bg); color:var(--fg); }
+.cap-pista--ink{ --bg:var(--ink); --fg:#fff; --acc:var(--yellow); --borde:rgba(255,255,255,.9); }
+.cap-pista--cream{ --bg:var(--cream); --acc:var(--red); }
+.cap-pista--yellow{ --bg:var(--yellow); --acc:var(--ink); }
+.cap{
+  position:sticky; top:0; height:100svh; overflow:hidden;
+  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); align-items:center; gap:clamp(20px,4vw,64px);
+  padding:calc(var(--g) + 44px) var(--g) var(--g);
+}
+.cap--solo{ grid-template-columns:minmax(0,1fr); }
+.cap-num{
+  position:absolute; right:-.04em; bottom:-.2em; z-index:0; pointer-events:none;
+  font-size:clamp(220px, 44vw, 680px); line-height:.8; font-weight:900; letter-spacing:-.06em;
+  font-variation-settings:"wdth" 70; color:transparent; -webkit-text-stroke:1.5px var(--fg); opacity:.14; will-change:transform;
+}
+.cap-txt, .cap-vis{ position:relative; z-index:1; }
+.cap .eti{ color:var(--acc); }
+.cap-t{ font-size:clamp(46px, 7.4vw, 124px); line-height:.86; letter-spacing:-.045em; font-weight:900; text-transform:uppercase; font-variation-settings:"wdth" 80; margin:14px 0 clamp(18px,2.4vw,30px); }
+.cap-t .ln{ display:block; overflow:hidden; }
+.cap-t .ln > span{ display:block; }
+.mov .cap-t .ln > span{ transform:translateY(102%); transition:transform 1s var(--ease); }
+.mov .cap-t.in .ln > span{ transform:none; }
+.mov .cap-t.in .ln:nth-child(2) > span{ transition-delay:.12s; }
+.cap-p{ font-size:clamp(20px, 2.3vw, 34px); line-height:1.22; font-weight:650; letter-spacing:-.015em; max-width:25ch; }
+.cap--solo .cap-p{ max-width:30ch; }
+.cap-p .pal{ opacity:.16; transition:opacity .35s; }
+.cap-p .pal.on{ opacity:1; }
+@media (max-width:820px){
+  .cap{ grid-template-columns:minmax(0,1fr); align-content:center; gap:22px; padding-top:calc(var(--g) + 56px); }
+  .cap-vis{ max-width:380px; width:100%; }
+}
+@media (max-width:820px) and (max-height:760px){ .cap-vis{ max-width:300px; } .cap-p{ font-size:18px; } }
+
+/* riel de capítulos (escritorio) y chip (teléfono) */
+.riel{ position:fixed; right:calc(var(--g) * .45); top:50%; transform:translateY(-50%); z-index:79; color:#fff; mix-blend-mode:difference; opacity:0; pointer-events:none; transition:opacity .4s; }
+.riel.is-vis{ opacity:1; pointer-events:auto; }
+.riel ol{ list-style:none; display:flex; flex-direction:column; gap:12px; }
+.riel a{ display:flex; align-items:center; justify-content:flex-end; gap:8px; text-decoration:none; font-size:12px; font-weight:700; letter-spacing:.02em; }
+.riel a b{ font-variant-numeric:tabular-nums; opacity:0; transition:opacity .3s; }
+.riel a span{ opacity:0; transform:translateX(6px); transition:opacity .3s, transform .3s var(--ease); white-space:nowrap; }
+.riel a i{ width:16px; height:2px; background:currentColor; opacity:.45; transition:width .35s var(--ease), opacity .3s; }
+.riel a.on b, .riel a:hover b{ opacity:1; }
+.riel a.on i{ width:32px; opacity:1; }
+.riel a:hover span{ opacity:1; transform:none; }
+.cap-chip{ display:none; }
+@media (max-width:820px){
+  .riel{ display:none; }
+  .cap-chip{
+    display:block; position:fixed; left:50%; bottom:14px; z-index:79; translate:-50% 0; color:#fff; mix-blend-mode:difference;
+    font-size:12px; font-weight:700; letter-spacing:.04em; padding:6px 12px; border:1.5px solid currentColor; border-radius:99px;
+    opacity:0; transform:translateY(10px); transition:opacity .35s, transform .35s var(--ease); pointer-events:none; white-space:nowrap;
+  }
+  .cap-chip.is-vis{ opacity:1; transform:none; }
+}
+
+/* capítulo 01: la frontera */
+.frontera{ width:100%; height:auto; overflow:visible; }
+.fr-est{ font-size:15px; font-weight:800; letter-spacing:.3em; fill:#555; }
+.fr-rio{ fill:none; stroke:var(--tape); stroke-width:5; stroke-linecap:round; }
+.mov .fr-rio{ stroke-dasharray:14 10; animation:corre 2.4s linear infinite; }
+.fr-rio-t{ font-size:13px; font-weight:700; fill:#6f8fdc; letter-spacing:.08em; }
+.fr-fantasma{ fill:none; stroke:#3a3a3a; stroke-width:2.5; stroke-dasharray:4 8; }
+.fr-trazo{ fill:none; stroke:var(--yellow); stroke-width:4; stroke-linecap:round; }
+.fr-punto{ fill:var(--yellow); filter:drop-shadow(0 0 10px rgba(252,212,4,.8)); }
+html:not(.mov) .fr-punto{ display:none; }
+.fr-ciudad circle{ fill:#fff; }
+.fr-ciudad text{ fill:#fff; font-size:21px; font-weight:800; }
+.fr-ciudad .fr-anio{ fill:#8a8a8a; font-size:14px; font-weight:600; }
+.mov .fr-ciudad--ac{ opacity:.35; transition:opacity .5s; }
+.mov .fr-ciudad--ac.on{ opacity:1; }
+.fr-ciudad--ac.on circle{ fill:var(--yellow); }
+@keyframes corre{ to{ stroke-dashoffset:-48; } }
+
+/* capítulo 03: la app que ganó $0 */
+.app{ width:min(100%, 300px); margin-inline:auto; aspect-ratio:9 / 18; border-radius:38px; background:var(--ink); padding:10px; box-shadow:0 40px 60px -30px rgba(0,0,0,.45); rotate:-4deg; }
+.app-pant{ position:relative; height:100%; border-radius:30px; background:#fff; padding:28px 20px 20px; display:flex; flex-direction:column; overflow:hidden; }
+.app-cab{ display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:15px; }
+.app-cab i{ width:26px; height:26px; border-radius:50%; background:var(--cream); border:2px solid var(--ink); }
+.app-eti{ margin-top:26px; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#777; }
+.app-num{ font-size:clamp(56px, 6vw, 76px); font-weight:900; letter-spacing:-.05em; line-height:1; margin-top:6px; }
+.app-num small{ font-size:.42em; color:#999; letter-spacing:-.02em; }
+.app-graf{ margin-top:22px; width:100%; height:auto; overflow:visible; }
+.app-ejes{ stroke:#ddd; stroke-width:2; }
+.app-linea{ fill:none; stroke:var(--red); stroke-width:3; stroke-linecap:round; stroke-dasharray:200; stroke-dashoffset:0; }
+.mov .app-linea{ stroke-dashoffset:200; }
+.app-vacio{ margin-top:10px; font-size:14px; color:#888; font-weight:600; }
+.app-btn{ margin-top:auto; display:block; text-align:center; background:var(--ink); color:#fff; border-radius:14px; padding:14px; font-weight:800; font-size:16px; }
+.app-cur{ position:absolute; width:30px; left:72%; bottom:-40px; opacity:0; }
+.mov .app.is-viva .app-cur{ animation:duda 4.6s var(--ease) infinite; }
+@keyframes duda{
+  0%{ opacity:0; transform:translate(60px, 60px); }
+  15%{ opacity:1; }
+  40%,62%{ opacity:1; transform:translate(-40px, -86px); }
+  50%{ transform:translate(-44px, -82px); }
+  85%{ opacity:1; transform:translate(70px, -10px); }
+  100%{ opacity:0; transform:translate(90px, 30px); }
+}
+
+/* capítulo 05: pase de abordar, clase Negocios */
+.pase{ display:flex; width:min(100%, 520px); margin-inline:auto; filter:drop-shadow(0 30px 40px rgba(0,0,0,.2)); rotate:3deg; }
+.pase-main{ flex:1; background:#fff; border-radius:20px 0 0 20px; padding:clamp(18px,2.4vw,28px); border-right:2px dashed #cfcfcf; }
+.pase-eti{ display:flex; justify-content:space-between; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#777; }
+.pase-ruta{ display:flex; align-items:center; gap:10px; margin:14px 0 18px; }
+.pase-ruta b{ font-size:clamp(44px,5vw,68px); font-weight:900; letter-spacing:-.04em; line-height:1; }
+.pase-ruta i{ flex:1; height:2px; background:repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 12px); }
+.pase-ruta svg{ width:30px; flex:none; }
+.pase-datos{ display:grid; grid-template-columns:1fr 1fr; gap:12px 18px; }
+.pase-datos div:first-child{ grid-column:1 / -1; }
+.pase-datos dt{ font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#888; }
+.pase-datos dd{ font-size:16px; font-weight:800; letter-spacing:-.01em; }
+.pase-talon{ width:clamp(92px, 9vw, 118px); background:#fff; border-radius:0 20px 20px 0; padding:clamp(18px,2.4vw,28px) 14px; display:flex; flex-direction:column; align-items:center; gap:6px; transform-origin:0 0; will-change:transform; }
+.pase-talon p{ font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#888; }
+.pase-talon b{ font-size:22px; font-weight:900; }
+.barras{ flex:1; width:100%; min-height:80px; margin-top:8px; background:repeating-linear-gradient(0deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 9px, transparent 9px 11px, var(--ink) 11px 12px, transparent 12px 16px); }
+
+/* ---------------- SIN MOVIMIENTO ---------------- */
+html:not(.mov) .hero-pista, html:not(.mov) .ruta-pista, html:not(.mov) .hdn-pista{ height:auto; }
+html:not(.mov) .hero, html:not(.mov) .ruta, html:not(.mov) .hdn{ position:relative; min-height:100svh; height:auto; }
+html:not(.mov) .emp-pista{ height:auto !important; }
+html:not(.mov) .emp{ position:relative; height:auto; padding:80px 0; }
+html:not(.mov) .emp-fila{ flex-wrap:wrap; }
+html:not(.mov) .tarj{ flex-basis:100%; }
+html:not(.mov) .abanico{ display:flex; gap:12px; overflow-x:auto; padding:20px 0 50px; }
+html:not(.mov) .tel{ position:relative; flex:none; }
+html:not(.mov) .mapa .ciudad circle.pt{ transform:none; }
+html:not(.mov) .mapa .ciudad text{ opacity:1; }
+html:not(.mov) .ruta-txt p{ position:static; opacity:1; color:#ddd; }
+html:not(.mov) .cap-pista{ height:auto; }
+html:not(.mov) .cap{ position:relative; height:auto; min-height:80svh; }
+html:not(.mov) .cap-p .pal{ opacity:1; }
+html:not(.mov) .fr-trazo{ stroke-dasharray:none; }
+html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
+</style>
+</head>
+<body>
+
+<div class="pre" data-pre aria-hidden="true">
+  <div class="pre-panel pre-panel--2"></div>
+  <div class="pre-panel">
+    <p class="pre-palabra"><span data-en="I make">Hago</span><b data-pre-palabra>cosas</b></p>
+    <p class="pre-num" data-pre-num>00</p>
+  </div>
+</div>
+<div class="cur" data-cur></div><div class="cur-anillo" data-cur-anillo></div>
+
+<header class="top">
+  <a class="top-nom" href="#inicio">Joaquín Álvarez Mercado</a>
+  <div class="top-der">
+    <a class="chip" href="/" data-en="Current version">Versión actual</a>
+    <button class="chip chip--b" type="button" data-lang-toggle lang="en" aria-label="Read this page in English">EN</button>
+  </div>
+</header>
+<span class="top-prog" data-prog aria-hidden="true"></span>
+<nav class="riel" data-riel aria-label="Capítulos" data-en-aria-label="Chapters"><ol>
+  <li><a href="#cap-1"><b>01</b><span data-en="The border">La frontera</span><i></i></a></li>
+  <li><a href="#cap-2"><b>02</b><span data-en="No budget">Sin presupuesto</span><i></i></a></li>
+  <li><a href="#cap-3"><b>03</b><span data-en="The first failure">El primer fracaso</span><i></i></a></li>
+  <li><a href="#cap-4"><b>04</b><span data-en="Learning to sell">Aprendí a vender</span><i></i></a></li>
+  <li><a href="#cap-5"><b>05</b><span data-en="Abroad">Afuera</span><i></i></a></li>
+  <li><a href="#cap-6"><b>06</b><span data-en="Now">Ahora</span><i></i></a></li>
+  <li><a href="#cap-7"><b>07</b><span data-en="What&#x27;s next">Lo que sigue</span><i></i></a></li>
+</ol></nav>
+<p class="cap-chip" data-cap-chip aria-hidden="true"></p>
+
+<main>
+
+<!-- ===================== PRÓLOGO ===================== -->
+<div class="hero-pista" data-pista="hero">
+<section class="hero" id="inicio" aria-labelledby="hero-t">
+  <h1 class="hero-t" id="hero-t">
+    <span class="hero-l hero-l--1" data-split data-hero-l1 data-en="I make">Hago</span>
+    <span class="hero-l hero-l--2" data-split data-hero-l2 data-en="things.">cosas.</span>
+  </h1>
+  <div class="hero-foto" data-hero-foto><img src="img/retrato-recorte-440.webp" srcset="img/retrato-recorte-440.webp 440w, img/retrato-recorte-620.webp 613w" sizes="(min-width:700px) 470px, 78vw" width="440" height="726" alt="Retrato de Joaquín con saco negro." data-en-alt="Portrait of Joaquín in a black blazer." fetchpriority="high" /></div>
+  <p class="hero-t hero-t--borde" aria-hidden="true">
+    <span class="hero-l hero-l--1" data-split data-hero-l1 data-en="I make">Hago</span>
+    <span class="hero-l hero-l--2" data-split data-hero-l2 data-en="things.">cosas.</span>
+  </p>
+  <div class="hero-pie">
+    <p class="chiste mano"><s data-en="All">Todas</s> <span class="alg" data-en="Some of them">Algunas</span> <span data-en="work.">funcionan.</span></p>
+    <div class="hero-der"><p class="hero-dato" data-en-html="This is the short story of how I got here. &lt;b&gt;7 chapters&lt;/b&gt;, about two minutes.">Esta es la historia corta de cómo llegué aquí. <b>7 capítulos</b>, unos dos minutos.</p>
+    <a class="saltar" href="#cap-6" data-en="Skip to my ventures ↓">Saltar a mis empresas ↓</a></div>
+  </div>
+  <p class="cue" aria-hidden="true" data-en="Scroll">Desliza</p>
+  <div class="iris" data-iris aria-hidden="true"></div>
+</section>
+</div>
+
+
+<div class="capitulo" id="cap-1" data-cap="1">
+<!-- ===================== CAPÍTULO 01 ===================== -->
+<div class="cap-pista cap-pista--ink" data-cap-pista>
+<section class="cap" aria-labelledby="cap-1-t">
+    <p class="cap-num" aria-hidden="true">01</p>
+    <div class="cap-txt">
+      <p class="eti" data-en="Chapter 01 · The border">Capítulo 01 · La frontera</p>
+      <h2 class="cap-t" id="cap-1-t" data-rev-t><span class="ln"><span data-en="Born on">Nací en</span></span><span class="ln"><span data-en="the border.">la frontera.</span></span></h2>
+      <p class="cap-p" data-palabras data-en="I was born in Nuevo Laredo, Tamaulipas. When I was ten we moved up the river to Ciudad Acuña, Coahuila. Two cities facing Texas. Everything started in the second one.">Nací en Nuevo Laredo, Tamaulipas. A los diez años nos mudamos río arriba, a Ciudad Acuña, Coahuila. Dos ciudades frente a Texas. En la segunda empezó todo.</p>
+    </div>
+    <div class="cap-vis">
+      <svg class="frontera" viewBox="0 0 520 440" role="img" aria-label="Mapa: de Nuevo Laredo a Ciudad Acuña, río arriba por el Río Bravo" data-en-aria-label="Map: from Nuevo Laredo up the Rio Grande to Ciudad Acuña">
+        <text class="fr-est" x="330" y="96">TEXAS</text>
+        <text class="fr-est" x="40" y="330">COAHUILA</text>
+        <text class="fr-est" x="300" y="420">TAMAULIPAS</text>
+        <path class="fr-rio" d="M10 40 C 90 70, 120 110, 170 150 S 260 220, 300 250 S 410 330, 510 420"/>
+        <text class="fr-rio-t" x="214" y="170" transform="rotate(37 214 170)" data-en="Rio Grande">Río Bravo</text>
+        <path class="fr-fantasma" d="M352 328 C 300 340, 190 270, 104 146"/>
+        <path class="fr-trazo" data-fr-trazo d="M352 328 C 300 340, 190 270, 104 146"/>
+        <circle class="fr-punto" r="7" cx="352" cy="328" data-fr-punto/>
+        <g class="fr-ciudad fr-ciudad--nl"><circle cx="352" cy="328" r="6"/><text x="366" y="352">Nuevo Laredo</text><text class="fr-anio" x="366" y="374" data-en="0 to 10">0 a 10</text></g>
+        <g class="fr-ciudad fr-ciudad--ac" data-fr-ac><circle cx="104" cy="146" r="6"/><text x="22" y="122">Ciudad Acuña</text><text class="fr-anio" x="22" y="100" data-en="10 onward">10 en adelante</text></g>
+      </svg>
+    </div>
+</section>
+</div>
+</div>
+
+<div class="capitulo" id="cap-2" data-cap="2">
+<!-- ===================== CAPÍTULO 02 ===================== -->
+<div class="cap-pista cap-pista--paper" data-cap-pista>
+<section class="cap cap--solo" aria-labelledby="cap-2-t">
+    <p class="cap-num" aria-hidden="true">02</p>
+    <div class="cap-txt">
+      <p class="eti" data-en="Chapter 02 · No budget">Capítulo 02 · Sin presupuesto</p>
+      <h2 class="cap-t" id="cap-2-t" data-rev-t><span class="ln"><span data-en="The park">El parque</span></span><span class="ln"><span data-en="was a mess.">estaba sucio.</span></span></h2>
+      <p class="cap-p" data-palabras data-en="The park in my city was full of trash, and I had no money to do anything about it. I got contacts, donations and my school&#x27;s support, and we started a movement.">El parque de mi ciudad estaba lleno de basura y yo no tenía dinero para hacer nada. Conseguí contactos, donaciones y el apoyo de mi escuela, y armamos un movimiento.</p>
+    </div>
+    
+</section>
+</div>
+<!-- ===================== ACUÑA SIN HUELLA ===================== -->
+<section class="acuna" id="acuna" aria-labelledby="acuna-t">
+  <div class="wrap">
+    <p class="eti" data-en="Environment">Medio ambiente</p>
+    <h2 class="gran-t" id="acuna-t" data-rev-t><span class="ln"><span>Acuña</span></span><span class="ln"><span data-en="Sin Huella">Sin Huella</span></span></h2>
+    <p class="lead" data-rev data-en="An environmental movement I co-founded in Ciudad Acuña. Two clean-up drives, a bottle-for-tree trade and talks in schools.">Un movimiento ambiental que cofundé en Ciudad Acuña. Dos jornadas de limpieza, un canje de botellas por árboles y pláticas en escuelas.</p>
+
+    <div class="stats">
+      <div class="stat" data-rev><b data-odo="100">100</b><span data-en="volunteers at the first drive">voluntarios en la primera jornada</span></div>
+      <div class="stat" data-rev style="--dl:.1s"><b data-odo="160">160</b><span data-en="volunteers at the second">voluntarios en la segunda</span></div>
+      <div class="stat" data-rev style="--dl:.2s"><b data-odo="60">~60</b><span data-en="bags of trash">bolsas de basura</span></div>
+    </div>
+
+    <div class="canje" data-rev>
+      <p class="canje-num"><span data-odo="1,400">1,400</span> → 14<small data-en="plastic bottles traded for trees planted on campus, with the city's Ecology Department.">botellas de plástico, cambiadas por árboles plantados en el campus, con el Departamento de Ecología del municipio.</small></p>
+      <div class="arboles" aria-hidden="true" data-arboles></div>
+    </div>
+
+    <div class="collage">
+      <figure class="c1 revela" data-rev-img data-par="-.06"><img src="/assets/img/acuna-grupo-1000.webp" width="1000" height="667" loading="lazy" alt="Voluntarios detrás de una montaña de bolsas de basura, al terminar una jornada de limpieza." data-en-alt="Volunteers behind a pile of trash bags at the end of a clean-up drive." /><figcaption data-en="A clean-up drive">Una de las jornadas</figcaption></figure>
+      <figure class="c2 revela" data-rev-img data-par=".08"><img src="/assets/img/acuna-fundadores-600.webp" width="600" height="400" loading="lazy" alt="Los dos fundadores de Acuña Sin Huella junto al agua." data-en-alt="The two founders of Acuña Sin Huella by the water." /><figcaption data-en="The two founders">Los dos fundadores</figcaption></figure>
+      <figure class="c3 revela" data-rev-img data-par=".04"><img src="/assets/img/acuna-arboles-500.webp" width="500" height="667" loading="lazy" alt="Los árboles del canje, todavía en sus bolsas de vivero." data-en-alt="The trees from the trade, still in their nursery bags." /><figcaption data-en="The 14 trees">Los 14 árboles</figcaption></figure>
+      <figure class="c4 revela" data-rev-img data-par="-.04"><img src="/assets/img/acuna-letrero-500.webp" width="500" height="667" loading="lazy" alt="Joaquín sostiene un letrero pintado a mano que dice «No tirar basura en este lugar»." data-en-alt="Joaquín holds a hand-painted sign that reads “No tirar basura en este lugar” (Don't dump trash here)." /><figcaption data-en="Me, at a clean-up">Yo, en una jornada</figcaption></figure>
+    </div>
+
+    <div class="otro" data-rev>
+      <span data-en-html="Talks on saving water at &lt;b&gt;3&lt;/b&gt; middle schools, with the Museo del Agua.">Pláticas sobre el cuidado del agua en <b>3</b> secundarias, con el Museo del Agua.</span>
+      <span data-en="2024–2025: elected student representative, University Council of UAdeC.">2024–2025: representante estudiantil electo, Consejo Universitario de la UAdeC.</span>
+      <a href="https://www.instagram.com/acuna.sin.huella/" target="_blank" rel="noopener" data-cursor="IG">@acuna.sin.huella ↗</a>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="capitulo" id="cap-3" data-cap="3">
+<!-- ===================== CAPÍTULO 03 ===================== -->
+<div class="cap-pista cap-pista--cream" data-cap-pista>
+<section class="cap" aria-labelledby="cap-3-t">
+    <p class="cap-num" aria-hidden="true">03</p>
+    <div class="cap-txt">
+      <p class="eti" data-en="Chapter 03 · The first failure">Capítulo 03 · El primer fracaso</p>
+      <h2 class="cap-t" id="cap-3-t" data-rev-t><span class="ln"><span data-en="I built an app.">Hice una app.</span></span><span class="ln"><span data-en="It made $0.">Ganó $0.</span></span></h2>
+      <p class="cap-p" data-palabras data-en="Then I built an app and couldn&#x27;t get it to make money. That&#x27;s when I learned that building something isn&#x27;t enough: you also have to know how to sell it.">Después hice una app y no logré que ganara dinero. Ahí entendí que construir algo no basta: también hay que saber venderlo.</p>
+    </div>
+    <div class="cap-vis">
+      <div class="app" data-esc>
+        <div class="app-pant">
+          <p class="app-cab"><span data-en="My app">Mi app</span><i></i></p>
+          <p class="app-eti" data-en="Revenue this month">Ingresos del mes</p>
+          <p class="app-num">$0<small>.00</small></p>
+          <svg class="app-graf" viewBox="0 0 200 80" aria-hidden="true"><path class="app-ejes" d="M0 79 H200"/><path class="app-linea" data-app-linea d="M0 72 L200 72"/></svg>
+          <p class="app-vacio" data-en="No sales yet">Aún no hay ventas</p>
+          <span class="app-btn" data-en="Buy">Comprar</span>
+          <svg class="app-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l14 10-6 1.4-3.4 6.6z" fill="#fff" stroke="#0b0b0b" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+</section>
+</div>
+</div>
+
+<div class="capitulo" id="cap-4" data-cap="4">
+<!-- ===================== CAPÍTULO 04 ===================== -->
+<div class="cap-pista cap-pista--ink" data-cap-pista>
+<section class="cap cap--solo" aria-labelledby="cap-4-t">
+    <p class="cap-num" aria-hidden="true">04</p>
+    <div class="cap-txt">
+      <p class="eti" data-en="Chapter 04 · Learning to sell">Capítulo 04 · Aprendí a vender</p>
+      <h2 class="cap-t" id="cap-4-t" data-rev-t><span class="ln"><span data-en="So I made">Entonces</span></span><span class="ln"><span data-en="videos.">hice videos.</span></span></h2>
+      <p class="cap-p" data-palabras data-en="I started explaining how real businesses work, one minute at a time. One video passed a million views from an account with 3,000 followers. Marketing turned out to be my thing.">Empecé a explicar en un minuto cómo funcionan negocios reales. Un video pasó el millón de vistas desde una cuenta con 3,000 seguidores. El marketing resultó ser lo mío.</p>
+    </div>
+    
+</section>
+</div>
+<!-- ===================== HABLEMOS DE NEGOCIOS ===================== -->
+<div class="hdn-pista" data-pista="hdn" id="hdn">
+<section class="hdn" aria-labelledby="hdn-t">
+  <div class="hdn-cab">
+    <div>
+      <p class="eti" data-en="Content">Contenido</p>
+      <h2 id="hdn-t">Hablemos<br/>de Negocios</h2>
+    </div>
+    <p class="hdn-big"><b><span data-odo="1.4">1.4</span>M</b><small data-en="views across 5 videos">vistas en 5 videos</small></p>
+  </div>
+  <div class="abanico" data-abanico>
+    <div class="tel"><video muted loop playsinline preload="metadata" poster="/assets/img/abre-kidzania-360.webp" src="/assets/video/abre-kidzania.mp4"></video><span>KidZania</span></div>
+    <div class="tel"><video muted loop playsinline preload="metadata" poster="/assets/img/abre-kavak-360.webp" src="/assets/video/abre-kavak.mp4"></video><span>Kavak</span></div>
+    <div class="tel"><video muted loop playsinline preload="metadata" poster="/assets/img/abre-trisol-360.webp" src="/assets/video/abre-trisol.mp4"></video><span>Trisol · 1.1M</span></div>
+    <div class="tel"><video muted loop playsinline preload="metadata" poster="/assets/img/abre-clip-360.webp" src="/assets/video/abre-clip.mp4"></video><span>Clip</span></div>
+    <div class="tel"><video muted loop playsinline preload="metadata" poster="/assets/img/abre-theory11-360.webp" src="/assets/video/abre-theory11.mp4"></video><span>theory11</span></div>
+  </div>
+  <div>
+    <p class="subs" data-subs aria-hidden="true"><span>Hablemos</span><span>de</span><span>negocios.</span></p>
+    <div class="hdn-pie">
+      <p data-en-html="One-minute videos that explain how a real business works. The Trisol one passed &lt;b&gt;1.1 million views&lt;/b&gt; from an account with 3,000 followers.">Videos de un minuto que explican cómo funciona un negocio real. El de Trisol pasó <b>1.1 millones de vistas</b> con una cuenta de 3,000 seguidores.</p>
+      <div class="links">
+        <a class="btn btn--lleno" href="https://www.instagram.com/reel/DbmOgAZBFpU/" target="_blank" rel="noopener" data-en="Watch Trisol ↗">Ver Trisol ↗</a>
+        <a class="btn" href="https://www.instagram.com/joaquin.alvarezm" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn" href="https://www.tiktok.com/@joaquinalvarez614" target="_blank" rel="noopener">TikTok</a>
+        <a class="btn" href="/media-kit">Media kit</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+</div>
+
+<div class="capitulo" id="cap-5" data-cap="5">
+<!-- ===================== CAPÍTULO 05 ===================== -->
+<div class="cap-pista cap-pista--yellow" data-cap-pista>
+<section class="cap" aria-labelledby="cap-5-t">
+    <p class="cap-num" aria-hidden="true">05</p>
+    <div class="cap-txt">
+      <p class="eti" data-en="Chapter 05 · Abroad">Capítulo 05 · Afuera</p>
+      <h2 class="cap-t" id="cap-5-t" data-rev-t><span class="ln"><span data-en="I left">Me fui</span></span><span class="ln"><span data-en="Mexico.">de México.</span></span></h2>
+      <p class="cap-p" data-palabras data-en="I was going to study Government. I chose business instead, and chose to learn it abroad: at TETR each term is in a different country, from India to Dubai and Shanghai.">Iba a estudiar Gobierno. Elegí negocios, y elegí aprenderlos afuera: en TETR estudio cada semestre en un país distinto, de India a Dubái y Shanghái.</p>
+    </div>
+    <div class="cap-vis">
+      <div class="pase" data-pase>
+        <div class="pase-main">
+          <p class="pase-eti"><span data-en="Boarding pass">Pase de abordar</span><span>TETR</span></p>
+          <div class="pase-ruta"><b>MX</b><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="currentColor" transform="rotate(90 12 12)"/></svg><i></i><b>IN</b></div>
+          <dl class="pase-datos">
+            <div><dt data-en="Passenger">Pasajero</dt><dd>ÁLVAREZ MERCADO / JOAQUÍN</dd></div>
+            <div><dt data-en="Class">Clase</dt><dd data-en="Business">Negocios</dd></div>
+            <div><dt data-en="Then">Después</dt><dd data-en="Dubai · Shanghai">Dubái · Shanghái</dd></div>
+            <div><dt data-en="Return">Regreso</dt><dd data-en="Mexico">México</dd></div>
+          </dl>
+        </div>
+        <div class="pase-talon" data-pase-talon>
+          <p data-en="Seat">Asiento</p><b>2026</b><span class="barras" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+</section>
+</div>
+<!-- ===================== LA RUTA ===================== -->
+<div class="ruta-pista" data-pista="ruta">
+<section class="ruta" aria-labelledby="ruta-t">
+  <div>
+    <p class="eti" data-en="The route">La ruta</p>
+    <h2 id="ruta-t" data-en="One term in each country.">Un semestre en cada país.</h2>
+  </div>
+  <svg class="mapa" viewBox="0 0 1000 420" role="img" aria-label="Ruta: México, India, Dubái, Shanghái y de vuelta a México" data-en-aria-label="Route: Mexico, India, Dubai, Shanghai and back to Mexico">
+    <g class="grid">
+      <line x1="0" y1="60" x2="1000" y2="60"/><line x1="0" y1="160" x2="1000" y2="160"/><line x1="0" y1="260" x2="1000" y2="260"/><line x1="0" y1="360" x2="1000" y2="360"/>
+      <line x1="100" y1="0" x2="100" y2="420"/><line x1="300" y1="0" x2="300" y2="420"/><line x1="500" y1="0" x2="500" y2="420"/><line x1="700" y1="0" x2="700" y2="420"/><line x1="900" y1="0" x2="900" y2="420"/>
+    </g>
+    <path class="linea-fantasma" d="M225 240 C 400 120, 560 150, 714 215 C 690 240, 670 236, 653 224 C 720 150, 790 160, 836 207 C 760 20, 360 20, 225 240"/>
+    <path class="linea" data-linea d="M225 240 C 400 120, 560 150, 714 215 C 690 240, 670 236, 653 224 C 720 150, 790 160, 836 207 C 760 20, 360 20, 225 240"/>
+    <circle class="avion" r="6" data-avion cx="225" cy="240"/>
+    <g class="ciudad" data-ciudad="0"><circle class="halo" cx="225" cy="240" r="7"/><circle class="pt" cx="225" cy="240" r="7"/><text x="190" y="285" data-en="Mexico">México</text></g>
+    <g class="ciudad" data-ciudad="1"><circle class="halo" cx="714" cy="215" r="7"/><circle class="pt" cx="714" cy="215" r="7"/><text x="728" y="252">India</text></g>
+    <g class="ciudad" data-ciudad="2"><circle class="halo" cx="653" cy="224" r="7"/><circle class="pt" cx="653" cy="224" r="7"/><text x="560" y="262" data-en="Dubai">Dubái</text></g>
+    <g class="ciudad" data-ciudad="3"><circle class="halo" cx="836" cy="207" r="7"/><circle class="pt" cx="836" cy="207" r="7"/><text x="850" y="200" data-en="Shanghai">Shanghái</text></g>
+  </svg>
+  <div class="ruta-txt">
+    <p data-paso="0"><b data-en="Mexico">México</b><span data-en="Where I'm from.">De donde vengo.</span></p>
+    <p data-paso="1"><b>India</b><span data-en="Where I study now, at TETR.">Donde estudio ahora, en TETR.</span></p>
+    <p data-paso="2"><b data-en="Dubai">Dubái</b><span data-en="Another term of the program.">Otro semestre del programa.</span></p>
+    <p data-paso="3"><b data-en="Shanghai">Shanghái</b><span data-en="From January.">Desde enero.</span></p>
+    <p data-paso="4"><b data-en="Back to Mexico">De vuelta a México</b><span data-en="What I learn, I take back home.">Lo que aprendo, lo llevo a casa.</span></p>
+  </div>
+</section>
+</div>
+
+<!-- ===================== CINTA DE NÚMEROS ===================== -->
+<section class="cinta" aria-label="Números" data-en-aria-label="Numbers">
+  <div class="fila fila--1" data-fila="1">
+    <span><i>1.4M</i> <span data-en="views">vistas</span> <svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.4h7.4z" fill="currentColor"/></svg></span>
+    <span><i>260</i> <span data-en="volunteers">voluntarios</span> <svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.4h7.4z" fill="currentColor"/></svg></span>
+    <span><i>4</i> <span data-en="ventures">empresas</span> <svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.4h7.4z" fill="currentColor"/></svg></span>
+    <span><i>3</i> <span data-en="countries">países</span> <svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.4h7.4z" fill="currentColor"/></svg></span>
+  </div>
+  <div class="fila fila--2" data-fila="2" aria-hidden="true">
+    <span><i>1,400</i> <span data-en="bottles">botellas</span> → <i>14</i> <span data-en="trees">árboles</span> <svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.4h7.4z" fill="currentColor"/></svg></span>
+    <span><i>30K+</i> <span data-en="views for Berri">vistas para Berri</span> <svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.4h7.4z" fill="currentColor"/></svg></span>
+    <span><i>1.1M</i> <span data-en="in one video">en un video</span> <svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.4h7.4z" fill="currentColor"/></svg></span>
+  </div>
+</section>
+
+</div>
+
+<div class="capitulo" id="cap-6" data-cap="6">
+<!-- ===================== CAPÍTULO 06 ===================== -->
+<div class="cap-pista cap-pista--paper" data-cap-pista>
+<section class="cap cap--solo" aria-labelledby="cap-6-t">
+    <p class="cap-num" aria-hidden="true">06</p>
+    <div class="cap-txt">
+      <p class="eti" data-en="Chapter 06 · Now">Capítulo 06 · Ahora</p>
+      <h2 class="cap-t" id="cap-6-t" data-rev-t><span class="ln"><span data-en="Now">Ahora</span></span><span class="ln"><span data-en="I build.">construyo.</span></span></h2>
+      <p class="cap-p" data-palabras data-en="Today I don&#x27;t just study. I&#x27;m building real companies with real partners, across India, China and Mexico. There are four, each at a different stage.">Hoy no solo estudio. Estoy armando empresas reales, con socios reales, entre India, China y México. Son cuatro, cada una en una etapa distinta.</p>
+    </div>
+    
+</section>
+</div>
+<!-- ===================== EMPRESAS ===================== -->
+<div class="emp-pista" data-pista="emp" id="empresas">
+<section class="emp" aria-labelledby="emp-t">
+  <div class="emp-fila" data-emp-fila>
+    <div class="emp-intro">
+      <p class="eti" data-en="Ventures">Empresas</p>
+      <h2 id="emp-t" data-en="Four ventures">Cuatro empresas</h2>
+      <p data-en="From the furthest along to the newest.">De la más avanzada a la más nueva.</p>
+      <p class="flecha" aria-hidden="true"><span data-en="Keep scrolling">Sigue bajando</span><i></i></p>
+    </div>
+
+    <article class="tarj tarj--berri">
+      <div class="tarj-top">
+        <div><p class="tarj-num">01</p><h3>Berri.co</h3><p class="rol" data-en="Co-founder · Logistics &amp; Digital Lead">Cofundador · Líder de logística y digital</p></div>
+        <span class="estado" data-en="Selling">Vendiendo</span>
+      </div>
+      <div class="tarj-esc esc" data-esc>
+        <svg viewBox="0 0 400 260" aria-hidden="true">
+          <defs><clipPath id="clip-baya"><circle cx="200" cy="96" r="40"/></clipPath></defs>
+          <g class="baya">
+            <path d="M200 50 l-10 -18 M200 50 l12 -16 M200 50 l0 -22" stroke="#4caf50" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="200" cy="96" r="40" fill="#e0314f"/>
+            <g fill="#ff6b81"><circle cx="184" cy="80" r="5"/><circle cx="204" cy="74" r="5"/><circle cx="220" cy="90" r="5"/><circle cx="192" cy="100" r="5"/><circle cx="212" cy="110" r="5"/><circle cx="180" cy="116" r="5"/><circle cx="224" cy="118" r="4"/></g>
+            <g clip-path="url(#clip-baya)"><rect class="cubierta" x="150" y="96" width="100" height="44" fill="#5a2a1a" style="transform-origin:200px 140px"/></g>
+            <circle class="gota" cx="200" cy="140" r="5" fill="#5a2a1a"/>
+          </g>
+          <g class="ola"><path d="M-20 200 q 30 -14 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 V 260 H -20z" fill="#5a2a1a"/></g>
+        </svg>
+      </div>
+      <div class="tarj-pie">
+        <p data-en="Whole raspberries dipped in chocolate, made to order in Gurugram and delivered across Delhi NCR. I built the online store, the ordering system, the ERP and the WhatsApp and Instagram bots.">Frambuesas enteras bañadas en chocolate, hechas al momento en Gurugram y entregadas en Delhi NCR. Construí la tienda en línea, el sistema de pedidos, el ERP y los bots de WhatsApp e Instagram.</p>
+        <div class="dato"><b>30K+</b><small data-en="organic views, 4 videos">vistas orgánicas, 4 videos</small></div>
+      </div>
+    </article>
+
+    <article class="tarj tarj--pee">
+      <div class="tarj-top">
+        <div><p class="tarj-num">02</p><h3>Pee Safe → MX</h3><p class="rol" data-en="Founder">Fundador</p></div>
+        <span class="estado" style="--c:var(--yellow)" data-en="In progress">En proceso</span>
+      </div>
+      <div class="tarj-esc esc" data-esc>
+        <svg viewBox="0 0 740 260" aria-hidden="true">
+          <path d="M60 200 C 220 30, 520 30, 680 200" fill="none" stroke="#444" stroke-width="2.5" stroke-dasharray="6 9"/>
+          <circle cx="60" cy="200" r="9" fill="#fff"/><text x="38" y="240" fill="#fff" font-size="22" font-weight="800">IN</text>
+          <circle cx="680" cy="200" r="9" fill="#fcd404"/><text x="658" y="240" fill="#fcd404" font-size="22" font-weight="800">MX</text>
+          <g class="caja"><rect x="-26" y="-22" width="52" height="44" rx="4" fill="#fff"/><rect x="-26" y="-22" width="52" height="10" fill="#ddd"/><text x="0" y="12" text-anchor="middle" font-size="11" font-weight="900" fill="#111">PEE SAFE</text></g>
+          <g font-size="15" font-weight="700">
+            <text x="180" y="250" fill="#fcd404" class="paso-on" data-en="1. Order">1. Pedido</text>
+            <text x="290" y="250" fill="#777" data-en="2. Import">2. Importación</text>
+            <text x="440" y="250" fill="#777" data-en="3. Customs">3. Aduana</text>
+            <text x="550" y="250" fill="#777">4. COFEPRIS</text>
+          </g>
+        </svg>
+      </div>
+      <div class="tarj-pie">
+        <p data-en="Bringing Pee Safe's toilet seat sanitizer, an Indian brand, to Mexico: a first order of about 2,340 units in negotiation, plus import, customs and COFEPRIS registration.">Estoy trayendo a México el sanitizante para asiento de baño de Pee Safe, marca de India: un primer pedido de unas 2,340 unidades en negociación, más importación, aduana y registro ante COFEPRIS.</p>
+        <div class="dato"><b>~2,340</b><small data-en="units, first order">unidades, primer pedido</small></div>
+      </div>
+    </article>
+
+    <article class="tarj tarj--scan">
+      <div class="tarj-top">
+        <div><p class="tarj-num">03</p><h3>ScaNxt → MX</h3><p class="rol" data-en="With Emiliano">Con Emiliano</p></div>
+        <span class="estado" style="--c:var(--tape)" data-en="Exploring">Explorando</span>
+      </div>
+      <div class="tarj-esc esc" data-esc>
+        <svg viewBox="0 0 400 240" aria-hidden="true">
+          <g stroke="#9cc79a" stroke-width="1.5">
+            <path d="M20 230 L140 90 M100 230 L175 90 M180 230 L210 90 M260 230 L245 90 M340 230 L280 90 M400 220 L315 90" />
+            <path d="M40 210 H370 M70 170 H340 M100 135 H310 M120 108 H290" />
+          </g>
+          <g><circle class="radar" cx="130" cy="170" r="12" fill="none" stroke="#1f9d55" stroke-width="2"/><circle cx="130" cy="170" r="6" fill="#1f9d55"/></g>
+          <g><circle class="radar" cx="260" cy="135" r="10" fill="none" stroke="#1f9d55" stroke-width="2" style="animation-delay:.8s"/><circle cx="260" cy="135" r="5" fill="#1f9d55"/></g>
+          <g><circle class="radar" cx="200" cy="210" r="12" fill="none" stroke="#1f9d55" stroke-width="2" style="animation-delay:1.6s"/><circle cx="200" cy="210" r="6" fill="#1f9d55"/></g>
+          <g font-size="13" font-weight="800" fill="#0f5132"><rect x="270" y="20" width="120" height="58" rx="10" fill="#fff"/><text x="284" y="44" data-en="Soil moisture">Humedad suelo</text><text x="284" y="66" font-size="18" data-humedad>34%</text></g>
+          <text x="16" y="34" font-size="22" font-weight="900" fill="#0f5132">Bajío</text>
+        </svg>
+      </div>
+      <div class="tarj-pie">
+        <p data-en="Exploring how to bring ScaNxt's IoT farm sensors, from an Indian precision-agriculture company, to Mexico's Bajío region.">Explorando llevar al Bajío los sensores agrícolas IoT de ScaNxt, una empresa india de agricultura de precisión.</p>
+        <div class="dato"><b>IoT</b><small data-en="precision agriculture">agricultura de precisión</small></div>
+      </div>
+    </article>
+
+    <article class="tarj tarj--hachi">
+      <div class="tarj-top">
+        <div><p class="tarj-num">04</p><h3>Hachi</h3><p class="rol" data-en="With Franco, Tiago and Lázaro">Con Franco, Tiago y Lázaro</p></div>
+        <span class="estado" style="--c:var(--red)" data-en="Just starting">Empezando</span>
+      </div>
+      <div class="tarj-esc esc" data-esc>
+        <svg viewBox="0 0 400 260" aria-hidden="true">
+          <circle class="collar" cx="200" cy="110" r="78" fill="none" stroke="#0b0b0b" stroke-width="16" stroke-dasharray="40 8"/>
+          <circle cx="200" cy="110" r="78" fill="none" stroke="#3b62bd" stroke-width="5"/>
+          <rect x="188" y="182" width="24" height="16" rx="4" fill="#0b0b0b"/>
+          <g class="placa"><circle cx="200" cy="232" r="26" fill="#0b0b0b"/><path d="M200 198 v12" stroke="#0b0b0b" stroke-width="5"/><text x="200" y="238" text-anchor="middle" font-size="15" font-weight="900" fill="#fcd404">HACHI</text></g>
+        </svg>
+      </div>
+      <div class="tarj-pie">
+        <p data-en="A dog collar we'll launch on Kickstarter from China.">Un collar para perro que vamos a lanzar en Kickstarter desde China.</p>
+        <div class="dato"><b>Kickstarter</b><small data-en="from China">desde China</small></div>
+      </div>
+    </article>
+  </div>
+</section>
+</div>
+
+<!-- ===================== PÁGINAS WEB ===================== -->
+<section class="web" id="web" aria-labelledby="web-t">
+  <div class="wrap">
+    <p class="eti" data-en="Web design">Diseño web</p>
+    <h2 class="gran-t" id="web-t" data-rev-t><span class="ln"><span data-en="Websites">Páginas</span></span><span class="ln"><span data-en="that work.">que sirven.</span></span></h2>
+    <p class="lead" data-rev data-en="I design and build websites that make sense in seconds, especially on a phone. Design and user experience first.">Diseño y hago páginas que se entienden en segundos, sobre todo en el teléfono. Primero el diseño y la experiencia de usuario.</p>
+    <ul class="sitios">
+      <li data-rev><a class="sitio" href="https://berri.co.in" target="_blank" rel="noopener" data-tilt data-cursor="Ver"><span class="nav"><span class="nav-barra"><i></i><i></i><i></i><span>berri.co.in</span></span><img src="/assets/img/sitio-berri-1080.webp" width="1080" height="675" loading="lazy" alt="Página de Berri: frambuesas cubiertas de chocolate." data-en-alt="Berri's website: chocolate-covered raspberries." /></span><b>Berri</b><small data-en="Chocolate-covered raspberries in Gurugram, India">Frambuesas con chocolate, en Gurugram, India</small></a></li>
+      <li data-rev style="--dl:.12s"><a class="sitio" href="/" data-tilt data-cursor="Ver"><span class="nav"><span class="nav-barra"><i></i><i></i><i></i><span>joaquinalvarezmercado.vercel.app</span></span><img src="/assets/img/sitio-portafolio-1080.webp" width="1080" height="675" loading="lazy" alt="Mi página actual: el inicio con la mesa de objetos." data-en-alt="My current page: the start, with the table of objects." /></span><b data-en="My current page">Mi página actual</b><small data-en="The version with the table of objects">La versión con la mesa de objetos</small></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== AHORA ===================== -->
+<section class="ahora" id="ahora" aria-labelledby="ahora-t">
+  <div class="wrap ahora-cab">
+    <h2 class="gran-t" data-rev-t><span class="ln"><span data-en="Now">Ahora</span></span></h2>
+    <div class="postit" data-rev-postit>
+      <h2 id="ahora-t" data-en="Lately">Últimamente</h2>
+      <ul>
+        <li data-en="Studying at TETR College: India now, Shanghai from January.">Estudiando en TETR College: India ahora, Shanghái desde enero.</li>
+        <li data-en="Building Berri, Pee Safe México, ScaNxt México and Hachi.">Construyendo Berri, Pee Safe México, ScaNxt México y Hachi.</li>
+        <li data-en="Making content about business and school.">Haciendo contenido sobre negocios y la escuela.</li>
+      </ul>
+    </div>
+  </div>
+  <ul class="tira" data-tira aria-label="Fotos de India" data-en-aria-label="Photos from India">
+    <li class="foto" style="--r:-3deg"><img src="/assets/img/ahora-orientacion-400.webp" width="400" height="533" loading="lazy" alt="Joaquín en la orientación de TETR College of Business." data-en-alt="Joaquín at TETR College of Business orientation." /><p data-en="First days">Los primeros días</p></li>
+    <li class="foto" style="--r:2deg"><img src="/assets/img/ahora-grupo-480.webp" width="480" height="360" loading="lazy" alt="Una cena con unos treinta compañeros." data-en-alt="A dinner with about thirty classmates." /><p data-en="My TETR cohort">Mi generación de TETR</p></li>
+    <li class="foto" style="--r:-2deg"><img src="/assets/img/ahora-build-400.webp" width="400" height="533" loading="lazy" alt="Joaquín bajo un letrero de luz que dice «Build»." data-en-alt="Joaquín under a light sign that reads “Build”." /><p data-en="Build something great">Construye algo grande</p></li>
+    <li class="foto" style="--r:4deg"><img src="/assets/img/ahora-peesafe-360.webp" width="360" height="480" loading="lazy" alt="Selfie de Joaquín frente al letrero de Pee Safe." data-en-alt="Joaquín's selfie in front of the Pee Safe sign." /><p data-en="Connecting with brands">Conectando con marcas</p></li>
+    <li class="foto" style="--r:3deg"><img src="/assets/img/ahora-corbata-400.webp" width="400" height="533" loading="lazy" alt="Joaquín de camisa y corbata." data-en-alt="Joaquín in a shirt and tie." /><p data-en="Work">A trabajar</p></li>
+    <li class="foto" style="--r:-2deg"><img src="/assets/img/ahora-delhi-480.webp" width="480" height="320" loading="lazy" alt="Cinco amigos de noche en Nueva Delhi." data-en-alt="Five friends at night in New Delhi." /><p data-en="New Delhi, at night">Nueva Delhi, de noche</p></li>
+    <li class="foto" style="--r:2deg"><img src="/assets/img/ahora-taj-400.webp" width="400" height="533" loading="lazy" alt="Joaquín frente al Taj Mahal." data-en-alt="Joaquín in front of the Taj Mahal." /><p>Taj Mahal, Agra</p></li>
+    <li class="foto" style="--r:-4deg"><img src="/assets/img/ahora-respiro-400.webp" width="400" height="533" loading="lazy" alt="Joaquín recostado en un sillón blanco." data-en-alt="Joaquín lounging on a white couch." /><p data-en="A breather">Un respiro</p></li>
+    <li class="foto" style="--r:5deg"><img src="/assets/img/ahora-brazos-400.webp" width="400" height="533" loading="lazy" alt="Joaquín con los brazos arriba." data-en-alt="Joaquín with his arms up." /><p data-en="Do your best">Da lo mejor de ti</p></li>
+  </ul>
+  <p class="tira-pista" aria-hidden="true" data-en="← Drag the photos →">← Arrastra las fotos →</p>
+</section>
+
+</div>
+
+<div class="capitulo" id="cap-7" data-cap="7">
+<!-- ===================== CAPÍTULO 07 ===================== -->
+<div class="cap-pista cap-pista--ink" data-cap-pista>
+<section class="cap cap--solo" aria-labelledby="cap-7-t">
+    <p class="cap-num" aria-hidden="true">07</p>
+    <div class="cap-txt">
+      <p class="eti" data-en="Chapter 07 · What&#x27;s next">Capítulo 07 · Lo que sigue</p>
+      <h2 class="cap-t" id="cap-7-t" data-rev-t><span class="ln"><span data-en="This is just">Esto apenas</span></span><span class="ln"><span data-en="the start.">empieza.</span></span></h2>
+      <p class="cap-p" data-palabras data-en="I want to build companies that cross borders, the way I did. If you want to be in the next chapter, write to me.">Quiero construir empresas que crucen fronteras, como lo hice yo. Si quieres estar en el siguiente capítulo, escríbeme.</p>
+    </div>
+    
+</section>
+</div>
+<!-- ===================== HABLEMOS ===================== -->
+<section class="hab" id="hablemos" aria-labelledby="hab-t">
+  <div class="wrap">
+    <h2 class="hab-t" id="hab-t" data-split data-en="Let's talk.">Hablemos.</h2>
+    <div class="hab-grid">
+      <div>
+        <p class="hab-sub" data-en="If something here got you curious, you need a website or you want a video for your brand, write to me. I'll be the one who answers.">Si algo de aquí te dio curiosidad, necesitas una página o quieres un video para tu marca, escríbeme. Contesto yo.</p>
+        <a class="correo" href="mailto:joaquinalvarezme@gmail.com" data-magnet data-copiar="joaquinalvarezme@gmail.com">joaquinalvarezme@gmail.com <em data-copiado data-en="copy">copiar</em></a>
+        <p class="hora" data-hora data-tz="Asia/Kolkata">India</p>
+        <a class="kit" href="/media-kit" data-cursor="Kit"><span>Media kit<small data-en="1.65M views · 8,047 followers · 10.8% engagement">1.65 M de vistas · 8,047 seguidores · 10.8% de engagement</small></span></a>
+      </div>
+      <ul class="redes">
+        <li><a href="https://www.instagram.com/joaquin.alvarezm" target="_blank" rel="noopener"><span>Instagram<small>@joaquin.alvarezm</small></span></a></li>
+        <li><a href="https://www.tiktok.com/@joaquinalvarez614" target="_blank" rel="noopener"><span>TikTok<small>@joaquinalvarez614</small></span></a></li>
+        <li><a href="https://www.youtube.com/@joaquinalvarezmercado" target="_blank" rel="noopener"><span>YouTube<small>@joaquinalvarezmercado</small></span></a></li>
+        <li><a href="https://www.linkedin.com/in/joaquin-alvarez-mercado" target="_blank" rel="noopener"><span>LinkedIn<small data-en="The formal version">La versión formal</small></span></a></li>
+      </ul>
+    </div>
+    <footer class="pie">
+      <span>© 2026 Joaquín Álvarez Mercado</span>
+      <span data-en="v2 · the story (draft)">v2 · la historia (borrador)</span>
+    </footer>
+  </div>
+</section>
+
+</div>
+
+</main>
+
+<script>
+(function(){
+  var d = document.documentElement, $ = function(s, c){ return (c||document).querySelector(s); }, $$ = function(s, c){ return [].slice.call((c||document).querySelectorAll(s)); };
+  var MOV = d.classList.contains('mov');
+  var clamp = function(v, a, b){ return Math.min(b, Math.max(a, v)); };
+  var lerp = function(a, b, t){ return a + (b - a) * t; };
+
+  /* ---------- letras sueltas para animar ---------- */
+  function partir(el){
+    var txt = el.textContent;
+    el.dataset.txt = txt;
+    el.innerHTML = '';
+    var sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = txt; el.appendChild(sr);
+    var i = 0;
+    txt.split('').forEach(function(c){
+      var s = document.createElement('span');
+      s.setAttribute('aria-hidden', 'true');
+      if (c === ' '){ s.className = 'sp'; s.textContent = ' '; }
+      else { s.className = 'ch'; s.textContent = c; s.style.setProperty('--i', i++); }
+      el.appendChild(s);
+    });
+  }
+
+  /* ---------- palabras que se encienden al bajar ---------- */
+  function partirPal(el){
+    var txt = el.textContent;
+    el.dataset.txt = txt;
+    el.innerHTML = '';
+    var sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = txt; el.appendChild(sr);
+    txt.split(/\s+/).forEach(function(w, i){
+      if (i) el.appendChild(document.createTextNode(' '));
+      var s = document.createElement('span'); s.className = 'pal'; s.setAttribute('aria-hidden', 'true'); s.textContent = w; el.appendChild(s);
+    });
+  }
+
+  /* ---------- idioma (mismo sistema que la versión actual) ---------- */
+  var guardado = null; try { guardado = localStorage.getItem('idioma'); } catch(e){}
+  var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es'];
+  var inicial = guardado || (langs.some(function(l){ return /^es/i.test(l); }) ? 'es' : 'en');
+  var ATTRS = ['aria-label', 'alt', 'content'];
+  function setIdioma(lang){
+    d.lang = lang;
+    $$('[data-en]').forEach(function(el){
+      if (!el.hasAttribute('data-es')) el.setAttribute('data-es', (el.hasAttribute('data-split') || el.hasAttribute('data-palabras')) ? el.dataset.txt : el.textContent);
+      el.textContent = el.getAttribute(lang === 'en' ? 'data-en' : 'data-es');
+      if (el.hasAttribute('data-split')) partir(el);
+      if (el.hasAttribute('data-palabras')) partirPal(el);
+    });
+    $$('[data-en-html]').forEach(function(el){
+      if (!el.hasAttribute('data-es-html')) el.setAttribute('data-es-html', el.innerHTML);
+      el.innerHTML = el.getAttribute(lang === 'en' ? 'data-en-html' : 'data-es-html');
+    });
+    ATTRS.forEach(function(a){
+      $$('[data-en-' + a + ']').forEach(function(el){
+        if (!el.hasAttribute('data-es-' + a)) el.setAttribute('data-es-' + a, el.getAttribute(a) || '');
+        el.setAttribute(a, el.getAttribute(lang === 'en' ? 'data-en-' + a : 'data-es-' + a));
+      });
+    });
+    var t = $('[data-lang-toggle]'), otro = lang === 'en' ? 'es' : 'en';
+    t.textContent = otro.toUpperCase(); t.setAttribute('lang', otro);
+    t.setAttribute('aria-label', otro === 'en' ? 'Read this page in English' : 'Leer esta página en español');
+    subsPalabras = lang === 'en' ? ['Let’s', 'talk', 'business.'] : ['Hablemos', 'de', 'negocios.'];
+    $$('[data-subs] span').forEach(function(s, i){ s.textContent = subsPalabras[i]; });
+    reloj();
+    if (typeof chipCap === 'function') chipCap(-1);
+  }
+  var subsPalabras = ['Hablemos', 'de', 'negocios.'], chipCap;
+  $$('[data-split]').forEach(partir);
+  $$('[data-palabras]').forEach(partirPal);
+  if (inicial === 'en') setIdioma('en');
+  $('[data-lang-toggle]').addEventListener('click', function(){
+    var l = d.lang === 'en' ? 'es' : 'en';
+    try { localStorage.setItem('idioma', l); } catch(e){}
+    setIdioma(l);
+    if (MOV) medir();
+  });
+
+  /* ---------- reloj de contacto ---------- */
+  function reloj(){
+    var el = $('[data-hora]'); if (!el) return;
+    var h = new Intl.DateTimeFormat(d.lang === 'en' ? 'en-US' : 'es-MX', { timeZone: el.dataset.tz, hour: 'numeric', minute: '2-digit' }).format(new Date());
+    el.textContent = d.lang === 'en' ? 'In India it’s ' + h : 'En India son las ' + h;
+  }
+  reloj(); setInterval(reloj, 30000);
+
+  /* ---------- copiar correo (el enlace sigue abriendo el correo) ---------- */
+  var correo = $('[data-copiar]');
+  correo.addEventListener('click', function(e){
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(correo.dataset.copiar).then(function(){
+      var em = $('[data-copiado]'); em.textContent = d.lang === 'en' ? 'copied ✓' : 'copiado ✓';
+      setTimeout(function(){ em.textContent = d.lang === 'en' ? 'copy' : 'copiar'; }, 1800);
+    });
+  });
+
+  /* ---------- árboles del canje ---------- */
+  var arb = $('[data-arboles]');
+  for (var k = 0; k < 14; k++){
+    arb.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 32" style="--k:' + k + '"><path d="M12 2c4 3 7 7 7 11a7 7 0 0 1-14 0c0-4 3-8 7-11z" fill="currentColor"/><rect x="11" y="18" width="2.4" height="12" rx="1" fill="#5b3a1e"/></svg>');
+  }
+
+  /* ---------- odómetros ---------- */
+  $$('[data-odo]').forEach(function(el){
+    var txt = el.textContent, k = 0;
+    el.textContent = '';
+    el.classList.add('odo');
+    el.setAttribute('aria-label', txt);
+    txt.split('').forEach(function(c){
+      if (/\d/.test(c)){
+        var col = document.createElement('span'); col.className = 'col'; col.setAttribute('aria-hidden', 'true');
+        col.style.setProperty('--k', k++);
+        col.dataset.v = c;
+        for (var n = 0; n <= 9; n++) col.insertAdjacentHTML('beforeend', '<i>' + n + '</i>');
+        if (!MOV) col.style.transform = 'translateY(-' + c * 10 + '%)';
+        el.appendChild(col);
+      } else {
+        var s = document.createElement('span'); s.textContent = c; s.setAttribute('aria-hidden', 'true'); el.appendChild(s);
+      }
+    });
+  });
+  function girar(el){ $$('.col', el).forEach(function(c){ c.style.transform = 'translateY(-' + c.dataset.v * 10 + '%)'; }); }
+
+  /* ---------- fotos que se arrastran ---------- */
+  var tira = $('[data-tira]');
+  (function(){
+    var ab = false, x0 = 0, s0 = 0;
+    tira.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse') return; ab = true; x0 = e.clientX; s0 = tira.scrollLeft; tira.classList.add('is-arrastra'); });
+    addEventListener('pointermove', function(e){ if (ab) tira.scrollLeft = s0 - (e.clientX - x0); });
+    addEventListener('pointerup', function(){ ab = false; tira.classList.remove('is-arrastra'); });
+  })();
+
+  if (!MOV){
+    $$('[data-odo]').forEach(girar);
+    $$('.abanico video').forEach(function(v){ v.setAttribute('controls', ''); });
+    return;
+  }
+
+  /* ================= TODO LO QUE SE MUEVE ================= */
+
+  /* ---------- precarga: cuenta hasta 100 y se abre ---------- */
+  var pre = $('[data-pre]'), num = $('[data-pre-num]'), pal = $('[data-pre-palabra]');
+  var palabras = { es: ['empresas', 'videos', 'páginas', 'árboles', 'cosas.'], en: ['companies', 'videos', 'websites', 'trees', 'things.'] };
+  var t0 = performance.now(), DUR = 1700, abierto = false;
+  function abrir(){
+    if (abierto) return; abierto = true;
+    pre.classList.add('is-fuera');
+    setTimeout(function(){ d.classList.add('is-listo'); }, 250);
+    setTimeout(function(){ pre.classList.add('is-ido'); }, 1300);
+  }
+  (function cuenta(now){
+    var p = clamp((now - t0) / DUR, 0, 1), e = 1 - Math.pow(1 - p, 3);
+    num.textContent = String(Math.round(e * 100)).padStart(2, '0');
+    var lista = palabras[d.lang === 'en' ? 'en' : 'es'];
+    pal.textContent = lista[Math.min(lista.length - 1, Math.floor(p * lista.length))];
+    if (p < 1 && !abierto) requestAnimationFrame(cuenta); else setTimeout(abrir, 220);
+  })(t0);
+  pre.addEventListener('click', abrir);
+
+  /* ---------- aparecer al ver ---------- */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      $$('[data-odo]', e.target).forEach(girar);
+      if (e.target.hasAttribute('data-odo')) girar(e.target);
+      io.unobserve(e.target);
+    });
+  }, { threshold: .2, rootMargin: '0px 0px -8% 0px' });
+  $$('[data-rev], [data-rev-t], [data-rev-img], [data-rev-postit], .hdn-big').forEach(function(el){ io.observe(el); });
+
+  /* escenas de las tarjetas y videos: solo corren cuando se ven */
+  var vivo = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.target.tagName === 'VIDEO'){ if (e.isIntersecting){ var pr = e.target.play(); if (pr && pr.catch) pr.catch(function(){}); } else e.target.pause(); }
+      else e.target.classList.toggle('is-viva', e.isIntersecting);
+    });
+  }, { threshold: .15 });
+  $$('[data-esc], .abanico video').forEach(function(el){ vivo.observe(el); });
+
+  /* humedad que cambia, como un sensor de verdad */
+  var hum = $('[data-humedad]');
+  setInterval(function(){ hum.textContent = (31 + Math.round(Math.random() * 6)) + '%'; }, 1400);
+
+  /* subtítulos estilo Hablemos de Negocios */
+  var subs = $$('[data-subs] span'), si = 0;
+  setInterval(function(){ subs.forEach(function(s, i){ s.classList.toggle('on', i === si % 3); }); si++; }, 520);
+
+  /* ---------- capítulos ---------- */
+  var capPistas = $$('[data-cap-pista]'), capsPal = [], capitulos = $$('[data-cap]');
+  var capNums = capPistas.map(function(p){ return $('.cap-num', p); });
+  var rielA = $$('[data-riel] a'), riel = $('[data-riel]'), chip = $('[data-cap-chip]'), capActual = 0;
+  var frTrazo = $('[data-fr-trazo]'), frLargo = frTrazo.getTotalLength(), frPunto = $('[data-fr-punto]'), frAc = $('[data-fr-ac]');
+  frTrazo.style.strokeDasharray = frLargo; frTrazo.style.strokeDashoffset = frLargo;
+  var appLinea = $('[data-app-linea]'), talon = $('[data-pase-talon]');
+  chipCap = function(n){
+    if (n >= 0) capActual = n;
+    if (!capActual){ chip.classList.remove('is-vis'); return; }
+    var a = rielA[capActual - 1];
+    chip.textContent = $('b', a).textContent + ' · ' + $('span', a).textContent;
+    chip.classList.add('is-vis');
+  };
+
+  /* ---------- medidas ---------- */
+  var vh = innerHeight, vw = innerWidth;
+  var pistas = {}, filaEmp = $('[data-emp-fila]'), pistaEmp = $('[data-pista="emp"]'), recorridoEmp = 0;
+  var linea = $('[data-linea]'), largo = linea.getTotalLength(), avion = $('[data-avion]');
+  var ciudades = $$('[data-ciudad]'), pasos = $$('[data-paso]');
+  // en qué parte de la línea está cada ciudad (México, India, Dubái, Shanghái, regreso)
+  var marcas = [0];
+  ciudades.slice(1).forEach(function(c, i){
+    var pt0 = $('circle.pt', c), x = +pt0.getAttribute('cx'), y = +pt0.getAttribute('cy'), mejor = 1e9, en = 0;
+    for (var s = 0; s <= 600; s++){
+      var l = largo * s / 600, q = linea.getPointAtLength(l), dd = (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y);
+      if (dd < mejor && l / largo > marcas[marcas.length - 1] + .02){ mejor = dd; en = l / largo; }
+      if (dd < 4) break;
+    }
+    marcas.push(en);
+  });
+  marcas.push(.995);
+  function medir(){
+    vh = innerHeight; vw = innerWidth;
+    recorridoEmp = Math.max(0, filaEmp.scrollWidth - vw);
+    pistaEmp.style.height = (recorridoEmp + vh * 1.25) + 'px';
+    $$('[data-pista]').forEach(function(p){ pistas[p.dataset.pista] = p; });
+    capsPal = capPistas.map(function(p){ return $$('.pal', p); });
+  }
+  medir(); addEventListener('resize', medir);
+  linea.style.strokeDasharray = largo; linea.style.strokeDashoffset = largo;
+
+  function progreso(el){
+    var r = el.getBoundingClientRect(), total = r.height - vh;
+    return total <= 0 ? 0 : clamp(-r.top / total, 0, 1);
+  }
+
+  /* ---------- mouse ---------- */
+  var mx = vw / 2, my = vh / 2, cx = mx, cy = my, ax = mx, ay = my;
+  var cur = $('[data-cur]'), anillo = $('[data-cur-anillo]');
+  addEventListener('pointermove', function(e){ if (e.pointerType === 'mouse'){ mx = e.clientX; my = e.clientY; } });
+  document.addEventListener('pointerover', function(e){
+    var a = e.target.closest('a, button, [data-cursor]');
+    anillo.classList.toggle('is-grande', !!(a && a.dataset.cursor));
+    anillo.textContent = a && a.dataset.cursor ? a.dataset.cursor : '';
+  });
+
+  /* tarjetas de páginas que se inclinan hacia el mouse */
+  $$('[data-tilt]').forEach(function(a){
+    var n = $('.nav', a);
+    a.addEventListener('pointermove', function(e){
+      var r = a.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      n.style.setProperty('--ry', (x * 14) + 'deg'); n.style.setProperty('--rx', (-y * 10) + 'deg');
+    });
+    a.addEventListener('pointerleave', function(){ n.style.setProperty('--ry', '0deg'); n.style.setProperty('--rx', '0deg'); });
+  });
+
+  /* botón del correo con imán */
+  var iman = $('[data-magnet]');
+  iman.addEventListener('pointermove', function(e){
+    var r = iman.getBoundingClientRect();
+    iman.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * .25 + 'px,' + (e.clientY - r.top - r.height / 2) * .35 + 'px)';
+  });
+  iman.addEventListener('pointerleave', function(){ iman.style.transform = ''; });
+
+  /* ---------- el bucle ---------- */
+  var heroL1 = $$('[data-hero-l1]'), heroL2 = $$('[data-hero-l2]'), heroFoto = $('[data-hero-foto]'), iris = $('[data-iris]');
+  var filas = $$('[data-fila]'), posFila = [0, -vw * .5], vel = 0, ultimoY = scrollY;
+  var tels = $$('.abanico .tel'), prog = $('[data-prog]'), pars = $$('[data-par]');
+  var sitioFila = filas.map(function(f){ f.innerHTML += f.innerHTML; return f; });
+
+  function letrasHero(){
+    // las letras engordan y se estiran cuando el mouse se acerca
+    var ls = $$('.hero-t:not(.hero-t--borde) .hero-l .ch'), bs = $$('.hero-t--borde .hero-l .ch');
+    ls.forEach(function(c, n){
+      var r = c.getBoundingClientRect(), dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy;
+      var cerca = clamp(1 - Math.sqrt(dx * dx + dy * dy) / 420, 0, 1);
+      var w = (112 - 50 * cerca).toFixed(1), p = (900 - 700 * cerca).toFixed(0);
+      c.style.setProperty('--w', w); c.style.setProperty('--p', p);
+      if (bs[n]){ bs[n].style.setProperty('--w', w); bs[n].style.setProperty('--p', p); }
+    });
+  }
+  var hayMouse = matchMedia('(pointer:fine)').matches;
+
+  function cuadro(){
+    var y = scrollY, dy = y - ultimoY; ultimoY = y;
+    vel = lerp(vel, dy, .12);
+    cx = lerp(cx, mx, .18); cy = lerp(cy, my, .18);
+    ax = lerp(ax, mx, .1); ay = lerp(ay, my, .1);
+    if (hayMouse){
+      cur.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+      anillo.style.transform = 'translate(' + ax + 'px,' + ay + 'px)';
+    }
+
+    // progreso total
+    var maxY = document.documentElement.scrollHeight - vh;
+    prog.style.transform = 'scaleX(' + (maxY > 0 ? y / maxY : 0) + ')';
+
+    // INICIO: el título se abre, la foto sube y un círculo negro se lo traga
+    var ph = progreso(pistas.hero);
+    heroL1.forEach(function(l){ l.style.transform = 'translateX(' + (-ph * 38) + 'vw)'; });
+    heroL2.forEach(function(l){ l.style.transform = 'translateX(' + (ph * 38) + 'vw)'; });
+    heroFoto.style.transform = 'translateX(-50%) translateY(' + (ph * 4) + '%) scale(' + (1 + ph * .22) + ')';
+    var pi = clamp((ph - .45) / .55, 0, 1);
+    iris.style.clipPath = 'circle(' + (pi * pi * 150).toFixed(2) + '% at 50% 62%)';
+    if (hayMouse && ph < .4) letrasHero();
+
+    // CAPÍTULOS: el número se desliza y las palabras se encienden
+    capPistas.forEach(function(p, i){
+      var r = p.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var pc = progreso(p), n = capsPal[i] ? capsPal[i].length : 0, on = Math.round(clamp((pc - .04) / .62, 0, 1) * n);
+      if (r.top > 0) on = Math.round(clamp(1 - r.top / vh, 0, 1) * n * .18);
+      for (var k = 0; k < n; k++) capsPal[i][k].classList.toggle('on', k < on);
+      capNums[i].style.transform = 'translateY(' + ((.5 - pc) * 24).toFixed(2) + '%)';
+      if (i === 0){
+        var pf = clamp((pc - .08) / .7, 0, 1);
+        frTrazo.style.strokeDashoffset = frLargo * (1 - pf);
+        var q = frTrazo.getPointAtLength(frLargo * pf);
+        frPunto.setAttribute('cx', q.x); frPunto.setAttribute('cy', q.y);
+        frAc.classList.toggle('on', pf > .97);
+      }
+      if (i === 2) appLinea.style.strokeDashoffset = 200 * (1 - clamp(pc / .6, 0, 1));
+      if (i === 4){
+        var pt2 = clamp((pc - .45) / .4, 0, 1);
+        talon.style.transform = 'translate(' + (pt2 * 26) + 'px,' + (pt2 * pt2 * 40) + 'px) rotate(' + (pt2 * 14) + 'deg)';
+      }
+    });
+    var actual = 0;
+    capitulos.forEach(function(c, i){ if (c.getBoundingClientRect().top <= vh * .5) actual = i + 1; });
+    if (actual !== capActual){
+      rielA.forEach(function(a, i){ a.classList.toggle('on', i + 1 === actual); });
+      chipCap(actual);
+    }
+    riel.classList.toggle('is-vis', actual > 0);
+
+    // CINTA: se mueve sola y más rápido (y chueca) cuando bajas rápido
+    var empuje = 1.2 + Math.abs(vel) * .35, chueco = clamp(vel * .25, -12, 12);
+    filas.forEach(function(f, i){
+      var w = f.scrollWidth / 2;
+      posFila[i] += (i === 0 ? -1 : 1) * empuje;
+      if (posFila[i] <= -w) posFila[i] += w;
+      if (posFila[i] > 0) posFila[i] -= w;
+      f.style.transform = 'translateX(' + posFila[i] + 'px) skewX(' + (-chueco) + 'deg)';
+    });
+
+    // RUTA: la línea se dibuja y cada ciudad se enciende al llegar
+    var pr = progreso(pistas.ruta), pl = clamp(pr * 1.08 - .02, 0, 1);
+    linea.style.strokeDashoffset = largo * (1 - pl);
+    var pt = linea.getPointAtLength(largo * pl);
+    avion.setAttribute('cx', pt.x); avion.setAttribute('cy', pt.y);
+    var paso = 0;
+    marcas.forEach(function(m, i){ if (pl >= m - .001) paso = i; });
+    ciudades.forEach(function(c, i){ c.classList.toggle('on', pl >= marcas[i] - .001); });
+    pasos.forEach(function(p, i){ p.classList.toggle('on', i === paso); });
+
+    // EMPRESAS: la fila se recorre de lado
+    var pe = progreso(pistaEmp);
+    filaEmp.style.transform = 'translateX(' + (-pe * recorridoEmp) + 'px)';
+
+    // CONTENIDO: los teléfonos se abren en abanico
+    var pa = progreso(pistas.hdn), ab = clamp(pa * 1.6, 0, 1), e = 1 - Math.pow(1 - ab, 3);
+    var paso2 = vw < 700 ? vw * .17 : Math.min(vw * .14, 230);
+    tels.forEach(function(t, i){
+      var o = i - 2;
+      t.style.transform = 'translateX(' + (o * paso2 * e) + 'px) translateY(' + (Math.abs(o) * 18 * e) + 'px) rotateY(' + (-o * 16 * e) + 'deg) rotateZ(' + (o * 5 * e) + 'deg) scale(' + (o === 0 ? 1.08 : 1 - Math.abs(o) * .04 * e) + ')';
+      t.style.zIndex = 10 - Math.abs(o);
+    });
+
+    // fotos de Acuña a distintas velocidades
+    pars.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var c = r.top + r.height / 2 - vh / 2;
+      el.style.transform = 'translateY(' + (c * parseFloat(el.dataset.par)) + 'px)';
+    });
+
+    requestAnimationFrame(cuadro);
+  }
+  requestAnimationFrame(cuadro);
+  addEventListener('load', medir);
+})();
+</script>
+</body>
+</html>
