@@ -423,7 +423,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .mov.is-listo .saltar{ opacity:1; transform:none; transition:opacity .8s var(--ease) 1.4s, transform .8s var(--ease) 1.4s, background .3s, color .3s; }
 @media (max-width:700px){ .hero-der{ align-items:flex-start; } .saltar{ margin-top:0; } }
 
-.cap-pista{ --bg:var(--paper); --fg:var(--ink); --acc:var(--tape); --borde:rgba(11,11,11,.9); height:150svh; position:relative; background:var(--bg); color:var(--fg); }
+.cap-pista{ --bg:var(--paper); --fg:var(--ink); --acc:var(--tape); --borde:rgba(11,11,11,.9); height:115svh; position:relative; background:var(--bg); color:var(--fg); }
 .cap-pista--ink{ --bg:var(--ink); --fg:#fff; --acc:var(--yellow); --borde:rgba(255,255,255,.9); }
 .cap-pista--cream{ --bg:var(--cream); --acc:var(--red); }
 .cap-pista--yellow{ --bg:var(--yellow); --acc:var(--ink); }
@@ -559,14 +559,6 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
 </head>
 <body>
 
-<div class="pre" data-pre aria-hidden="true">
-  <div class="pre-panel pre-panel--2"></div>
-  <div class="pre-panel">
-    <p class="pre-palabra"><span data-en="I make">Hago</span><b data-pre-palabra>cosas</b></p>
-    <p class="pre-num" data-pre-num>00</p>
-  </div>
-</div>
-<div class="cur" data-cur></div><div class="cur-anillo" data-cur-anillo></div>
 
 <header class="top">
   <a class="top-nom" href="#inicio">Joaquín Álvarez Mercado</a>
@@ -616,11 +608,10 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
 <!-- ===================== CAPÍTULO 01 ===================== -->
 <div class="cap-pista cap-pista--ink" data-cap-pista>
 <section class="cap" aria-labelledby="cap-1-t">
-    <p class="cap-num" aria-hidden="true">01</p>
     <div class="cap-txt">
       <p class="eti" data-en="Chapter 01 · The border">Capítulo 01 · La frontera</p>
       <h2 class="cap-t" id="cap-1-t" data-rev-t><span class="ln"><span data-en="Born on">Nací en</span></span><span class="ln"><span data-en="the border.">la frontera.</span></span></h2>
-      <p class="cap-p" data-palabras data-en="I was born in Nuevo Laredo, Tamaulipas. When I was ten we moved up the river to Ciudad Acuña, Coahuila. Two cities facing Texas. Everything started in the second one.">Nací en Nuevo Laredo, Tamaulipas. A los diez años nos mudamos río arriba, a Ciudad Acuña, Coahuila. Dos ciudades frente a Texas. En la segunda empezó todo.</p>
+      <p class="cap-p" data-en="I was born in Nuevo Laredo, Tamaulipas. When I was ten we moved up the river to Ciudad Acuña, Coahuila. Two cities facing Texas. Everything started in the second one.">Nací en Nuevo Laredo, Tamaulipas. A los diez años nos mudamos río arriba, a Ciudad Acuña, Coahuila. Dos ciudades frente a Texas. En la segunda empezó todo.</p>
     </div>
     <div class="cap-vis">
       <svg class="frontera" viewBox="0 0 520 440" role="img" aria-label="Mapa: de Nuevo Laredo a Ciudad Acuña, río arriba por el Río Bravo" data-en-aria-label="Map: from Nuevo Laredo up the Rio Grande to Ciudad Acuña">
@@ -644,11 +635,10 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
 <!-- ===================== CAPÍTULO 02 ===================== -->
 <div class="cap-pista cap-pista--paper" data-cap-pista>
 <section class="cap cap--solo" aria-labelledby="cap-2-t">
-    <p class="cap-num" aria-hidden="true">02</p>
     <div class="cap-txt">
       <p class="eti" data-en="Chapter 02 · No budget">Capítulo 02 · Sin presupuesto</p>
       <h2 class="cap-t" id="cap-2-t" data-rev-t><span class="ln"><span data-en="The park">El parque</span></span><span class="ln"><span data-en="was a mess.">estaba sucio.</span></span></h2>
-      <p class="cap-p" data-palabras data-en="The park in my city was full of trash, and I had no money to do anything about it. I got contacts, donations and my school&#x27;s support, and we started a movement.">El parque de mi ciudad estaba lleno de basura y yo no tenía dinero para hacer nada. Conseguí contactos, donaciones y el apoyo de mi escuela, y armamos un movimiento.</p>
+      <p class="cap-p" data-en="The park in my city was full of trash, and I had no money to do anything about it. I got contacts, donations and my school&#x27;s support, and we started a movement.">El parque de mi ciudad estaba lleno de basura y yo no tenía dinero para hacer nada. Conseguí contactos, donaciones y el apoyo de mi escuela, y armamos un movimiento.</p>
     </div>
     
 </section>
@@ -661,13 +651,13 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
     <p class="lead" data-rev data-en="An environmental movement I co-founded in Ciudad Acuña. Two clean-up drives, a bottle-for-tree trade and talks in schools.">Un movimiento ambiental que cofundé en Ciudad Acuña. Dos jornadas de limpieza, un canje de botellas por árboles y pláticas en escuelas.</p>
 
     <div class="stats">
-      <div class="stat" data-rev><b data-odo="100">100</b><span data-en="volunteers at the first drive">voluntarios en la primera jornada</span></div>
-      <div class="stat" data-rev style="--dl:.1s"><b data-odo="160">160</b><span data-en="volunteers at the second">voluntarios en la segunda</span></div>
-      <div class="stat" data-rev style="--dl:.2s"><b data-odo="60">~60</b><span data-en="bags of trash">bolsas de basura</span></div>
+      <div class="stat" data-rev><b>100</b><span data-en="volunteers at the first drive">voluntarios en la primera jornada</span></div>
+      <div class="stat" data-rev style="--dl:.1s"><b>160</b><span data-en="volunteers at the second">voluntarios en la segunda</span></div>
+      <div class="stat" data-rev style="--dl:.2s"><b>~60</b><span data-en="bags of trash">bolsas de basura</span></div>
     </div>
 
     <div class="canje" data-rev>
-      <p class="canje-num"><span data-odo="1,400">1,400</span> → 14<small data-en="plastic bottles traded for trees planted on campus, with the city's Ecology Department.">botellas de plástico, cambiadas por árboles plantados en el campus, con el Departamento de Ecología del municipio.</small></p>
+      <p class="canje-num"><span>1,400</span> → 14<small data-en="plastic bottles traded for trees planted on campus, with the city's Ecology Department.">botellas de plástico, cambiadas por árboles plantados en el campus, con el Departamento de Ecología del municipio.</small></p>
       <div class="arboles" aria-hidden="true" data-arboles></div>
     </div>
 
@@ -681,7 +671,7 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
     <div class="otro" data-rev>
       <span data-en-html="Talks on saving water at &lt;b&gt;3&lt;/b&gt; middle schools, with the Museo del Agua.">Pláticas sobre el cuidado del agua en <b>3</b> secundarias, con el Museo del Agua.</span>
       <span data-en="2024–2025: elected student representative, University Council of UAdeC.">2024–2025: representante estudiantil electo, Consejo Universitario de la UAdeC.</span>
-      <a href="https://www.instagram.com/acuna.sin.huella/" target="_blank" rel="noopener" data-cursor="IG">@acuna.sin.huella ↗</a>
+      <a href="https://www.instagram.com/acuna.sin.huella/" target="_blank" rel="noopener">@acuna.sin.huella ↗</a>
     </div>
   </div>
 </section>
@@ -691,25 +681,11 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
 <div class="capitulo" id="cap-3" data-cap="3">
 <!-- ===================== CAPÍTULO 03 ===================== -->
 <div class="cap-pista cap-pista--cream" data-cap-pista>
-<section class="cap" aria-labelledby="cap-3-t">
-    <p class="cap-num" aria-hidden="true">03</p>
+<section class="cap cap--solo" aria-labelledby="cap-3-t">
     <div class="cap-txt">
       <p class="eti" data-en="Chapter 03 · The first failure">Capítulo 03 · El primer fracaso</p>
       <h2 class="cap-t" id="cap-3-t" data-rev-t><span class="ln"><span data-en="I built an app.">Hice una app.</span></span><span class="ln"><span data-en="It made $0.">Ganó $0.</span></span></h2>
-      <p class="cap-p" data-palabras data-en="Then I built an app and couldn&#x27;t get it to make money. That&#x27;s when I learned that building something isn&#x27;t enough: you also have to know how to sell it.">Después hice una app y no logré que ganara dinero. Ahí entendí que construir algo no basta: también hay que saber venderlo.</p>
-    </div>
-    <div class="cap-vis">
-      <div class="app" data-esc>
-        <div class="app-pant">
-          <p class="app-cab"><span data-en="My app">Mi app</span><i></i></p>
-          <p class="app-eti" data-en="Revenue this month">Ingresos del mes</p>
-          <p class="app-num">$0<small>.00</small></p>
-          <svg class="app-graf" viewBox="0 0 200 80" aria-hidden="true"><path class="app-ejes" d="M0 79 H200"/><path class="app-linea" data-app-linea d="M0 72 L200 72"/></svg>
-          <p class="app-vacio" data-en="No sales yet">Aún no hay ventas</p>
-          <span class="app-btn" data-en="Buy">Comprar</span>
-          <svg class="app-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l14 10-6 1.4-3.4 6.6z" fill="#fff" stroke="#0b0b0b" stroke-width="1.6" stroke-linejoin="round"/></svg>
-        </div>
-      </div>
+      <p class="cap-p" data-en="Then I built an app and couldn&#x27;t get it to make money. That&#x27;s when I learned that building something isn&#x27;t enough: you also have to know how to sell it.">Después hice una app y no logré que ganara dinero. Ahí entendí que construir algo no basta: también hay que saber venderlo.</p>
     </div>
 </section>
 </div>
@@ -719,11 +695,10 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
 <!-- ===================== CAPÍTULO 04 ===================== -->
 <div class="cap-pista cap-pista--ink" data-cap-pista>
 <section class="cap cap--solo" aria-labelledby="cap-4-t">
-    <p class="cap-num" aria-hidden="true">04</p>
     <div class="cap-txt">
       <p class="eti" data-en="Chapter 04 · Learning to sell">Capítulo 04 · Aprendí a vender</p>
       <h2 class="cap-t" id="cap-4-t" data-rev-t><span class="ln"><span data-en="So I made">Entonces</span></span><span class="ln"><span data-en="videos.">hice videos.</span></span></h2>
-      <p class="cap-p" data-palabras data-en="I started explaining how real businesses work, one minute at a time. One video passed a million views from an account with 3,000 followers. Marketing turned out to be my thing.">Empecé a explicar en un minuto cómo funcionan negocios reales. Un video pasó el millón de vistas desde una cuenta con 3,000 seguidores. El marketing resultó ser lo mío.</p>
+      <p class="cap-p" data-en="I started explaining how real businesses work, one minute at a time. One video passed a million views from an account with 3,000 followers. Marketing turned out to be my thing.">Empecé a explicar en un minuto cómo funcionan negocios reales. Un video pasó el millón de vistas desde una cuenta con 3,000 seguidores. El marketing resultó ser lo mío.</p>
     </div>
     
 </section>
@@ -736,7 +711,7 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
       <p class="eti" data-en="Content">Contenido</p>
       <h2 id="hdn-t">Hablemos<br/>de Negocios</h2>
     </div>
-    <p class="hdn-big"><b><span data-odo="1.4">1.4</span>M</b><small data-en="views across 5 videos">vistas en 5 videos</small></p>
+    <p class="hdn-big"><b><span>1.4</span>M</b><small data-en="views across 5 videos">vistas en 5 videos</small></p>
   </div>
   <div class="abanico" data-abanico>
     <div class="tel"><video muted loop playsinline preload="metadata" poster="/assets/img/abre-kidzania-360.webp" src="/assets/video/abre-kidzania.mp4"></video><span>KidZania</span></div>
@@ -765,29 +740,11 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
 <div class="capitulo" id="cap-5" data-cap="5">
 <!-- ===================== CAPÍTULO 05 ===================== -->
 <div class="cap-pista cap-pista--yellow" data-cap-pista>
-<section class="cap" aria-labelledby="cap-5-t">
-    <p class="cap-num" aria-hidden="true">05</p>
+<section class="cap cap--solo" aria-labelledby="cap-5-t">
     <div class="cap-txt">
       <p class="eti" data-en="Chapter 05 · Abroad">Capítulo 05 · Afuera</p>
       <h2 class="cap-t" id="cap-5-t" data-rev-t><span class="ln"><span data-en="I left">Me fui</span></span><span class="ln"><span data-en="Mexico.">de México.</span></span></h2>
-      <p class="cap-p" data-palabras data-en="I was going to study Government. I chose business instead, and chose to learn it abroad: at TETR each term is in a different country, from India to Dubai and Shanghai.">Iba a estudiar Gobierno. Elegí negocios, y elegí aprenderlos afuera: en TETR estudio cada semestre en un país distinto, de India a Dubái y Shanghái.</p>
-    </div>
-    <div class="cap-vis">
-      <div class="pase" data-pase>
-        <div class="pase-main">
-          <p class="pase-eti"><span data-en="Boarding pass">Pase de abordar</span><span>TETR</span></p>
-          <div class="pase-ruta"><b>MX</b><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="currentColor" transform="rotate(90 12 12)"/></svg><i></i><b>IN</b></div>
-          <dl class="pase-datos">
-            <div><dt data-en="Passenger">Pasajero</dt><dd>ÁLVAREZ MERCADO / JOAQUÍN</dd></div>
-            <div><dt data-en="Class">Clase</dt><dd data-en="Business">Negocios</dd></div>
-            <div><dt data-en="Then">Después</dt><dd data-en="Dubai · Shanghai">Dubái · Shanghái</dd></div>
-            <div><dt data-en="Return">Regreso</dt><dd data-en="Mexico">México</dd></div>
-          </dl>
-        </div>
-        <div class="pase-talon" data-pase-talon>
-          <p data-en="Seat">Asiento</p><b>2026</b><span class="barras" aria-hidden="true"></span>
-        </div>
-      </div>
+      <p class="cap-p" data-en="I was going to study Government. I chose business instead, and chose to learn it abroad: at TETR each term is in a different country, from India to Dubai and Shanghai.">Iba a estudiar Gobierno. Elegí negocios, y elegí aprenderlos afuera: en TETR estudio cada semestre en un país distinto, de India a Dubái y Shanghái.</p>
     </div>
 </section>
 </div>
@@ -821,20 +778,6 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
 </section>
 </div>
 
-<!-- ===================== CINTA DE NÚMEROS ===================== -->
-<section class="cinta" aria-label="Números" data-en-aria-label="Numbers">
-  <div class="fila fila--1" data-fila="1">
-    <span><i>1.4M</i> <span data-en="views">vistas</span> <svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.4h7.4z" fill="currentColor"/></svg></span>
-    <span><i>260</i> <span data-en="volunteers">voluntarios</span> <svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.4h7.4z" fill="currentColor"/></svg></span>
-    <span><i>4</i> <span data-en="ventures">empresas</span> <svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.4h7.4z" fill="currentColor"/></svg></span>
-    <span><i>3</i> <span data-en="countries">países</span> <svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.4h7.4z" fill="currentColor"/></svg></span>
-  </div>
-  <div class="fila fila--2" data-fila="2" aria-hidden="true">
-    <span><i>1,400</i> <span data-en="bottles">botellas</span> → <i>14</i> <span data-en="trees">árboles</span> <svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.4h7.4z" fill="currentColor"/></svg></span>
-    <span><i>30K+</i> <span data-en="views for Berri">vistas para Berri</span> <svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.4h7.4z" fill="currentColor"/></svg></span>
-    <span><i>1.1M</i> <span data-en="in one video">en un video</span> <svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.4h7.4z" fill="currentColor"/></svg></span>
-  </div>
-</section>
 
 </div>
 
@@ -842,11 +785,10 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
 <!-- ===================== CAPÍTULO 06 ===================== -->
 <div class="cap-pista cap-pista--paper" data-cap-pista>
 <section class="cap cap--solo" aria-labelledby="cap-6-t">
-    <p class="cap-num" aria-hidden="true">06</p>
     <div class="cap-txt">
       <p class="eti" data-en="Chapter 06 · Now">Capítulo 06 · Ahora</p>
       <h2 class="cap-t" id="cap-6-t" data-rev-t><span class="ln"><span data-en="Now">Ahora</span></span><span class="ln"><span data-en="I build.">construyo.</span></span></h2>
-      <p class="cap-p" data-palabras data-en="Today I don&#x27;t just study. I&#x27;m building real companies with real partners, across India, China and Mexico. There are four, each at a different stage.">Hoy no solo estudio. Estoy armando empresas reales, con socios reales, entre India, China y México. Son cuatro, cada una en una etapa distinta.</p>
+      <p class="cap-p" data-en="Today I don&#x27;t just study. I&#x27;m building real companies with real partners, across India, China and Mexico. There are four, each at a different stage.">Hoy no solo estudio. Estoy armando empresas reales, con socios reales, entre India, China y México. Son cuatro, cada una en una etapa distinta.</p>
     </div>
     
 </section>
@@ -867,19 +809,6 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
         <div><p class="tarj-num">01</p><h3>Berri.co</h3><p class="rol" data-en="Co-founder · Logistics &amp; Digital Lead">Cofundador · Líder de logística y digital</p></div>
         <span class="estado" data-en="Selling">Vendiendo</span>
       </div>
-      <div class="tarj-esc esc" data-esc>
-        <svg viewBox="0 0 400 260" aria-hidden="true">
-          <defs><clipPath id="clip-baya"><circle cx="200" cy="96" r="40"/></clipPath></defs>
-          <g class="baya">
-            <path d="M200 50 l-10 -18 M200 50 l12 -16 M200 50 l0 -22" stroke="#4caf50" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="200" cy="96" r="40" fill="#e0314f"/>
-            <g fill="#ff6b81"><circle cx="184" cy="80" r="5"/><circle cx="204" cy="74" r="5"/><circle cx="220" cy="90" r="5"/><circle cx="192" cy="100" r="5"/><circle cx="212" cy="110" r="5"/><circle cx="180" cy="116" r="5"/><circle cx="224" cy="118" r="4"/></g>
-            <g clip-path="url(#clip-baya)"><rect class="cubierta" x="150" y="96" width="100" height="44" fill="#5a2a1a" style="transform-origin:200px 140px"/></g>
-            <circle class="gota" cx="200" cy="140" r="5" fill="#5a2a1a"/>
-          </g>
-          <g class="ola"><path d="M-20 200 q 30 -14 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 V 260 H -20z" fill="#5a2a1a"/></g>
-        </svg>
-      </div>
       <div class="tarj-pie">
         <p data-en="Whole raspberries dipped in chocolate, made to order in Gurugram and delivered across Delhi NCR. I built the online store, the ordering system, the ERP and the WhatsApp and Instagram bots.">Frambuesas enteras bañadas en chocolate, hechas al momento en Gurugram y entregadas en Delhi NCR. Construí la tienda en línea, el sistema de pedidos, el ERP y los bots de WhatsApp e Instagram.</p>
         <div class="dato"><b>30K+</b><small data-en="organic views, 4 videos">vistas orgánicas, 4 videos</small></div>
@@ -890,20 +819,6 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
       <div class="tarj-top">
         <div><p class="tarj-num">02</p><h3>Pee Safe → MX</h3><p class="rol" data-en="Founder">Fundador</p></div>
         <span class="estado" style="--c:var(--yellow)" data-en="In progress">En proceso</span>
-      </div>
-      <div class="tarj-esc esc" data-esc>
-        <svg viewBox="0 0 740 260" aria-hidden="true">
-          <path d="M60 200 C 220 30, 520 30, 680 200" fill="none" stroke="#444" stroke-width="2.5" stroke-dasharray="6 9"/>
-          <circle cx="60" cy="200" r="9" fill="#fff"/><text x="38" y="240" fill="#fff" font-size="22" font-weight="800">IN</text>
-          <circle cx="680" cy="200" r="9" fill="#fcd404"/><text x="658" y="240" fill="#fcd404" font-size="22" font-weight="800">MX</text>
-          <g class="caja"><rect x="-26" y="-22" width="52" height="44" rx="4" fill="#fff"/><rect x="-26" y="-22" width="52" height="10" fill="#ddd"/><text x="0" y="12" text-anchor="middle" font-size="11" font-weight="900" fill="#111">PEE SAFE</text></g>
-          <g font-size="15" font-weight="700">
-            <text x="180" y="250" fill="#fcd404" class="paso-on" data-en="1. Order">1. Pedido</text>
-            <text x="290" y="250" fill="#777" data-en="2. Import">2. Importación</text>
-            <text x="440" y="250" fill="#777" data-en="3. Customs">3. Aduana</text>
-            <text x="550" y="250" fill="#777">4. COFEPRIS</text>
-          </g>
-        </svg>
       </div>
       <div class="tarj-pie">
         <p data-en="Bringing Pee Safe's toilet seat sanitizer, an Indian brand, to Mexico: a first order of about 2,340 units in negotiation, plus import, customs and COFEPRIS registration.">Estoy trayendo a México el sanitizante para asiento de baño de Pee Safe, marca de India: un primer pedido de unas 2,340 unidades en negociación, más importación, aduana y registro ante COFEPRIS.</p>
@@ -916,19 +831,6 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
         <div><p class="tarj-num">03</p><h3>ScaNxt → MX</h3><p class="rol" data-en="With Emiliano">Con Emiliano</p></div>
         <span class="estado" style="--c:var(--tape)" data-en="Exploring">Explorando</span>
       </div>
-      <div class="tarj-esc esc" data-esc>
-        <svg viewBox="0 0 400 240" aria-hidden="true">
-          <g stroke="#9cc79a" stroke-width="1.5">
-            <path d="M20 230 L140 90 M100 230 L175 90 M180 230 L210 90 M260 230 L245 90 M340 230 L280 90 M400 220 L315 90" />
-            <path d="M40 210 H370 M70 170 H340 M100 135 H310 M120 108 H290" />
-          </g>
-          <g><circle class="radar" cx="130" cy="170" r="12" fill="none" stroke="#1f9d55" stroke-width="2"/><circle cx="130" cy="170" r="6" fill="#1f9d55"/></g>
-          <g><circle class="radar" cx="260" cy="135" r="10" fill="none" stroke="#1f9d55" stroke-width="2" style="animation-delay:.8s"/><circle cx="260" cy="135" r="5" fill="#1f9d55"/></g>
-          <g><circle class="radar" cx="200" cy="210" r="12" fill="none" stroke="#1f9d55" stroke-width="2" style="animation-delay:1.6s"/><circle cx="200" cy="210" r="6" fill="#1f9d55"/></g>
-          <g font-size="13" font-weight="800" fill="#0f5132"><rect x="270" y="20" width="120" height="58" rx="10" fill="#fff"/><text x="284" y="44" data-en="Soil moisture">Humedad suelo</text><text x="284" y="66" font-size="18" data-humedad>34%</text></g>
-          <text x="16" y="34" font-size="22" font-weight="900" fill="#0f5132">Bajío</text>
-        </svg>
-      </div>
       <div class="tarj-pie">
         <p data-en="Exploring how to bring ScaNxt's IoT farm sensors, from an Indian precision-agriculture company, to Mexico's Bajío region.">Explorando llevar al Bajío los sensores agrícolas IoT de ScaNxt, una empresa india de agricultura de precisión.</p>
         <div class="dato"><b>IoT</b><small data-en="precision agriculture">agricultura de precisión</small></div>
@@ -939,14 +841,6 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
       <div class="tarj-top">
         <div><p class="tarj-num">04</p><h3>Hachi</h3><p class="rol" data-en="With Franco, Tiago and Lázaro">Con Franco, Tiago y Lázaro</p></div>
         <span class="estado" style="--c:var(--red)" data-en="Just starting">Empezando</span>
-      </div>
-      <div class="tarj-esc esc" data-esc>
-        <svg viewBox="0 0 400 260" aria-hidden="true">
-          <circle class="collar" cx="200" cy="110" r="78" fill="none" stroke="#0b0b0b" stroke-width="16" stroke-dasharray="40 8"/>
-          <circle cx="200" cy="110" r="78" fill="none" stroke="#3b62bd" stroke-width="5"/>
-          <rect x="188" y="182" width="24" height="16" rx="4" fill="#0b0b0b"/>
-          <g class="placa"><circle cx="200" cy="232" r="26" fill="#0b0b0b"/><path d="M200 198 v12" stroke="#0b0b0b" stroke-width="5"/><text x="200" y="238" text-anchor="middle" font-size="15" font-weight="900" fill="#fcd404">HACHI</text></g>
-        </svg>
       </div>
       <div class="tarj-pie">
         <p data-en="A dog collar we'll launch on Kickstarter from China.">Un collar para perro que vamos a lanzar en Kickstarter desde China.</p>
@@ -964,8 +858,8 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
     <h2 class="gran-t" id="web-t" data-rev-t><span class="ln"><span data-en="Websites">Páginas</span></span><span class="ln"><span data-en="that work.">que sirven.</span></span></h2>
     <p class="lead" data-rev data-en="I design and build websites that make sense in seconds, especially on a phone. Design and user experience first.">Diseño y hago páginas que se entienden en segundos, sobre todo en el teléfono. Primero el diseño y la experiencia de usuario.</p>
     <ul class="sitios">
-      <li data-rev><a class="sitio" href="https://berri.co.in" target="_blank" rel="noopener" data-tilt data-cursor="Ver"><span class="nav"><span class="nav-barra"><i></i><i></i><i></i><span>berri.co.in</span></span><img src="/assets/img/sitio-berri-1080.webp" width="1080" height="675" loading="lazy" alt="Página de Berri: frambuesas cubiertas de chocolate." data-en-alt="Berri's website: chocolate-covered raspberries." /></span><b>Berri</b><small data-en="Chocolate-covered raspberries in Gurugram, India">Frambuesas con chocolate, en Gurugram, India</small></a></li>
-      <li data-rev style="--dl:.12s"><a class="sitio" href="/" data-tilt data-cursor="Ver"><span class="nav"><span class="nav-barra"><i></i><i></i><i></i><span>joaquinalvarezmercado.vercel.app</span></span><img src="/assets/img/sitio-portafolio-1080.webp" width="1080" height="675" loading="lazy" alt="Mi página actual: el inicio con la mesa de objetos." data-en-alt="My current page: the start, with the table of objects." /></span><b data-en="My current page">Mi página actual</b><small data-en="The version with the table of objects">La versión con la mesa de objetos</small></a></li>
+      <li data-rev><a class="sitio" href="https://berri.co.in" target="_blank" rel="noopener"><span class="nav"><span class="nav-barra"><i></i><i></i><i></i><span>berri.co.in</span></span><img src="/assets/img/sitio-berri-1080.webp" width="1080" height="675" loading="lazy" alt="Página de Berri: frambuesas cubiertas de chocolate." data-en-alt="Berri's website: chocolate-covered raspberries." /></span><b>Berri</b><small data-en="Chocolate-covered raspberries in Gurugram, India">Frambuesas con chocolate, en Gurugram, India</small></a></li>
+      <li data-rev style="--dl:.12s"><a class="sitio" href="/"><span class="nav"><span class="nav-barra"><i></i><i></i><i></i><span>joaquinalvarezmercado.vercel.app</span></span><img src="/assets/img/sitio-portafolio-1080.webp" width="1080" height="675" loading="lazy" alt="Mi página actual: el inicio con la mesa de objetos." data-en-alt="My current page: the start, with the table of objects." /></span><b data-en="My current page">Mi página actual</b><small data-en="The version with the table of objects">La versión con la mesa de objetos</small></a></li>
     </ul>
   </div>
 </section>
@@ -1003,11 +897,10 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
 <!-- ===================== CAPÍTULO 07 ===================== -->
 <div class="cap-pista cap-pista--ink" data-cap-pista>
 <section class="cap cap--solo" aria-labelledby="cap-7-t">
-    <p class="cap-num" aria-hidden="true">07</p>
     <div class="cap-txt">
       <p class="eti" data-en="Chapter 07 · What&#x27;s next">Capítulo 07 · Lo que sigue</p>
       <h2 class="cap-t" id="cap-7-t" data-rev-t><span class="ln"><span data-en="This is just">Esto apenas</span></span><span class="ln"><span data-en="the start.">empieza.</span></span></h2>
-      <p class="cap-p" data-palabras data-en="I want to build companies that cross borders, the way I did. If you want to be in the next chapter, write to me.">Quiero construir empresas que crucen fronteras, como lo hice yo. Si quieres estar en el siguiente capítulo, escríbeme.</p>
+      <p class="cap-p" data-en="I want to build companies that cross borders, the way I did. If you want to be in the next chapter, write to me.">Quiero construir empresas que crucen fronteras, como lo hice yo. Si quieres estar en el siguiente capítulo, escríbeme.</p>
     </div>
     
 </section>
@@ -1019,9 +912,9 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
     <div class="hab-grid">
       <div>
         <p class="hab-sub" data-en="If something here got you curious, you need a website or you want a video for your brand, write to me. I'll be the one who answers.">Si algo de aquí te dio curiosidad, necesitas una página o quieres un video para tu marca, escríbeme. Contesto yo.</p>
-        <a class="correo" href="mailto:joaquinalvarezme@gmail.com" data-magnet data-copiar="joaquinalvarezme@gmail.com">joaquinalvarezme@gmail.com <em data-copiado data-en="copy">copiar</em></a>
+        <a class="correo" href="mailto:joaquinalvarezme@gmail.com" data-copiar="joaquinalvarezme@gmail.com">joaquinalvarezme@gmail.com <em data-copiado data-en="copy">copiar</em></a>
         <p class="hora" data-hora data-tz="Asia/Kolkata">India</p>
-        <a class="kit" href="/media-kit" data-cursor="Kit"><span>Media kit<small data-en="1.65M views · 8,047 followers · 10.8% engagement">1.65 M de vistas · 8,047 seguidores · 10.8% de engagement</small></span></a>
+        <a class="kit" href="/media-kit"><span>Media kit<small data-en="1.65M views · 8,047 followers · 10.8% engagement">1.65 M de vistas · 8,047 seguidores · 10.8% de engagement</small></span></a>
       </div>
       <ul class="redes">
         <li><a href="https://www.instagram.com/joaquin.alvarezm" target="_blank" rel="noopener"><span>Instagram<small>@joaquin.alvarezm</small></span></a></li>
@@ -1180,24 +1073,8 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
 
   /* ================= TODO LO QUE SE MUEVE ================= */
 
-  /* ---------- precarga: cuenta hasta 100 y se abre ---------- */
-  var pre = $('[data-pre]'), num = $('[data-pre-num]'), pal = $('[data-pre-palabra]');
-  var palabras = { es: ['empresas', 'videos', 'páginas', 'árboles', 'cosas.'], en: ['companies', 'videos', 'websites', 'trees', 'things.'] };
-  var t0 = performance.now(), DUR = 1700, abierto = false;
-  function abrir(){
-    if (abierto) return; abierto = true;
-    pre.classList.add('is-fuera');
-    setTimeout(function(){ d.classList.add('is-listo'); }, 250);
-    setTimeout(function(){ pre.classList.add('is-ido'); }, 1300);
-  }
-  (function cuenta(now){
-    var p = clamp((now - t0) / DUR, 0, 1), e = 1 - Math.pow(1 - p, 3);
-    num.textContent = String(Math.round(e * 100)).padStart(2, '0');
-    var lista = palabras[d.lang === 'en' ? 'en' : 'es'];
-    pal.textContent = lista[Math.min(lista.length - 1, Math.floor(p * lista.length))];
-    if (p < 1 && !abierto) requestAnimationFrame(cuenta); else setTimeout(abrir, 220);
-  })(t0);
-  pre.addEventListener('click', abrir);
+  /* entrada del inicio, sin pantalla de carga */
+  requestAnimationFrame(function(){ d.classList.add('is-listo'); });
 
   /* ---------- aparecer al ver ---------- */
   var io = new IntersectionObserver(function(es){
@@ -1220,9 +1097,6 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
   }, { threshold: .15 });
   $$('[data-esc], .abanico video').forEach(function(el){ vivo.observe(el); });
 
-  /* humedad que cambia, como un sensor de verdad */
-  var hum = $('[data-humedad]');
-  setInterval(function(){ hum.textContent = (31 + Math.round(Math.random() * 6)) + '%'; }, 1400);
 
   /* subtítulos estilo Hablemos de Negocios */
   var subs = $$('[data-subs] span'), si = 0;
@@ -1230,11 +1104,9 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
 
   /* ---------- capítulos ---------- */
   var capPistas = $$('[data-cap-pista]'), capsPal = [], capitulos = $$('[data-cap]');
-  var capNums = capPistas.map(function(p){ return $('.cap-num', p); });
   var rielA = $$('[data-riel] a'), riel = $('[data-riel]'), chip = $('[data-cap-chip]'), capActual = 0;
   var frTrazo = $('[data-fr-trazo]'), frLargo = frTrazo.getTotalLength(), frPunto = $('[data-fr-punto]'), frAc = $('[data-fr-ac]');
   frTrazo.style.strokeDasharray = frLargo; frTrazo.style.strokeDashoffset = frLargo;
-  var appLinea = $('[data-app-linea]'), talon = $('[data-pase-talon]');
   chipCap = function(n){
     if (n >= 0) capActual = n;
     if (!capActual){ chip.classList.remove('is-vis'); return; }
@@ -1277,31 +1149,8 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
 
   /* ---------- mouse ---------- */
   var mx = vw / 2, my = vh / 2, cx = mx, cy = my, ax = mx, ay = my;
-  var cur = $('[data-cur]'), anillo = $('[data-cur-anillo]');
   addEventListener('pointermove', function(e){ if (e.pointerType === 'mouse'){ mx = e.clientX; my = e.clientY; } });
-  document.addEventListener('pointerover', function(e){
-    var a = e.target.closest('a, button, [data-cursor]');
-    anillo.classList.toggle('is-grande', !!(a && a.dataset.cursor));
-    anillo.textContent = a && a.dataset.cursor ? a.dataset.cursor : '';
-  });
 
-  /* tarjetas de páginas que se inclinan hacia el mouse */
-  $$('[data-tilt]').forEach(function(a){
-    var n = $('.nav', a);
-    a.addEventListener('pointermove', function(e){
-      var r = a.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      n.style.setProperty('--ry', (x * 14) + 'deg'); n.style.setProperty('--rx', (-y * 10) + 'deg');
-    });
-    a.addEventListener('pointerleave', function(){ n.style.setProperty('--ry', '0deg'); n.style.setProperty('--rx', '0deg'); });
-  });
-
-  /* botón del correo con imán */
-  var iman = $('[data-magnet]');
-  iman.addEventListener('pointermove', function(e){
-    var r = iman.getBoundingClientRect();
-    iman.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * .25 + 'px,' + (e.clientY - r.top - r.height / 2) * .35 + 'px)';
-  });
-  iman.addEventListener('pointerleave', function(){ iman.style.transform = ''; });
 
   /* ---------- el bucle ---------- */
   var heroL1 = $$('[data-hero-l1]'), heroL2 = $$('[data-hero-l2]'), heroFoto = $('[data-hero-foto]'), iris = $('[data-iris]');
@@ -1327,10 +1176,6 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
     vel = lerp(vel, dy, .12);
     cx = lerp(cx, mx, .18); cy = lerp(cy, my, .18);
     ax = lerp(ax, mx, .1); ay = lerp(ay, my, .1);
-    if (hayMouse){
-      cur.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
-      anillo.style.transform = 'translate(' + ax + 'px,' + ay + 'px)';
-    }
 
     // progreso total
     var maxY = document.documentElement.scrollHeight - vh;
@@ -1343,7 +1188,6 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
     heroFoto.style.transform = 'translateX(-50%) translateY(' + (ph * 4) + '%) scale(' + (1 + ph * .22) + ')';
     var pi = clamp((ph - .45) / .55, 0, 1);
     iris.style.clipPath = 'circle(' + (pi * pi * 150).toFixed(2) + '% at 50% 62%)';
-    if (hayMouse && ph < .4) letrasHero();
 
     // CAPÍTULOS: el número se desliza y las palabras se encienden
     capPistas.forEach(function(p, i){
@@ -1352,18 +1196,12 @@ html:not(.mov) .riel, html:not(.mov) .cap-chip{ display:none; }
       var pc = progreso(p), n = capsPal[i] ? capsPal[i].length : 0, on = Math.round(clamp((pc - .04) / .62, 0, 1) * n);
       if (r.top > 0) on = Math.round(clamp(1 - r.top / vh, 0, 1) * n * .18);
       for (var k = 0; k < n; k++) capsPal[i][k].classList.toggle('on', k < on);
-      capNums[i].style.transform = 'translateY(' + ((.5 - pc) * 24).toFixed(2) + '%)';
       if (i === 0){
         var pf = clamp((pc - .08) / .7, 0, 1);
         frTrazo.style.strokeDashoffset = frLargo * (1 - pf);
         var q = frTrazo.getPointAtLength(frLargo * pf);
         frPunto.setAttribute('cx', q.x); frPunto.setAttribute('cy', q.y);
         frAc.classList.toggle('on', pf > .97);
-      }
-      if (i === 2) appLinea.style.strokeDashoffset = 200 * (1 - clamp(pc / .6, 0, 1));
-      if (i === 4){
-        var pt2 = clamp((pc - .45) / .4, 0, 1);
-        talon.style.transform = 'translate(' + (pt2 * 26) + 'px,' + (pt2 * pt2 * 40) + 'px) rotate(' + (pt2 * 14) + 'deg)';
       }
     });
     var actual = 0;
