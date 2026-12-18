@@ -55,7 +55,7 @@ async function iniciar() {
   const otras = [new Caja(), new Caja({ w: 1.35, h: .95 }), new Caja(), new Caja()]; otras.forEach((c, i) => { c.position.x = E[i + 1]; escena.add(c); });
   otras[0].rotation.y = -.32; otras[1].rotation.y = .36; otras[2].rotation.y = .5; otras[3].rotation.y = -.2;
   caja.berri = caja.pegar('frente', nombre('Berri.co', 'Vendiendo', 'Selling'), .56, .261, -.36, .68);
-  otras[0].pegar('frente', nombre('Pee Safe', 'India → México', 'India → Mexico'), .78, .364, -.2, .5); otras[1].pegar('frente', nombre('ScaNxt', 'Explorando', 'Exploring'), .74, .345, .12, .48); otras[2].pegar('frente', nombre('Hachi', 'Empezando', 'Just starting'), .78, .364, 0, .5); otras[3].pegar('frente', vacia, .80, .462, 0, .36);
+  otras[1].pegar('frente', nombre('ScaNxt', 'Explorando', 'Exploring'), .74, .345, .12, .48); otras[2].pegar('frente', nombre('Hachi', 'Empezando', 'Just starting'), .78, .364, 0, .5); otras[3].pegar('frente', vacia, .80, .462, 0, .36);
   const rio = new Rio(), parque = new Parque(), banda = new Banda(), vistas = new Vistas(), berri = new Berri(), fotos = new Impresos(); escena.add(rio, parque, banda, vistas, berri); cam.add(fotos);
   vistas.position.y = -.25;
   const app = textura('/v2/3d/app.webp'), vids = ['trisol', 'kidzania', 'kavak', 'clip', 'theory11'].map((n) => video(`/assets/video/abre-${n}.mp4`));
