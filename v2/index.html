@@ -6,15 +6,34 @@
 <title>Joaquín Álvarez Mercado</title>
 <meta name="robots" content="noindex, nofollow" />
 <meta name="description" content="Joaquín Álvarez Mercado. Student, builder and creator, from Mexico, studying in India." />
-<meta name="theme-color" content="#f2b01e" />
+<meta name="theme-color" content="#f4b41f" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 <!-- VERSIÓN DIRECTA. Una sola página: inicio, trabajo, sobre mí, contacto.
      Tres colores, uno por escena. Código en /v2-src (npm run build genera /v2/app.js). -->
 <script>document.documentElement.classList.add('js')</script>
+<script>
+/* Paletas a prueba (temporal): [nombre, acento, oscuro, claro, gris]. La 0 es la de antes, con negro.
+   Se cambia con el botón de abajo a la izquierda o con ?p=N. Al elegir una, se queda fija en :root y esto se quita. */
+(function(){
+  var P=[["Original","#f2b01e","#15130f","#f4f3ef","#77756d"],["Marino","#f4b41f","#0e2238","#f3f4f1","#636f7c"],["Añil","#f2b01e","#171c45","#f4f3ef","#6a6c85"],["Cobalto","#f6c12a","#1a33b0","#f5f4ee","#5667c1"],["Bosque","#f2b01e","#12312a","#f3f2ea","#5d716a"],["Petróleo","#f5b82e","#0c3a43","#f2f4f2","#537379"],["Berenjena","#f3b527","#2c1a3d","#f5f2ef","#76697e"],["Vino","#f1b434","#45121f","#f6f1ea","#86646a"],["Cacao","#f0ae22","#2e1d14","#f5f0e6","#776a61"],["Grafito","#f7c948","#2a2d33","#f4f4f2","#6c6e72"],["Pizarra","#f9d23c","#1f3140","#f3f5f6","#64707b"]];
+  var tres=function(x){return [1,3,5].map(function(k){return parseInt(x.slice(k,k+2),16)}).join(' ')};
+  var R=document.documentElement,i=1;
+  try{var g=localStorage.getItem('paleta');if(g)i=+g}catch(e){}
+  var m=/[?&]p=(\d+)/.exec(location.search);if(m)i=+m[1];
+  function pon(n){
+    n=((n%P.length)+P.length)%P.length;var c=P[n],e=R.style;
+    e.setProperty('--mar',c[1]);e.setProperty('--tinta',c[2]);e.setProperty('--papel',c[3]);e.setProperty('--gris',c[4]);
+    e.setProperty('--mar-rgb',tres(c[1]));e.setProperty('--tinta-rgb',tres(c[2]));e.setProperty('--papel-rgb',tres(c[3]));
+    var t=document.querySelector('meta[name=theme-color]');if(t)t.content=c[1];
+    return n;
+  }
+  window.__paletas={lista:P,pon:pon,i:pon(i>=0&&i<P.length?i:1)};
+})();
+</script>
 <style>
 @font-face{ font-family:"Archivo"; src:url("/assets/fonts/archivo-latin.woff2") format("woff2"); font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
-:root{ --mar:#f2b01e; --tinta:#15130f; --papel:#f4f3ef; --gris:#77756d; --linea:rgba(21,19,15,.2); --m:clamp(20px,4.4vw,64px); --e:cubic-bezier(.7,0,.2,1); }
+:root{ --mar:#f4b41f; --tinta:#0e2238; --papel:#f3f4f1; --gris:#636f7c; --mar-rgb:244 180 31; --tinta-rgb:14 34 56; --papel-rgb:243 244 241; --linea:rgb(var(--tinta-rgb)/.2); --m:clamp(20px,4.4vw,64px); --e:cubic-bezier(.7,0,.2,1); }
 *{ box-sizing:border-box; margin:0; }
 html{ -webkit-text-size-adjust:100%; }
 body{ font:440 clamp(16px,1.3vw,20px)/1.5 "Archivo",system-ui,sans-serif; color:var(--tinta); background:var(--tinta); overflow-x:hidden; -webkit-font-smoothing:antialiased; }
@@ -67,13 +86,13 @@ ul{ list-style:none; padding:0; }
 .menu-on .ham{ background:var(--mar); color:var(--tinta); }
 
 /* Menú lateral */
-.velo{ position:fixed; inset:0; z-index:40; background:rgba(21,19,15,.38); opacity:0; pointer-events:none; transition:opacity .6s; }
+.velo{ position:fixed; inset:0; z-index:40; background:rgb(var(--tinta-rgb)/.38); opacity:0; pointer-events:none; transition:opacity .6s; }
 .menu-on .velo{ opacity:1; pointer-events:auto; }
 .menu{ position:fixed; z-index:50; top:0; right:0; bottom:0; width:min(560px,100%); background:var(--tinta); color:var(--papel); padding:clamp(90px,14vh,150px) clamp(28px,5vw,80px) 40px; display:flex; flex-direction:column; justify-content:space-between; transform:translateX(calc(100% + 12vw)); transition:transform .8s var(--e); }
 .menu::before{ content:""; position:absolute; top:-10%; left:-11vw; width:22vw; height:120%; border-radius:50%; background:var(--tinta); z-index:-1; transition:transform .8s var(--e); }
 .menu-on .menu{ transform:none; }
 .menu-on .menu::before{ transform:scaleX(0); }
-.menu small{ display:block; color:rgba(244,243,239,.5); font-size:13px; padding-bottom:18px; margin-bottom:26px; border-bottom:1px solid rgba(244,243,239,.25); }
+.menu small{ display:block; color:rgb(var(--papel-rgb)/.5); font-size:13px; padding-bottom:18px; margin-bottom:26px; border-bottom:1px solid rgb(var(--papel-rgb)/.25); }
 .menu nav a{ display:block; text-decoration:none; font-size:clamp(40px,5.2vw,58px); line-height:1.25; transform:translateX(70px); transition:transform .8s var(--e); position:relative; }
 .menu-on .menu nav a{ transform:none; }
 .menu nav a:nth-child(2){ transition-delay:.04s; } .menu nav a:nth-child(3){ transition-delay:.08s; } .menu nav a:nth-child(4){ transition-delay:.12s; }
@@ -89,13 +108,10 @@ ul{ list-style:none; padding:0; }
 .hero-foto img{ width:100%; height:100%; }
 .js .hero-foto img{ transform:translateY(7%); transition:transform 1.3s var(--e); }
 .js.lista .hero-foto img{ transform:none; }
-.lugar{ position:absolute; z-index:3; left:0; top:50%; display:flex; align-items:center; gap:clamp(18px,2.4vw,40px); padding:10px 10px 10px var(--m); border-radius:0 99px 99px 0; background:var(--tinta); color:var(--papel); line-height:1.3; }
-.lugar i{ display:grid; place-items:center; width:clamp(48px,4.6vw,68px); aspect-ratio:1; border-radius:50%; background:var(--mar); color:var(--tinta); }
-.lugar svg{ width:52%; }
-.lugar canvas{ width:56%; aspect-ratio:1; }
-.js .lugar svg,html:not(.js) .lugar canvas{ display:none; }
-.rol{ position:absolute; z-index:3; left:69%; top:41%; font-size:clamp(19px,2.2vw,36px); line-height:1.3; }
-.rol svg{ width:.62em; margin-bottom:clamp(26px,6vh,64px); display:block; }
+.rol{ position:absolute; z-index:3; left:69%; top:35%; display:grid; grid-template-columns:auto 1fr; align-items:center; column-gap:clamp(12px,1.2vw,20px); font-size:clamp(19px,2.2vw,36px); line-height:1.3; }
+.g-mini{ width:clamp(84px,8.6vw,140px); aspect-ratio:1; }
+.rol-l{ font-size:clamp(13px,1.05vw,16px); line-height:1.35; }
+.rol-t{ grid-column:1/-1; margin-top:clamp(18px,4vh,44px); }
 .marq{ position:absolute; z-index:2; left:0; right:0; bottom:clamp(8px,3.5vh,44px); overflow:hidden; white-space:nowrap; pointer-events:none; }
 .marq-t{ display:inline-flex; will-change:transform; font-size:clamp(84px,15.2vw,290px); line-height:1.12; letter-spacing:-.035em; font-weight:460; color:var(--papel); }
 .marq-t span{ padding-right:.28em; }
@@ -157,21 +173,18 @@ ul{ list-style:none; padding:0; }
 .sobre-t{ padding-bottom:clamp(60px,13vh,150px); }
 .sobre h2{ font-size:clamp(44px,6.6vw,112px); line-height:1.02; letter-spacing:-.035em; margin-bottom:clamp(28px,6vh,64px); }
 .sobre-t>p{ max-width:27em; font-size:clamp(17px,1.5vw,23px); line-height:1.42; }
-.sobre-t>p+p{ margin-top:.9em; color:rgba(244,243,239,.72); }
-.ruta{ position:relative; margin-top:clamp(44px,9vh,96px); max-width:680px; }
-.ruta svg{ display:block; width:100%; overflow:visible; }
-.ruta path{ fill:none; stroke:var(--mar); stroke-width:1.6; vector-effect:non-scaling-stroke; stroke-dasharray:1; stroke-dashoffset:0; }
-.ruta ol{ list-style:none; padding:0; position:absolute; inset:0; }
-.ruta li{ position:absolute; top:31%; transform:translateY(-50%); padding:.42em 1em; border:1px solid var(--mar); border-radius:99px; background:var(--tinta); font-size:clamp(12px,1vw,15px); white-space:nowrap; }
-.ruta li:nth-child(1){ left:0; } .ruta li:nth-child(2){ left:50%; top:86%; transform:translate(-50%,-50%); } .ruta li:nth-child(3){ right:0; }
-.ruta li{ transition:background-color .5s,color .5s; }
-.ruta li b{ font-weight:440; color:var(--mar); transition:color .5s; }
-.ruta li.on{ background:var(--mar); color:var(--tinta); }
-.ruta li.on b{ color:inherit; }
-.ruta li:nth-child(3){ border-style:dashed; }
+.sobre-t>p+p{ margin-top:.9em; color:rgb(var(--papel-rgb)/.72); }
 .sobre-t{ position:relative; z-index:1; }
 .figura{ position:relative; align-self:end; justify-self:center; width:min(100%,330px); will-change:transform; }
 .g-mundo{ position:absolute; z-index:-1; left:50%; top:-7%; width:clamp(430px,48vw,720px); aspect-ratio:1; transform:translateX(-50%); pointer-events:none; }
+.paradas{ list-style:none; padding:0; margin:0; }
+.paradas li{ position:absolute; z-index:2; left:0; top:0; padding:.42em 1em; border:1px solid var(--mar); border-radius:99px; background:var(--tinta); font-size:clamp(12px,1vw,15px); line-height:1.3; white-space:nowrap; pointer-events:none; opacity:0; will-change:transform,opacity; transition:background-color .5s,color .5s; }
+.paradas li b{ font-weight:440; color:var(--mar); transition:color .5s; }
+.paradas li.on{ background:var(--mar); color:var(--tinta); }
+.paradas li.on b{ color:inherit; }
+.paradas li:nth-child(3){ border-style:dashed; }
+html:not(.js) .paradas{ display:none; }
+.sobre.agarra{ cursor:grab; } .sobre.tirando{ cursor:grabbing; user-select:none; -webkit-user-select:none; }
 .figura img{ width:100%; height:auto; margin-bottom:-22%; }
 
 /* 5. Contacto */
@@ -179,24 +192,35 @@ ul{ list-style:none; padding:0; }
 .contacto-in{ padding:clamp(60px,13vh,150px) calc(var(--m) + 9vw) 0; will-change:transform; }
 .contacto h2{ display:flex; align-items:center; gap:.28em; font-size:clamp(52px,8.4vw,140px); line-height:1.02; letter-spacing:-.04em; }
 .contacto h2 img{ width:.74em; height:.74em; border-radius:50%; flex:none; }
-.raya{ position:relative; height:1px; background:rgba(21,19,15,.32); margin:clamp(80px,15vh,150px) 0 clamp(70px,13vh,130px); }
+.raya{ position:relative; height:1px; background:rgb(var(--tinta-rgb)/.32); margin:clamp(80px,15vh,150px) 0 clamp(70px,13vh,130px); }
 .raya .salto{ position:absolute; right:9%; top:0; transform:translateY(-50%); }
 .raya .bola{ --relleno:var(--papel); }
 .vias{ display:flex; flex-wrap:wrap; gap:12px; }
-.vias .pastilla{ border-color:rgba(21,19,15,.42); }
+.vias .pastilla{ border-color:rgb(var(--tinta-rgb)/.42); }
 .pie{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:18px 60px; padding:clamp(60px,12vh,120px) var(--m) clamp(22px,3vw,40px); margin:0 calc(-9vw); }
 .pie small{ display:block; font-size:12px; opacity:.6; margin-bottom:6px; }
 .pie div{ display:flex; gap:44px; }
 
+/* Botón temporal para comparar paletas (no usa los colores de la página, para leerse sobre cualquiera) */
+.paletas{ position:fixed; z-index:45; left:clamp(10px,2vw,24px); bottom:clamp(10px,2vw,24px); display:flex; align-items:center; padding:4px; border-radius:99px; background:#fff; color:#141414; font:500 13px/1 system-ui,-apple-system,sans-serif; box-shadow:0 8px 28px rgb(0 0 0/.24),0 0 0 1px rgb(0 0 0/.08); }
+.paletas button{ display:flex; align-items:center; justify-content:center; height:36px; min-width:36px; padding:0; border:0; border-radius:99px; background:none; color:inherit; font:inherit; cursor:pointer; }
+.paletas button:hover{ background:#ececec; }
+.paletas .cual{ gap:9px; padding:0 12px 0 14px; }
+.paletas i{ display:flex; } .paletas i b{ width:16px; height:16px; margin-left:-5px; border-radius:50%; box-shadow:0 0 0 1.5px #fff; }
+.paletas small{ font-size:12px; opacity:.55; }
+
 @media (max-width:760px){
+  .paletas{ left:auto; right:8px; bottom:auto; top:44%; flex-direction:column; }
+  .paletas button:first-child,.paletas span{ display:none; }
+  .paletas .cual{ flex-direction:column; height:auto; gap:7px; padding:12px 4px 4px 9px; }
   .arriba nav{ display:none; }
   .abre-menu{ display:inline-block !important; padding-left:16px !important; }
   .abre-menu::before{ content:""; position:absolute; left:0; top:50%; width:5px; height:5px; margin-top:-2.5px; border-radius:50%; background:currentColor; }
   .hero-foto{ height:60%; bottom:17%; }
-  .lugar{ display:none; }
   .marq{ bottom:18%; }
-  .rol{ left:var(--m); top:auto; bottom:clamp(20px,4.5vh,40px); font-size:21px; }
-  .rol svg{ margin-bottom:14px; }
+  .rol{ left:var(--m); right:var(--m); top:auto; bottom:clamp(20px,4.5vh,40px); grid-template-columns:1fr auto; grid-template-areas:"t g" "l g"; font-size:21px; }
+  .rol-t{ grid-area:t; margin:0; } .rol-l{ grid-area:l; margin-top:6px; font-size:13px; opacity:.8; } .rol-l br{ display:none; }
+  .g-mini{ grid-area:g; width:74px; }
   .intro{ grid-template-columns:1fr; padding:74px var(--m) 60px; }
   .intro-b .salto{ margin-left:auto; }
   .bola{ --d:140px; }
@@ -270,8 +294,7 @@ ul{ list-style:none; padding:0; }
   <h1 class="oculto">Joaquín Álvarez Mercado</h1>
   <div class="hero-in">
     <picture class="hero-foto"><source media="(max-width:760px)" srcset="/v2/img/hero-760.webp" /><img src="/v2/img/hero.webp" width="1400" height="1171" alt="Joaquín Álvarez Mercado" fetchpriority="high" /></picture>
-    <p class="lugar"><span data-es="De México.&lt;br&gt;Estudio en&lt;br&gt;India.">From Mexico.<br>Studying in<br>India.</span><i aria-hidden="true"><canvas class="g-icono"></canvas><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.2" ry="10"/><path d="M2 12h20M4.2 6.5h15.6M4.2 17.5h15.6"/></svg></i></p>
-    <div class="rol"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l12 12M13 3v10H3"/></svg><p data-es="Estudiante,&lt;br&gt;constructor y creador">Student,<br>Builder &amp; Creator</p></div>
+    <div class="rol"><canvas class="g-mini" aria-hidden="true"></canvas><p class="rol-l" data-es="De México.&lt;br&gt; Estudio en India.">From Mexico.<br> Studying in India.</p><p class="rol-t" data-es="Estudiante,&lt;br&gt;constructor y creador">Student,<br>Builder &amp; Creator</p></div>
     <div class="marq" aria-hidden="true"><div class="marq-t"><span>Joaquín Álvarez Mercado —</span><span>Joaquín Álvarez Mercado —</span><span>Joaquín Álvarez Mercado —</span></div></div>
   </div>
 </section>
@@ -325,7 +348,7 @@ ul{ list-style:none; padding:0; }
       </div></div></div>
     </li>
     <li>
-      <div class="obra-img" style="--c:#15130f"><p data-es="Con honor, México.">With honor, Mexico.</p></div>
+      <div class="obra-img" style="--c:var(--tinta)"><p data-es="Con honor, México.">With honor, Mexico.</p></div>
       <button type="button" class="fila" aria-expanded="false"><h3 data-es="Consejo Universitario">University Council</h3><span data-es="Representante estudiantil">Student representative</span><span>2024</span></button>
       <div class="det"><div><div class="det-in">
         <p data-es="Los estudiantes me eligieron para el Consejo Universitario de una de las universidades públicas más grandes de México.">Students elected me to the University Council of one of Mexico’s largest public universities.</p>
@@ -343,7 +366,7 @@ ul{ list-style:none; padding:0; }
   <div style="--c:#3b1513"><img src="/assets/img/sitio-berri-1080.webp" alt="" loading="lazy" /></div>
   <div style="--c:#d9d6cd"><img src="/v2/img/obra-videos.webp" alt="" loading="lazy" /></div>
   <div style="--c:#1d4a33"><img src="/assets/img/acuna-grupo-1000.webp" alt="" loading="lazy" /></div>
-  <div style="--c:#15130f"><p data-es="Con honor, México.">With honor, Mexico.</p></div>
+  <div style="--c:var(--tinta)"><p data-es="Con honor, México.">With honor, Mexico.</p></div>
 </div></div></div>
 <div class="vista-c" aria-hidden="true"><span data-es="Abrir">Open</span></div>
 
@@ -354,16 +377,8 @@ ul{ list-style:none; padding:0; }
       <h2 class="pal" data-es="Con honor, México.">With honor, Mexico.</h2>
       <p data-es="Empezó con un parque sucio y nada de dinero. Después, un lugar en el Consejo Universitario.">It started with a dirty park and no money. Then a seat on the University Council.</p>
       <p data-es="Salí a aprender: estudio tecnología y negocios en TETR. Ahora India; Shanghái es la siguiente parada. Un segundo canal, en inglés, lo documenta.">I left to learn: I study technology and business at TETR. India now; Shanghai is the next stop. A second channel, in English, documents it.</p>
-      <div class="ruta">
-        <svg viewBox="0 0 1000 150" aria-hidden="true"><path pathLength="1" d="M0 46 H420 C470 46 500 66 500 100 C500 132 460 132 460 100 C460 66 500 46 560 46 H1000"/></svg>
-        <ol>
-          <li><b data-es="México">Mexico</b> · <span data-es="el inicio">the start</span></li>
-          <li><b>India</b> · <span data-es="ahora">now</span></li>
-          <li><b data-es="Shanghái">Shanghai</b> · <span data-es="sigue">next</span></li>
-        </ol>
-      </div>
     </div>
-    <div class="figura"><canvas class="g-mundo" aria-hidden="true"></canvas><picture><source media="(max-width:760px)" srcset="/v2/img/figura-400.webp" /><img src="/v2/img/figura.webp" width="615" height="1669" alt="" loading="lazy" /></picture></div>
+    <div class="figura"><canvas class="g-mundo" aria-hidden="true"></canvas><picture><source media="(max-width:760px)" srcset="/v2/img/figura-400.webp" /><img src="/v2/img/figura.webp" width="615" height="1669" alt="" loading="lazy" draggable="false" /></picture><ol class="paradas"><li class="on"><b data-es="México">Mexico</b> · <span data-es="el inicio">the start</span></li><li><b>India</b> · <span data-es="ahora">now</span></li><li><b data-es="Shanghái">Shanghai</b> · <span data-es="sigue">next</span></li></ol></div>
   </div>
 </section>
 

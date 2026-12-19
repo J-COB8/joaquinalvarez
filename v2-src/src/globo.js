@@ -1,5 +1,5 @@
 // Globo dibujado en código (canvas 2D, proyección ortográfica). Sin librerías ni imágenes.
-// Tres usos: icono del inicio (solo retícula), fondo de la entrada y la ruta de "Sobre mí".
+// Tres usos: el globo chico del inicio, el fondo de la entrada y la ruta de "Sobre mí".
 import { PASO, TIERRA } from './tierra.js';
 
 const RAD = Math.PI / 180, TAU = Math.PI * 2;
@@ -29,22 +29,13 @@ function arco(a, b, n = 80) {
   return p;
 }
 
-// Retícula del icono: meridianos y paralelos como polilíneas
-function reticula() {
-  const L = [];
-  for (let lon = 0; lon < 180; lon += 45) { const p = []; for (let a = 0; a <= 360; a += 6) p.push(...vec(lon + (a > 90 && a <= 270 ? 180 : 0), a <= 90 ? a : a <= 270 ? 180 - a : a - 360)); L.push(new Float32Array(p)); }
-  for (const lat of [-42, 0, 42]) { const p = []; for (let a = 0; a <= 360; a += 6) p.push(...vec(a, lat)); L.push(new Float32Array(p)); }
-  return L;
-}
-
 export function crearGlobo(canvas, o = {}) {
   const ctx = canvas.getContext('2d');
-  const modo = o.modo || 'mundo';                      // 'mundo' | 'icono'
   const kR = o.radio || 0.94;                            // radio del disco respecto a media caja
   const lugares = (o.lugares || []).map(l => vec(l[0], l[1]));
   const arcos = lugares.slice(1).map((b, i) => arco(lugares[i], b));
-  const lineas = modo === 'icono' ? reticula() : null;
-  const P = modo === 'icono' ? null : puntosTierra();
+  const P = puntosTierra(), esc = o.escala || 1;        // escala: tamaño de marcas y líneas (globos chicos)
+  const pos = lugares.map(() => [0, 0, -1]);            // dónde quedó cada lugar en el último dibujo: [x, y en px de página, z]
   let W = 0, R = 0, dpr = 1, cl = 1, sl = 0, cf = 1, sf = 0;
 
   function medir() {
@@ -75,7 +66,7 @@ export function crearGlobo(canvas, o = {}) {
     return uv ? [ux, uy] : null;
   }
 
-  // e: { lon, lat, tramos:[0..1 por arco], futuro:índice del primer arco punteado, actual:lugar que late,
+  // e: { lon, lat, tramos:[0..1 por arco], futuro:índice del primer arco punteado, actual:lugar que late, fondo:color bajo las marcas apagadas,
   //      todos:true enciende todos los lugares, t:ms, tinta, acento, alfa }
   function dibuja(e) {
     if (!W) medir();
@@ -84,13 +75,6 @@ export function crearGlobo(canvas, o = {}) {
     const c = W / 2, tinta = e.tinta || '244,243,239', acento = e.acento || '242,176,30';
     ctx.clearRect(0, 0, W, W);
     ctx.lineJoin = ctx.lineCap = 'round';
-
-    if (modo === 'icono') {
-      ctx.strokeStyle = `rgb(${tinta})`; ctx.lineWidth = (o.linea || 1.3) * dpr;
-      ctx.beginPath(); ctx.arc(c, c, R, 0, TAU); ctx.stroke();
-      for (const l of lineas) trazo(l, 1, false);
-      return;
-    }
 
     // Disco y borde
     ctx.fillStyle = `rgba(${tinta},.035)`; ctx.beginPath(); ctx.arc(c, c, R, 0, TAU); ctx.fill();
@@ -110,30 +94,32 @@ export function crearGlobo(canvas, o = {}) {
     });
 
     // Ruta: tramo recorrido en línea continua, tramo que sigue en punteada
-    ctx.strokeStyle = `rgb(${acento})`; ctx.lineWidth = 1.7 * dpr;
+    ctx.strokeStyle = `rgb(${acento})`; ctx.lineWidth = 1.7 * dpr * esc;
     arcos.forEach((a, i) => {
       const k = e.tramos ? e.tramos[i] : 0;
       if (k <= 0) return;
       ctx.setLineDash(i >= (e.futuro ?? 99) ? [1, 6 * dpr] : []);
       const punta = trazo(a, k, true);
       ctx.setLineDash([]);
-      if (punta && k < 1) { ctx.fillStyle = `rgb(${acento})`; ctx.beginPath(); ctx.arc(punta[0], punta[1], 3.2 * dpr, 0, TAU); ctx.fill(); }
+      if (punta && k < 1) { ctx.fillStyle = `rgb(${acento})`; ctx.beginPath(); ctx.arc(punta[0], punta[1], 3.2 * dpr * esc, 0, TAU); ctx.fill(); }
     });
 
     // Lugares: se encienden cuando la ruta llega; el actual late
     lugares.forEach((l, i) => {
-      const vz = Z(l[0], l[1], l[2]); if (vz <= 0.02) return;
-      const x = c + X(l[0], l[2]) * R, y = c - Y(l[0], l[1], l[2]) * R, llego = e.todos || i === 0 || (e.tramos && e.tramos[i - 1] >= 1);
+      const vz = Z(l[0], l[1], l[2]), x = c + X(l[0], l[2]) * R, y = c - Y(l[0], l[1], l[2]) * R;
+      pos[i][0] = x / dpr; pos[i][1] = y / dpr; pos[i][2] = vz;
+      if (vz <= 0.02) return;
+      const llego = e.todos || i === 0 || (e.tramos && e.tramos[i - 1] >= 1);
       const f = Math.min(1, vz * 4);
       if (i === e.actual && llego) {
         const u = ((e.t || 0) / 1900) % 1;
-        ctx.strokeStyle = `rgba(${acento},${(1 - u) * 0.7 * f})`; ctx.lineWidth = 1.2 * dpr;
-        ctx.beginPath(); ctx.arc(x, y, (5 + u * 15) * dpr, 0, TAU); ctx.stroke();
+        ctx.strokeStyle = `rgba(${acento},${(1 - u) * 0.7 * f})`; ctx.lineWidth = 1.2 * dpr * esc;
+        ctx.beginPath(); ctx.arc(x, y, (5 + u * 15) * dpr * esc, 0, TAU); ctx.stroke();
       }
-      ctx.fillStyle = llego ? `rgba(${acento},${f})` : `rgba(21,19,15,${f})`;
-      ctx.strokeStyle = `rgba(${acento},${f})`; ctx.lineWidth = 1.4 * dpr;
-      ctx.beginPath(); ctx.arc(x, y, 4.4 * dpr, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = llego ? `rgba(${acento},${f})` : `rgba(${e.fondo || '21,19,15'},${f})`;
+      ctx.strokeStyle = `rgba(${acento},${f})`; ctx.lineWidth = 1.4 * dpr * esc;
+      ctx.beginPath(); ctx.arc(x, y, 4.4 * dpr * esc, 0, TAU); ctx.fill(); ctx.stroke();
     });
   }
-  return { medir, dibuja };
+  return { medir, dibuja, punto: i => pos[i] };
 }

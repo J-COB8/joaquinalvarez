@@ -124,31 +124,77 @@ if (fino) $$('.bola,.pastilla').forEach(b => {
   b.addEventListener('mouseleave', () => { b.classList.remove('entra'); b.classList.add('sale'); });
 });
 
-/* ---------- Globo: icono del inicio y ruta de "Sobre mí" ---------- */
+/* ---------- Paletas a prueba (temporal): botón para compararlas ---------- */
+const pal = window.__paletas, COL = {};
+const trio = n => getComputedStyle(R).getPropertyValue(n).trim().split(/\s+/).join(',');
+function colores() { COL.mar = trio('--mar-rgb'); COL.tinta = trio('--tinta-rgb'); COL.papel = trio('--papel-rgb'); }
+colores();
+if (pal) {
+  const caja = d.createElement('div');
+  caja.className = 'paletas'; caja.setAttribute('role', 'group'); caja.setAttribute('aria-label', 'Paleta de colores');
+  caja.innerHTML = '<button type="button" aria-label="Paleta anterior">‹</button><button type="button" class="cual" aria-live="polite"></button><button type="button" aria-label="Paleta siguiente">›</button>';
+  const [ant, cual, sig] = caja.children, total = pal.lista.length - 1;
+  const pinta = () => {
+    const c = pal.lista[pal.i];
+    cual.innerHTML = `<i>${[1, 2, 3].map(k => `<b style="background:${c[k]}"></b>`).join('')}</i><span>${c[0]}</span><small>${pal.i ? pal.i + '/' + total : 'la de antes'}</small>`;
+  };
+  const cambia = n => { pal.i = pal.pon(n); try { localStorage.setItem('paleta', pal.i); } catch {} colores(); pinta(); if (quieto) medir(); };
+  ant.addEventListener('click', () => cambia(pal.i - 1));
+  sig.addEventListener('click', () => cambia(pal.i + 1));
+  cual.addEventListener('click', () => cambia(pal.i + 1));
+  pinta(); d.body.append(caja);
+}
+
+/* ---------- Globo: el chico del inicio y la ruta de "Sobre mí" ---------- */
 const LUGARES = [[-100.9, 29.3], [78.5, 21], [121.5, 31.2]];        // México, India, Shanghái
-const VISTAS = [[-65, 15], [114, 8], [157.5, 17]];                  // hacia dónde mira el globo en cada parada (el lugar queda a la izquierda de la figura)
-const TINTA = '21,19,15';
-const lienzoIcono = $('.g-icono'), lienzoMundo = $('.g-mundo'), paradas = $$('.ruta li');
-const icono = lienzoIcono && crearGlobo(lienzoIcono, { modo: 'icono', radio: 0.9, linea: 1.25 });
+const VISTAS = [[-65, 15], [114, 8], [157.5, 17]];                  // hacia dónde ve el globo en cada parada (el lugar queda a la izquierda de la figura)
+const lienzoMini = $('.g-mini'), lienzoMundo = $('.g-mundo'), paradas = $$('.paradas li'), figura = $('.figura'), sobre = $('.sobre');
+const mini = lienzoMini && crearGlobo(lienzoMini, { radio: 0.94, lugares: LUGARES.slice(0, 2), escala: 0.62 });
 const mundo = lienzoMundo && crearGlobo(lienzoMundo, { radio: 0.78, lugares: LUGARES });
-let gLon = VISTAS[0][0], gLat = VISTAS[0][1], mira = -1, nx = 0.5;
+// El chico gira despacio sobre el color del inicio: de México a India, e India late
+const pintaMini = t => mini.dibuja({ lon: quieto ? 62 : (40 + t * 0.009) % 360, lat: 18, tramos: [1], actual: 1, t, tinta: COL.tinta, acento: COL.papel, fondo: COL.mar });
+let pRuta = 0, gLon = VISTAS[0][0], gLat = VISTAS[0][1], nx = 0.5, tiraLon = 0, tiraLat = 0, tirando = false;
+let tam = [], figX = 0, lado = 0, altoG = 0;                         // medidas de las etiquetas y del globo, tomadas en medir()
+const ver = [0, 0, 0];
 function vistaMundo(p) {
   const a = suave(entre((p - 0.06) / 0.58)), b = suave(entre((p - 0.72) / 0.28));
-  let lon = VISTAS[0][0] + (VISTAS[1][0] - VISTAS[0][0]) * a + (VISTAS[2][0] - VISTAS[1][0]) * b;
-  let lat = VISTAS[0][1] + (VISTAS[1][1] - VISTAS[0][1]) * a + 22 * Math.sin(Math.PI * a) + (VISTAS[2][1] - VISTAS[1][1]) * b;
-  if (mira >= 0) { lon = VISTAS[mira][0]; lat = VISTAS[mira][1]; }
+  const lon = VISTAS[0][0] + (VISTAS[1][0] - VISTAS[0][0]) * a + (VISTAS[2][0] - VISTAS[1][0]) * b;
+  const lat = VISTAS[0][1] + (VISTAS[1][1] - VISTAS[0][1]) * a + 22 * Math.sin(Math.PI * a) + (VISTAS[2][1] - VISTAS[1][1]) * b;
   return { lon, lat, a, b };
 }
 function pintaMundo(p, t, directo) {
   const v = vistaMundo(p), k = directo ? 1 : 0.09;
+  if (!tirando) { tiraLon *= 0.93; tiraLat *= 0.93; }               // al soltarlo, el globo regresa solo a su ruta
   gLon += (v.lon + (nx - 0.5) * 7 - gLon) * k; gLat += (v.lat - gLat) * k;
-  mundo.dibuja({ lon: gLon, lat: gLat, tramos: [v.a, v.b], futuro: 1, actual: 1, t });
-  paradas[0]?.classList.toggle('on', p > 0.03);
-  paradas[1]?.classList.toggle('on', v.a >= 1);
+  mundo.dibuja({ lon: gLon + tiraLon, lat: entre(gLat + tiraLat, -80, 80), tramos: [v.a, v.b], futuro: 1, actual: 1, t, tinta: COL.papel, acento: COL.mar, fondo: COL.tinta });
+  // Etiquetas pegadas a su lugar en el globo: aparecen cuando la ruta llega y se apagan al irse al otro lado
+  const quiere = [true, v.a > 0.9, v.b > 0.82];
+  paradas.forEach((li, i) => {
+    const [x, y, z] = mundo.punto(i);
+    ver[i] += ((quiere[i] ? 1 : 0) - ver[i]) * (directo ? 1 : 0.12);
+    const o = ver[i] * entre((z - 0.1) / 0.22);
+    li.style.opacity = o.toFixed(3);
+    if (o < 0.01 || !tam[i]) return;
+    const lx = Math.max(14 - figX, lado + x - 6 - tam[i][0]), ly = altoG + y + (i === 1 ? 12 : -12 - tam[i][1]);   // India abajo, las otras arriba: así no se enciman al final
+    li.style.transform = `translate3d(${lx.toFixed(1)}px,${ly.toFixed(1)}px,0)`;
+  });
+  paradas[1]?.classList.toggle('on', v.a >= 0.995);
 }
-if (fino && !quieto) {
+if (fino && !quieto && mundo) {
   addEventListener('pointermove', e => { nx = e.clientX / innerWidth; }, { passive: true });
-  paradas.forEach((li, i) => { li.addEventListener('mouseenter', () => { mira = i; }); li.addEventListener('mouseleave', () => { mira = -1; }); });
+  // El globo se puede girar arrastrándolo
+  const radio = e => { const c = lienzoMundo.getBoundingClientRect(), rr = c.width / 2 * 0.78; return Math.hypot(e.clientX - c.left - c.width / 2, e.clientY - c.top - c.height / 2) < rr ? rr : 0; };
+  let ux = 0, uy = 0, rr = 1;
+  sobre.addEventListener('pointerdown', e => {
+    rr = radio(e); if (!rr || e.button) return;
+    tirando = true; ux = e.clientX; uy = e.clientY; sobre.setPointerCapture(e.pointerId); sobre.classList.add('tirando'); e.preventDefault();
+  });
+  sobre.addEventListener('pointermove', e => {
+    if (!tirando) { sobre.classList.toggle('agarra', !!radio(e)); return; }
+    tiraLon -= (e.clientX - ux) / rr * 57.3; tiraLat = entre(tiraLat + (e.clientY - uy) / rr * 57.3, -70, 70); ux = e.clientX; uy = e.clientY;
+  });
+  const suelta = () => { if (!tirando) return; tirando = false; sobre.classList.remove('tirando'); tiraLon = ((tiraLon + 180) % 360 + 360) % 360 - 180; };
+  sobre.addEventListener('pointerup', suelta); sobre.addEventListener('pointercancel', suelta);
 }
 
 /* ---------- Texto que sube al entrar en pantalla ---------- */
@@ -159,12 +205,16 @@ $$('.pal').forEach(p => ojo.observe(p));
 const cinta = $('.marq-t'), heroIn = $('.hero-in'), hero = $('.hero');
 const curvas = $$('.curva').map(c => [c, c.firstElementChild]);
 const pars = $$('[data-par]').map(e => [e, +e.dataset.par]);
-const trazo = $('.ruta path'), ruta = $('.ruta'), figura = $('.figura'), sobre = $('.sobre'), contacto = $('.contacto'), contactoIn = $('.contacto-in');
+const contacto = $('.contacto'), contactoIn = $('.contacto-in');
 let anchoCinta = 0, mx = 0, dir = -1, sy = scrollY, t0 = performance.now();
 function medir() {
   anchoCinta = cinta.firstElementChild.getBoundingClientRect().width || 1;
-  icono?.medir(); mundo?.medir();
-  if (quieto) { icono?.dibuja({ lon: 30, lat: 16, tinta: TINTA }); if (mundo) pintaMundo(0.68, 0, true); }
+  mini?.medir(); mundo?.medir();
+  if (mundo) {
+    tam = paradas.map(li => [li.offsetWidth, li.offsetHeight]);
+    figX = figura.getBoundingClientRect().left; lado = (figura.clientWidth - lienzoMundo.clientWidth) / 2; altoG = lienzoMundo.offsetTop;
+  }
+  if (quieto) { if (mini) pintaMini(0); if (mundo) pintaMundo(1, 0, true); }
 }
 addEventListener('resize', medir);
 d.fonts?.ready.then(medir);
@@ -196,13 +246,18 @@ function cuadro(t) {
       // el arco siempre cruza todo el ancho; solo pierde altura hasta quedar plano
       i.style.transform = `translate(-50%,-86.666%) scaleY(${entre(r.top / (vh * 0.96)).toFixed(4)})`;
     }
-    // Globo del inicio: gira de verdad, sobre su eje
-    if (icono && y < vh) icono.dibuja({ lon: (t * 0.022) % 360, lat: 16, tinta: TINTA });
+    // Globo chico del inicio
+    if (mini && y < vh) pintaMini(t);
     // Globo de la ruta: gira de México a India y a Shanghái con el scroll
-    if (mundo) { const sr = sobre.getBoundingClientRect(); if (sr.top < vh && sr.bottom > 0) pintaMundo(entre((vh * 0.62 - sr.top) / (vh * 0.92 + Math.max(0, sr.height - vh))), t); }
-    // Ruta México → India → Shanghái
-    const rr = ruta.getBoundingClientRect();
-    if (rr.top < vh + 100 && rr.bottom > -100) trazo.style.strokeDashoffset = 1 - entre((vh * 0.95 - rr.top) / (vh * 0.5));
+    if (mundo) {
+      const gr = lienzoMundo.getBoundingClientRect();
+      if (gr.top < vh && gr.bottom > 0) {
+        // la meta la pone el scroll (según dónde va el centro del globo), pero la ruta avanza a su ritmo para que se alcance a ver cada parada
+        const meta = entre((vh * 0.85 - (gr.top + gr.height / 2)) / (vh * 0.35)), paso = dt * 0.0003;
+        pRuta += entre(meta - pRuta, -paso, paso);
+        pintaMundo(pRuta, t);
+      }
+    }
     const fr = figura.parentElement.getBoundingClientRect();
     if (fr.top < vh && fr.bottom > 0) figura.style.transform = `translate3d(0,${entre(fr.top / vh, -1, 1) * 70}px,0)`;
     // El contacto aparece desde atrás
@@ -233,7 +288,7 @@ function entrada() {
     const [, hLon, hLat, dur] = pasos[i], k = entre((t - ini) / dur), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
     lon = lon0 + (hLon - lon0) * e; lat = lat0 + (hLat - lat0) * e;
     if (k > 0.45 && saludo.textContent !== pasos[i][0]) saludo.textContent = pasos[i][0];
-    g.dibuja({ lon, lat, tramos: [0, 0], todos: true, actual: i, t, alfa: 0.62 });
+    g.dibuja({ lon, lat, tramos: [0, 0], todos: true, actual: i, t, alfa: 0.62, tinta: COL.papel, acento: COL.mar, fondo: COL.tinta });
     if (abre) {
       const u = entre((t - abre) / 850), c = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
       pre.style.setProperty('--r', (c * max).toFixed(1) + 'px');

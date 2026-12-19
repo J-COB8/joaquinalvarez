@@ -41,3 +41,9 @@ Joaquín pidió volver a esta versión y avanzar desde aquí con piezas propias,
   2. entrada: el globo gira México → India → Shanghái, un saludo por parada, y la página se abre con un círculo desde el centro (sustituye la cortina curva),
   3. "Sobre mí": globo grande detrás de la figura; con el scroll gira por la ruta, el tramo recorrido va en línea continua y el que sigue en punteada; las pastillas de la ruta se encienden al llegar y, al pasar el cursor por una, el globo voltea a ese lugar.
 - **Botones**: el relleno entra por abajo con borde curvo y sale por arriba.
+
+## Avances (2026-12-19, segunda ronda)
+A Joaquín le encantó el globo. Pidió tres cosas, hechas sin tocar la estructura:
+- **Paletas a prueba (temporal)**: amarillo con negro ya no lo convence. Hay 10 paletas (amarillo + un oscuro que no es negro) y un botón fijo para cambiarlas en vivo (abajo a la izquierda; en teléfono, a la derecha). La lista vive en un script corto del `<head>` de `v2/index.html`; `?p=N` abre una directa y la 0 es la de antes. Todos los colores salen de variables (`--mar`, `--tinta`, `--papel`, `--gris` y sus versiones `-rgb`), también los del globo. Cuando elija una: fijarla en `:root` y quitar el script y el botón.
+- **Inicio**: se quitó la pestaña negra pegada a la izquierda (delataba la referencia) y la flecha. En su lugar, junto al rol, un globo chico de puntos que gira con el tramo México → India.
+- **Ruta en "Sobre mí"**: se quitó la fila de pastillas con la línea que se cruzaba. Ahora las etiquetas van pegadas a su lugar en el globo (México · el inicio, India · ahora, Shanghái · sigue), la ruta corre a su ritmo cuando el globo entra en pantalla y el globo se puede girar arrastrándolo; al soltarlo regresa.
