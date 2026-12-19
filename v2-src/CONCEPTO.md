@@ -1,31 +1,33 @@
-# V2: "La caja"
+# /v2 — versión directa
 
-## Qué hace que Lusion se sienta premium (visto en lusion.co y en Oryzo)
-- **Un objeto, no veinte efectos.** Oryzo sostiene unas 62 pantallas de scroll con un posavasos de corcho.
-- **El scroll mueve cámara y luz.** Las secciones no "aparecen": la toma continúa.
-- **Una idea por pantalla.** Texto corto, mucho aire.
-- **Materiales creíbles.** Textura, sombra, grano y brillo controlado.
-- **La espera también está diseñada.** Cargadores propios; sonido opcional.
+Decisión de Joaquín (2026-12-18): el portafolio va directo y profesional. Referencias: dennissnellenberg.com (estructura y movimiento) y nickvelten.nl (color por bloques, contenido fácil de consumir). La versión de "mundos" quedó en el historial de git (commit `8504770`).
 
-## La idea
-Una caja de cartón cruza los 7 capítulos. Siempre es la misma caja, y cada corte ocurre con el cartón llenando la pantalla.
+## Qué tiene que lograr
+Tomar posición: mostrar el trabajo que lleva hecho y que sigue en eso. No vende nada ni pide nada.
 
-| Capítulo | Qué le pasa a la caja |
-|---|---|
-| Prólogo | Cae sobre "Hago cosas." |
-| 1. La frontera | Flota por el río, México de un lado y Texas del otro |
-| 2. Sin presupuesto | 1,400 botellas entran, salen 14 árboles |
-| 3. El primer fracaso | Estamos adentro: un teléfono que se apaga en $0 |
-| 4. Aprendí a vender | El mismo teléfono se prende y las vistas son luces |
-| 5. Afuera | Banda de aeropuerto, un sello por país |
-| 6. Ahora | Cuatro cajas, cada una armada según la etapa real del proyecto |
-| 7. Lo que sigue | Una caja vacía: "Para: ¿tú?" |
+## Estructura (unas 5 pantallas en escritorio)
+1. **Inicio** (amarillo cempasúchil): retrato recortado, nombre gigante que corre, de dónde es y qué es.
+2. **Presentación** (papel): una frase de postura + un párrafo + botón "Sobre mí".
+3. **Trabajo** (papel): cuatro filas en el mismo molde (nombre, cargo, año). Al abrir: una línea y hasta tres datos.
+4. **Sobre mí** (tinta): "Con honor, México", dos párrafos y la ruta México → India → Shanghái.
+5. **Contacto** (amarillo): "Hablemos", botón de correo y redes.
 
-Regla: no se inventan productos. Lo que no tiene foto o modelo real se muestra como caja cerrada, vacía o plana.
+## Color
+Tres colores, uno por escena: `--mar` #f2b01e, `--papel` #f4f3ef, `--tinta` #15130f. Cada proyecto trae su propio color en la vista previa. Las escenas se separan con una curva que se aplana al subir.
 
-## Cómo trabajar aquí
-- `npm install` y `npm run build` generan `../v2/app.js` (se sube al repo; Vercel no construye nada).
-- `src/guion.js` es la línea de tiempo: 1 unidad = 1 pantalla de scroll.
-- Los textos viven en `../v2/index.html` (`data-a` y `data-b` = entrada y salida dentro del capítulo; `data-en` = inglés).
-- En consola, `__v2.ir(12.4)` salta a un momento exacto.
-- `/v2?simple` muestra la versión sin 3D, la misma que reciben quienes piden movimiento reducido.
+## Movimiento
+- Entrada: saludos por su ruta (Hola, Hello, नमस्ते, 你好) y cortina con borde curvo.
+- Nombre que corre y cambia de sentido con el scroll; el inicio baja más lento que la página.
+- Texto que sube palabra por palabra al entrar en pantalla.
+- Botones redondos con imán y relleno que sube.
+- Filas de trabajo: vista previa que sigue al cursor y cambia de imagen deslizando; clic abre los datos.
+- Botón de menú que aparece al bajar; panel lateral con borde curvo.
+- El contacto aparece desde atrás.
+Con "reducir movimiento" todo queda quieto y sin entrada.
+
+## Técnica
+HTML y CSS en `v2/index.html`; `src/app.js` (Lenis + un bucle por cuadro) se empaqueta con `npm run build` a `v2/app.js`. Sin 3D, sin GSAP. Un idioma a la vez (inglés por defecto, español si el navegador lo pide o con el botón).
+
+## Pendiente
+- Foto buena para el inicio (la actual es una selfie recortada, provisional).
+- Confirmar textos de postura con Joaquín.

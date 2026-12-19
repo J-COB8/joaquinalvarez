@@ -1,174 +1,382 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Joaquín Álvarez Mercado: la historia en 7 capítulos</title>
+<title>Joaquín Álvarez Mercado</title>
 <meta name="robots" content="noindex, nofollow" />
-<meta name="description" content="Hago cosas. Algunas funcionan. La historia corta de cómo llegué aquí, contada por una caja de cartón." />
-<meta name="theme-color" content="#ffe326" />
+<meta name="description" content="Joaquín Álvarez Mercado. Student, builder and creator, from Mexico, studying in India." />
+<meta name="theme-color" content="#f2b01e" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" as="image" href="/v2/inicio/r/000.webp" media="(max-aspect-ratio:58/100)" fetchpriority="high" />
-<link rel="preload" as="image" href="/v2/inicio/t/000.webp" media="(min-aspect-ratio:58/100) and (max-aspect-ratio:110/100)" fetchpriority="high" />
-<link rel="preload" as="image" href="/v2/inicio/p/000.webp" media="(min-aspect-ratio:110/100)" fetchpriority="high" />
-<link rel="modulepreload" href="/v2/inicio.js" />
-<!-- La caja. Código fuente en /v2-src (npm run build genera /v2/app.js).
-     Rutas absolutas a propósito: la página vive en /v2 sin diagonal final. -->
+<!-- VERSIÓN DIRECTA. Una sola página: inicio, trabajo, sobre mí, contacto.
+     Tres colores, uno por escena. Código en /v2-src (npm run build genera /v2/app.js). -->
+<script>document.documentElement.classList.add('js')</script>
 <style>
 @font-face{ font-family:"Archivo"; src:url("/assets/fonts/archivo-latin.woff2") format("woff2"); font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
-@font-face{ font-family:"Kalam"; src:url("/assets/fonts/kalam-latin.woff2") format("woff2"); font-weight:400; font-display:swap; }
-:root{ --tinta:#14110c; --papel:#fffaf0; --amarillo:#fccb04; --cinta:#3b62bd; --fg:var(--tinta); --bg:var(--amarillo); --m:clamp(20px,3.6vw,60px); --vh:1vh; }
-@supports (height:1lvh){ :root{ --vh:1lvh; } }
+:root{ --mar:#f2b01e; --tinta:#15130f; --papel:#f4f3ef; --gris:#77756d; --linea:rgba(21,19,15,.2); --m:clamp(20px,4.4vw,64px); --e:cubic-bezier(.7,0,.2,1); }
 *{ box-sizing:border-box; margin:0; }
-html{ background:var(--amarillo); -webkit-text-size-adjust:100%; }
-html.lenis,html.lenis body{ height:auto; } .lenis.lenis-smooth{ scroll-behavior:auto!important; } .lenis.lenis-stopped{ overflow:clip; }
-body{ font-family:"Archivo",system-ui,sans-serif; font-size:clamp(16px,1.15vw,20px); line-height:1.42; color:var(--fg); -webkit-font-smoothing:antialiased; overflow-x:clip; }
-a{ color:inherit; } button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
-:focus-visible{ outline:3px solid var(--cinta); outline-offset:4px; border-radius:3px; }
+html{ -webkit-text-size-adjust:100%; }
+body{ font:440 clamp(16px,1.3vw,20px)/1.5 "Archivo",system-ui,sans-serif; color:var(--tinta); background:var(--tinta); overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+img{ display:block; max-width:100%; }
+a{ color:inherit; }
+button{ font:inherit; color:inherit; }
+h1,h2,h3{ font-weight:440; }
+ul{ list-style:none; padding:0; }
 .oculto{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-html[data-capitulo="1"],html[data-capitulo="3"],html[data-capitulo="4"],html[data-capitulo="5"]{ --fg:var(--papel); }
+:focus-visible{ outline:2px solid currentColor; outline-offset:4px; }
 
-#lienzo{ position:fixed; inset:0; width:100%; height:calc(var(--vh)*100); display:block; }
-header{ position:fixed; z-index:5; inset:0 0 auto; padding:calc(18px + env(safe-area-inset-top)) var(--m) 0; display:flex; justify-content:space-between; align-items:center; transition:color .5s; font-weight:600; font-size:15px; }
-header a{ text-decoration:none; } header div{ display:flex; gap:22px; align-items:center; }
-header button,header a{ min-height:44px; display:inline-flex; align-items:center; }
-[data-sonido]{ gap:8px; } [data-sonido] i{ display:inline-flex; gap:2.5px; align-items:center; height:14px; } [data-sonido] i b{ width:2.5px; height:3px; background:currentColor; border-radius:2px; transition:height .3s; }
-[data-sonido][aria-pressed="true"] i b{ height:13px; animation:son .9s ease-in-out infinite alternate; } [data-sonido] i b:nth-child(2){ animation-delay:-.4s!important; } [data-sonido] i b:nth-child(3){ animation-delay:-.7s!important; } @keyframes son{ from{ height:4px } }
+/* Entrada: saludos y cortina */
+.pre{ display:none; position:fixed; inset:0; z-index:90; background:var(--tinta); color:var(--papel); place-items:center; animation:fuera 0s 6s forwards; }
+.js .pre{ display:grid; }
+.pre p{ display:flex; align-items:center; gap:.5em; font-size:clamp(28px,3vw,44px); }
+.pre p::before{ content:""; width:.28em; height:.28em; border-radius:50%; background:var(--mar); }
+.pre svg{ position:absolute; left:0; top:100%; width:100%; height:300px; margin-top:-1px; fill:var(--tinta); }
+@keyframes fuera{ to{ visibility:hidden; } }
 
-/* La cinta: avanza con la historia y sirve de índice */
-.guia{ position:fixed; z-index:5; left:var(--m); right:var(--m); bottom:calc(18px + env(safe-area-inset-bottom)); transition:color .5s; }
-.guia ol{ list-style:none; padding:0; display:grid; grid-template-columns:5fr 6fr 4fr 5.5fr 5fr 8fr 3.5fr; margin-left:6.5%; }
-.guia a{ display:flex; align-items:flex-end; min-height:40px; padding-bottom:9px; font-size:clamp(11.5px,.95vw,14px); font-weight:600; text-decoration:none; opacity:.55; transition:opacity .3s; white-space:nowrap; } .guia a[aria-current]{ opacity:1; } @media (hover:hover){ .guia a:hover{ opacity:1; } }
-html[data-capitulo="2"] .guia a:not([aria-current]){ opacity:.75; } html[data-capitulo="2"] .guia a{ text-shadow:0 0 6px #e9dcc6,0 0 14px #e9dcc6; }
-.guia .via{ height:7px; background:color-mix(in srgb,currentColor 18%,transparent); } .guia .via i{ display:block; height:100%; background:var(--cinta) url(/assets/img/cinta-textura.webp) 0 50%/auto 300%; transform-origin:0 50%; transform:scaleX(0); }
-.guia [data-rotulo]{ display:none; font-weight:600; font-size:14px; padding-bottom:8px; }
+/* Barra superior */
+.arriba{ position:absolute; z-index:20; left:0; right:0; top:0; display:flex; justify-content:space-between; align-items:center; padding:clamp(18px,2.6vw,38px) var(--m); }
+.arriba a,.arriba button{ text-decoration:none; background:none; border:0; padding:8px 4px; cursor:pointer; position:relative; display:inline-block; }
+.arriba nav{ display:flex; align-items:center; gap:clamp(18px,2.6vw,40px); }
+.punto::after{ content:""; position:absolute; left:50%; bottom:0; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:currentColor; transform:scale(0); transition:transform .3s var(--e); }
+.punto:hover::after{ transform:scale(1); }
+.idioma{ display:flex; gap:2px; align-items:center; }
+.idioma button{ background:none; border:0; padding:8px 6px; cursor:pointer; opacity:.45; }
+.idioma button[aria-pressed="true"]{ opacity:1; }
+.idioma span{ opacity:.45; }
+.abre-menu{ display:none !important; }
 
-section{ position:relative; } .gl .esc{ position:fixed; z-index:2; inset:0 0 auto; height:calc(var(--vh)*100); pointer-events:none; }
-.gl .t{ position:absolute; opacity:0; max-width:min(38ch,34vw); will-change:transform,opacity; }
-h1,h2,.g{ font-weight:700; font-stretch:108%; font-size:clamp(40px,5.1vw,104px); line-height:.98; letter-spacing:-.035em; text-wrap:balance; }
-.g{ display:block; } .t p{ margin-top:1.1em; max-width:36ch; font-weight:500; text-wrap:pretty; } .num+p.solo{ margin-top:.5em!important; } .t p.solo{ margin-top:0; font-size:1.3em; line-height:1.3; font-weight:600; letter-spacing:-.01em; }
-.num{ font-size:clamp(64px,9.4vw,190px); font-weight:800; font-stretch:112%; letter-spacing:-.05em; line-height:.86; font-variant-numeric:tabular-nums; display:block; }
-.pal{ display:inline-block; overflow:clip; overflow-clip-margin:.02em; padding:.06em .05em .16em 0; margin:-.06em -.05em -.16em 0; vertical-align:top; } .pal>span{ display:inline-block; transform:translate3d(0,112%,0); transform-origin:0 100%; will-change:transform; }
-.gl .izq{ left:var(--m); top:50%; translate:0 -50%; } .gl .abajo{ left:var(--m); bottom:calc(92px + env(safe-area-inset-bottom)); } .gl .arriba{ left:var(--m); top:96px; } .gl .derab{ right:var(--m); bottom:calc(92px + env(safe-area-inset-bottom)); text-align:right; } .gl .derab p{ margin-left:auto; }
-.gl .ancho{ max-width:min(92vw,60vw); }
-.mano{ font-family:"Kalam",cursive; font-size:clamp(24px,2.5vw,44px); line-height:1.1; } .mano s{ text-decoration-color:#d7263d; text-decoration-thickness:.1em; }
-.ligas{ display:flex; flex-wrap:wrap; gap:4px 22px; margin-top:1.1em; padding:0; list-style:none; } .ligas a,.t p a{ font-weight:700; text-underline-offset:.22em; text-decoration-thickness:2px; } .ligas a{ display:inline-flex; min-height:40px; align-items:center; } .ligas a:hover{ text-decoration-color:var(--cinta); }
-.correo{ font-size:clamp(20px,2.1vw,38px); font-weight:700; letter-spacing:-.025em; } .contacto{ max-width:min(46ch,42vw)!important; }
-.datos{ display:flex; gap:34px; margin-top:1.4em; } .datos b{ display:block; font-size:2.3em; line-height:1; letter-spacing:-.04em; font-weight:750; } .datos span{ font-size:.88em; font-weight:500; display:block; max-width:15ch; margin-top:.35em; }
-.gl figure{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+/* Botones redondos */
+.bola{ position:relative; display:grid; place-items:center; width:var(--d,180px); aspect-ratio:1; border-radius:50%; border:0; background:var(--tinta); color:var(--papel); text-decoration:none; cursor:pointer; overflow:hidden; isolation:isolate; text-align:center; }
+.bola::before{ content:""; position:absolute; inset:-1px; border-radius:50%; background:var(--relleno,var(--mar)); transform:translateY(102%); transition:transform .5s var(--e); z-index:-1; }
+.bola:hover::before,.bola:focus-visible::before{ transform:none; }
+.bola:hover,.bola:focus-visible{ color:var(--tinta); }
+.bola span{ display:block; pointer-events:none; }
 
-/* El inicio: la toma de Cycles va encima del lienzo 3D y se disuelve en el corte al capítulo 1 */
-#toma{ position:fixed; z-index:1; inset:0 0 auto; height:calc(var(--vh)*100); background:#ffe326; } #toma img,#toma canvas{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
-.gl:not(.lista) section:not(#inicio){ display:none; } .gl #inicio{ height:calc(var(--vh)*250); } .gl:not(.lista) main{ padding-bottom:calc(var(--vh)*80); }
-.gl #inicio .abajo{ bottom:auto; top:calc(var(--vh)*21); } .gl #inicio .derab{ left:var(--m); right:auto; bottom:auto; top:calc(var(--vh)*21 + clamp(40px,4.2vw,74px)); text-align:left; max-width:30ch; } .gl #inicio .derab p{ margin-left:0; }
-@media (min-aspect-ratio:16/10){ #toma img,#toma canvas{ object-position:50% 57%; } } @media (min-aspect-ratio:75/100) and (max-aspect-ratio:110/100){ #toma img,#toma canvas{ object-position:50% 25%; } }
-@media (min-aspect-ratio:901/1000) and (max-aspect-ratio:13/10){ .gl #inicio .t{ display:none; } }
-/* Solo si alguien llega al final de la toma antes que los capítulos */
-.carga{ position:fixed; z-index:4; inset:0; display:grid; place-items:center; opacity:0; visibility:hidden; pointer-events:none; transition:opacity .3s,visibility 0s .3s; } .espera .carga{ opacity:1; visibility:visible; transition:opacity .3s; }
-.carga div{ width:min(56vw,420px); } .carga i{ display:block; height:26px; background:var(--cinta) url(/assets/img/cinta-textura.webp) 0 50%/auto 150%; transform:scaleX(0); transform-origin:0 50%; transition:transform .3s; } .carga span{ display:block; margin-top:10px; font-weight:600; font-variant-numeric:tabular-nums; color:var(--papel); }
+.ham{ --d:clamp(58px,5.4vw,78px); position:fixed; z-index:60; right:var(--m); top:clamp(14px,2vw,28px); transform:scale(0); transition:transform .45s var(--e); }
+.ham.ver,.menu-on .ham{ transform:scale(1); }
+.ham span{ width:100%; }
+.ham i{ display:block; width:38%; height:1.5px; background:currentColor; margin:3.5px auto; transition:transform .35s var(--e); }
+.menu-on .ham i:first-child{ transform:translateY(2.5px) rotate(45deg); }
+.menu-on .ham i:last-child{ transform:translateY(-2.5px) rotate(-45deg); }
+.menu-on .ham{ background:var(--mar); color:var(--tinta); }
 
-/* Sin 3D (movimiento reducido o equipo sin WebGL): la misma historia, quieta */
-.simple #toma{ position:relative; } .simple #toma canvas{ display:none; } .simple #lienzo,.simple .guia,.simple [data-sonido],.simple .carga{ display:none; }
-.simple{ --fg:var(--tinta)!important; } .simple header{ position:absolute; } .simple .esc{ position:static; height:auto; overflow:visible; padding:88px var(--m); display:grid; gap:40px; max-width:980px; margin:auto; } .simple .t p{ max-width:60ch; } .simple section:nth-of-type(even){ background:#d3dce4; } .simple section:nth-of-type(odd){ background:#fff; } .simple section:first-of-type{ background:var(--amarillo); } .simple h1.oculto{ position:static; width:auto; height:auto; clip-path:none; white-space:normal; overflow:visible; }
-.simple figure img{ width:100%; max-width:520px; height:auto; border:12px solid #efece4; } .simple figure{ margin:0; }
+/* Menú lateral */
+.velo{ position:fixed; inset:0; z-index:40; background:rgba(21,19,15,.38); opacity:0; pointer-events:none; transition:opacity .6s; }
+.menu-on .velo{ opacity:1; pointer-events:auto; }
+.menu{ position:fixed; z-index:50; top:0; right:0; bottom:0; width:min(560px,100%); background:var(--tinta); color:var(--papel); padding:clamp(90px,14vh,150px) clamp(28px,5vw,80px) 40px; display:flex; flex-direction:column; justify-content:space-between; transform:translateX(calc(100% + 12vw)); transition:transform .8s var(--e); }
+.menu::before{ content:""; position:absolute; top:-10%; left:-11vw; width:22vw; height:120%; border-radius:50%; background:var(--tinta); z-index:-1; transition:transform .8s var(--e); }
+.menu-on .menu{ transform:none; }
+.menu-on .menu::before{ transform:scaleX(0); }
+.menu small{ display:block; color:rgba(244,243,239,.5); font-size:13px; padding-bottom:18px; margin-bottom:26px; border-bottom:1px solid rgba(244,243,239,.25); }
+.menu nav a{ display:block; text-decoration:none; font-size:clamp(40px,5.2vw,58px); line-height:1.25; transform:translateX(70px); transition:transform .8s var(--e); position:relative; }
+.menu-on .menu nav a{ transform:none; }
+.menu nav a:nth-child(2){ transition-delay:.04s; } .menu nav a:nth-child(3){ transition-delay:.08s; } .menu nav a:nth-child(4){ transition-delay:.12s; }
+.menu nav a::before{ content:""; position:absolute; left:-28px; top:50%; width:9px; height:9px; margin-top:-4px; border-radius:50%; background:var(--mar); transform:scale(0); transition:transform .3s var(--e); }
+.menu nav a:hover::before,.menu nav a:focus-visible::before{ transform:scale(1); }
+.menu-pie{ display:flex; flex-wrap:wrap; gap:8px 26px; }
+.menu-pie a{ text-decoration:none; }
 
-@media (max-aspect-ratio:9/10){
-  .gl .t,.gl .contacto{ max-width:none!important; left:var(--m); right:var(--m); } .gl .izq,.gl .arriba{ top:calc(84px + env(safe-area-inset-top)); translate:none; } .gl .abajo,.gl .derab{ bottom:calc(84px + env(safe-area-inset-bottom)); } .gl .derab{ text-align:left; } .gl .derab p{ margin-left:0; }
-  h1,h2,.g{ font-size:clamp(38px,11.4vw,76px); } .num{ font-size:clamp(70px,22vw,150px); } .t p{ margin-top:.8em; max-width:34ch; } .datos{ gap:22px; margin-top:1em; }
-  header{ font-size:14px; } header div{ gap:16px; } [data-sonido] span,.vieja{ display:none!important; }
-  .num[data-num="1100000"]{ font-size:min(17vw,120px); }
-  .gl #inicio .esc{ height:100vh; height:100svh; }
-  .gl #inicio .t{ top:auto; bottom:calc(36px + env(safe-area-inset-bottom)); } .gl #inicio .abajo{ right:auto; } .gl #inicio .derab{ left:auto; right:var(--m); max-width:200px!important; text-align:right; font-size:13.5px; line-height:1.3; } .gl #inicio .derab p{ margin-left:auto; } .gl #inicio .mano{ font-size:17px; line-height:1.05; max-width:9em; }
-  .guia ol{ display:none; } .guia [data-rotulo]{ display:block; min-height:29px; }
+/* 1. Inicio */
+.hero{ position:relative; height:100vh; height:100svh; min-height:540px; background:var(--mar); overflow:hidden; }
+.hero-in{ position:absolute; inset:0; will-change:transform; }
+.hero-foto{ position:absolute; bottom:0; left:50%; height:83%; aspect-ratio:2272/1896; transform:translateX(-55.9%); }
+.hero-foto img{ width:100%; height:100%; }
+.js .hero-foto img{ transform:translateY(7%); transition:transform 1.3s var(--e); }
+.js.lista .hero-foto img{ transform:none; }
+.lugar{ position:absolute; z-index:3; left:0; top:50%; display:flex; align-items:center; gap:clamp(18px,2.4vw,40px); padding:10px 10px 10px var(--m); border-radius:0 99px 99px 0; background:var(--tinta); color:var(--papel); line-height:1.3; }
+.lugar i{ display:grid; place-items:center; width:clamp(48px,4.6vw,68px); aspect-ratio:1; border-radius:50%; background:var(--mar); color:var(--tinta); }
+.lugar svg{ width:52%; animation:gira 14s linear infinite; }
+@keyframes gira{ to{ transform:rotate(360deg); } }
+.rol{ position:absolute; z-index:3; left:69%; top:41%; font-size:clamp(19px,2.2vw,36px); line-height:1.3; }
+.rol svg{ width:.62em; margin-bottom:clamp(26px,6vh,64px); display:block; }
+.marq{ position:absolute; z-index:2; left:0; right:0; bottom:clamp(8px,3.5vh,44px); overflow:hidden; white-space:nowrap; pointer-events:none; }
+.marq-t{ display:inline-flex; will-change:transform; font-size:clamp(84px,15.2vw,290px); line-height:1.12; letter-spacing:-.035em; font-weight:460; color:var(--papel); }
+.marq-t span{ padding-right:.28em; }
+
+/* 2. Presentación */
+.claro{ position:relative; z-index:2; background:var(--papel); }
+.intro{ display:grid; grid-template-columns:minmax(0,1.9fr) minmax(0,1fr); gap:clamp(28px,7vw,120px); padding:clamp(80px,17vh,190px) calc(var(--m) + 9vw) clamp(60px,12vh,130px); }
+.intro h2{ font-size:clamp(25px,2.85vw,46px); line-height:1.28; letter-spacing:-.012em; }
+.intro-b p{ max-width:24em; }
+.intro-b .salto{ margin-top:clamp(34px,7vh,80px); width:max-content; will-change:transform; }
+.pal .w{ display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.12em; margin-bottom:-.12em; }
+.js .pal .w span{ display:inline-block; transform:translateY(115%); transition:transform .75s var(--e); }
+.js .pal.vis .w span{ transform:none; }
+
+/* 3. Trabajo */
+.trabajo{ padding:0 var(--m) clamp(70px,14vh,150px); }
+.trabajo>p{ color:var(--gris); font-size:14px; padding:0 9vw 26px; }
+.obras{ border-top:1px solid var(--linea); }
+.obras>li{ border-bottom:1px solid var(--linea); }
+.fila{ width:100%; display:grid; grid-template-columns:minmax(0,1fr) auto 5em; align-items:center; gap:24px; padding:clamp(30px,6.6vh,76px) 9vw; background:none; border:0; text-align:left; cursor:pointer; }
+.fila h3{ font-size:clamp(34px,6vw,104px); line-height:1.05; letter-spacing:-.03em; transition:transform .45s var(--e),opacity .45s; }
+.fila>span{ transition:transform .45s var(--e),opacity .45s; }
+.fila>span:last-child{ text-align:right; color:var(--gris); }
+@media (hover:hover){ .fila:hover h3{ transform:translateX(-14px); opacity:.42; } .fila:hover>span{ transform:translateX(14px); opacity:.5; } }
+.det{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .6s var(--e); }
+.abierta .det{ grid-template-rows:1fr; }
+.det>div{ overflow:hidden; min-height:0; visibility:hidden; transition:visibility 0s .6s; }
+.abierta .det>div{ visibility:visible; transition-delay:0s; }
+.det-in{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(24px,6vw,100px); padding:0 9vw clamp(34px,6vh,64px); }
+.det-in>p{ font-size:clamp(18px,1.7vw,26px); line-height:1.35; max-width:22em; }
+.det-in li{ padding:11px 0; border-top:1px solid var(--linea); max-width:30em; }
+.det-in li:first-child{ border-top:0; padding-top:0; }
+.det-in a{ display:inline-block; margin-top:16px; text-underline-offset:4px; }
+.obra-img{ display:none; }
+.mas{ display:flex; justify-content:center; padding-top:clamp(44px,9vh,90px); }
+.pastilla{ display:inline-block; padding:1.25em 2.3em; border:1px solid var(--linea); border-radius:99px; text-decoration:none; background:none; position:relative; overflow:hidden; isolation:isolate; transition:color .4s,border-color .4s; }
+.pastilla::before{ content:""; position:absolute; inset:-1px; border-radius:99px; background:var(--relleno,var(--tinta)); transform:translateY(102%); transition:transform .5s var(--e); z-index:-1; }
+.pastilla:hover::before,.pastilla:focus-visible::before{ transform:none; }
+.pastilla:hover,.pastilla:focus-visible{ color:var(--sobre,var(--papel)); border-color:transparent; }
+
+/* Vista que sigue al cursor */
+.vista,.vista-c{ position:fixed; z-index:30; left:0; top:0; pointer-events:none; will-change:transform; }
+.vista>div{ width:clamp(280px,27vw,410px); aspect-ratio:1; overflow:hidden; transform:scale(0); transition:transform .45s var(--e); }
+.vista>div{ margin:calc(clamp(280px,27vw,410px) / -2) 0 0 calc(clamp(280px,27vw,410px) / -2); }
+.vista.on>div{ transform:scale(1); }
+.vista-t{ height:100%; transition:transform .55s var(--e); }
+.vista-t>div{ height:100%; display:grid; place-items:center; background:var(--c); }
+.vista-t img{ width:78%; max-height:78%; object-fit:cover; }
+.vista-t p{ font-size:clamp(26px,2.4vw,38px); line-height:1.1; padding:12%; color:var(--mar); letter-spacing:-.02em; }
+.vista-c>span{ display:grid; place-items:center; width:84px; height:84px; margin:-42px 0 0 -42px; border-radius:50%; background:var(--mar); color:var(--tinta); font-size:14px; transform:scale(0); transition:transform .4s var(--e); }
+.vista-c.on>span{ transform:scale(1); }
+
+/* Curva entre escenas */
+.curva{ position:relative; height:11vh; overflow:hidden; background:var(--abajo); }
+.curva i{ position:absolute; left:50%; top:0; width:150%; height:750%; border-radius:50%; background:var(--arriba); transform:translate(-50%,-86.666%); will-change:transform; }
+
+/* 4. Sobre mí */
+.sobre{ position:relative; z-index:1; background:var(--tinta); color:var(--papel); overflow:hidden; }
+.sobre-in{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:4vw; padding:clamp(40px,9vh,110px) calc(var(--m) + 9vw) 0; align-items:end; }
+.sobre-t{ padding-bottom:clamp(60px,13vh,150px); }
+.sobre h2{ font-size:clamp(44px,6.6vw,112px); line-height:1.02; letter-spacing:-.035em; margin-bottom:clamp(28px,6vh,64px); }
+.sobre-t>p{ max-width:27em; font-size:clamp(17px,1.5vw,23px); line-height:1.42; }
+.sobre-t>p+p{ margin-top:.9em; color:rgba(244,243,239,.72); }
+.ruta{ position:relative; margin-top:clamp(44px,9vh,96px); max-width:680px; }
+.ruta svg{ display:block; width:100%; overflow:visible; }
+.ruta path{ fill:none; stroke:var(--mar); stroke-width:1.6; vector-effect:non-scaling-stroke; stroke-dasharray:1; stroke-dashoffset:0; }
+.ruta ol{ list-style:none; padding:0; position:absolute; inset:0; }
+.ruta li{ position:absolute; top:31%; transform:translateY(-50%); padding:.42em 1em; border:1px solid var(--mar); border-radius:99px; background:var(--tinta); font-size:clamp(12px,1vw,15px); white-space:nowrap; }
+.ruta li:nth-child(1){ left:0; } .ruta li:nth-child(2){ left:50%; top:86%; transform:translate(-50%,-50%); } .ruta li:nth-child(3){ right:0; }
+.ruta li b{ font-weight:440; color:var(--mar); }
+.figura{ align-self:end; justify-self:center; width:min(100%,330px); will-change:transform; }
+.figura img{ width:100%; height:auto; margin-bottom:-22%; }
+
+/* 5. Contacto */
+.contacto{ position:relative; background:var(--mar); overflow:hidden; }
+.contacto-in{ padding:clamp(60px,13vh,150px) calc(var(--m) + 9vw) 0; will-change:transform; }
+.contacto h2{ display:flex; align-items:center; gap:.28em; font-size:clamp(52px,8.4vw,140px); line-height:1.02; letter-spacing:-.04em; }
+.contacto h2 img{ width:.74em; height:.74em; border-radius:50%; flex:none; }
+.raya{ position:relative; height:1px; background:rgba(21,19,15,.32); margin:clamp(80px,15vh,150px) 0 clamp(70px,13vh,130px); }
+.raya .salto{ position:absolute; right:9%; top:0; transform:translateY(-50%); }
+.raya .bola{ --relleno:var(--papel); }
+.vias{ display:flex; flex-wrap:wrap; gap:12px; }
+.vias .pastilla{ border-color:rgba(21,19,15,.42); }
+.pie{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:18px 60px; padding:clamp(60px,12vh,120px) var(--m) clamp(22px,3vw,40px); margin:0 calc(-9vw); }
+.pie small{ display:block; font-size:12px; opacity:.6; margin-bottom:6px; }
+.pie div{ display:flex; gap:44px; }
+
+@media (max-width:760px){
+  .arriba nav{ display:none; }
+  .abre-menu{ display:inline-block !important; padding-left:16px !important; }
+  .abre-menu::before{ content:""; position:absolute; left:0; top:50%; width:5px; height:5px; margin-top:-2.5px; border-radius:50%; background:currentColor; }
+  .hero-foto{ height:60%; bottom:17%; }
+  .lugar{ display:none; }
+  .marq{ bottom:18%; }
+  .rol{ left:var(--m); top:auto; bottom:clamp(20px,4.5vh,40px); font-size:21px; }
+  .rol svg{ margin-bottom:14px; }
+  .intro{ grid-template-columns:1fr; padding:74px var(--m) 60px; }
+  .intro-b .salto{ margin-left:auto; }
+  .bola{ --d:140px; }
+  .bola.ham{ --d:56px; }
+  .trabajo>p{ padding:0 0 18px; }
+  .obras{ border-top:0; }
+  .obras>li{ border:0; margin-bottom:46px; }
+  .obra-img{ display:grid; place-items:center; aspect-ratio:1; background:var(--c); margin-bottom:22px; }
+  .obra-img img{ width:74%; max-height:74%; object-fit:cover; }
+  .obra-img p{ font-size:30px; line-height:1.1; padding:12%; color:var(--mar); letter-spacing:-.02em; }
+  .fila{ grid-template-columns:1fr auto; padding:0 0 14px; gap:10px 16px; border-bottom:1px solid var(--linea); }
+  .fila h3{ grid-column:1/-1; font-size:38px; padding-bottom:12px; border-bottom:1px solid var(--linea); }
+  .fila{ border-bottom:0; }
+  .det-in{ grid-template-columns:1fr; padding:14px 0 0; gap:18px; }
+  .sobre-in{ grid-template-columns:1fr; padding:44px var(--m) 0; }
+  .sobre-t{ padding-bottom:40px; }
+  .figura{ width:50%; }
+  .figura img{ margin-bottom:-96%; }
+  .contacto-in{ padding:70px var(--m) 0; }
+  .raya .salto{ right:4%; }
+  .vias .pastilla{ width:100%; text-align:center; }
+  .pie{ margin:0; padding:70px 0 26px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .pre{ display:none !important; }
+  .lugar svg{ animation:none; }
+  *,*::before,*::after{ transition-duration:.01s !important; }
+  .js .pal .w span,.js .hero-foto img{ transform:none; }
 }
 </style>
 </head>
 <body>
-<canvas id="lienzo" aria-hidden="true"></canvas>
-<div id="toma" aria-hidden="true"><picture><source media="(max-aspect-ratio:58/100)" srcset="/v2/inicio/r/000.webp" /><source media="(min-aspect-ratio:110/100)" srcset="/v2/inicio/p/000.webp" /><img src="/v2/inicio/t/000.webp" alt="" fetchpriority="high" /></picture><canvas></canvas></div>
-<div class="carga" aria-hidden="true"><div><i data-carga></i><span data-cuenta>0%</span></div></div>
 
-<header>
-  <a href="#inicio" data-ir="0">Joaquín Álvarez Mercado</a>
-  <div>
-    <a class="vieja" href="/" data-en="Main page">Página principal</a>
-    <button type="button" data-sonido aria-pressed="false" aria-label="Sonido" data-en-aria-label="Sound"><i aria-hidden="true"><b></b><b></b><b></b></i><span data-en="Sound">Sonido</span></button>
-    <button type="button" data-idioma lang="en">EN</button>
-  </div>
+<div class="pre" aria-hidden="true"><p id="saludo">Hola</p><svg><path d=""/></svg></div>
+
+<header class="arriba">
+  <a href="#inicio" class="punto" data-iman=".3">© Joaquín Álvarez</a>
+  <nav aria-label="Main">
+    <a href="#trabajo" class="punto" data-iman=".3" data-es="Trabajo">Work</a>
+    <a href="#sobre" class="punto" data-iman=".3" data-es="Sobre mí">About</a>
+    <a href="#contacto" class="punto" data-iman=".3" data-es="Contacto">Contact</a>
+    <div class="idioma"><button type="button" data-l="en" aria-pressed="true" aria-label="English">EN</button><span aria-hidden="true">/</span><button type="button" data-l="es" aria-pressed="false" aria-label="Español">ES</button></div>
+  </nav>
+  <button type="button" class="abre-menu" aria-controls="menu" data-es="Menú">Menu</button>
 </header>
 
-<nav class="guia" aria-label="Capítulos" data-en-aria-label="Chapters">
-  <ol>
-    <li><a href="#cap-1" data-ir="1" data-en="The border">La frontera</a></li><li><a href="#cap-2" data-ir="2" data-en="No budget">Sin presupuesto</a></li><li><a href="#cap-3" data-ir="3" data-en="The first failure">El primer fracaso</a></li><li><a href="#cap-4" data-ir="4" data-en="Learning to sell">Aprendí a vender</a></li><li><a href="#cap-5" data-ir="5" data-en="Abroad">Afuera</a></li><li><a href="#cap-6" data-ir="6" data-en="Now">Ahora</a></li><li><a href="#cap-7" data-ir="7" data-en="What’s next">Lo que sigue</a></li>
-  </ol>
-  <p data-rotulo aria-hidden="true"></p>
-  <div class="via" aria-hidden="true"><i data-cinta></i></div>
-</nav>
+<button type="button" class="bola ham" aria-label="Menu" aria-expanded="false" aria-controls="menu" data-iman=".35"><span><i></i><i></i></span></button>
+<div class="velo"></div>
+<aside class="menu" id="menu" aria-label="Menu" inert>
+  <div>
+    <small data-es="Navegación">Navigation</small>
+    <nav>
+      <a href="#inicio" data-es="Inicio">Home</a>
+      <a href="#trabajo" data-es="Trabajo">Work</a>
+      <a href="#sobre" data-es="Sobre mí">About</a>
+      <a href="#contacto" data-es="Contacto">Contact</a>
+    </nav>
+  </div>
+  <div>
+    <small data-es="Idioma y redes">Language and socials</small>
+    <div class="menu-pie">
+      <div class="idioma"><button type="button" data-l="en" aria-pressed="true">English</button><span aria-hidden="true">/</span><button type="button" data-l="es" aria-pressed="false">Español</button></div>
+      <a class="punto" href="https://www.linkedin.com/in/joaquin-alvarez-mercado" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="punto" href="https://www.instagram.com/joaquin.alvarezm" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</aside>
 
 <main>
-<section id="inicio" data-cap="0"><div class="esc">
-  <h1 class="oculto" data-en="I make things.">Hago cosas.</h1>
-  <div class="t abajo" data-a="-1" data-b=".55"><p class="mano solo"><s data-en="All">Todas</s> <span data-en="Some of them work.">Algunas funcionan.</span></p></div>
-  <div class="t derab" data-a="-1" data-b=".55"><p data-en="How I got here, in 7 chapters. Scroll to open it.">Cómo llegué aquí, en 7 capítulos. Desliza para abrirla.</p></div>
-</div></section>
+<section class="hero" id="inicio">
+  <h1 class="oculto">Joaquín Álvarez Mercado</h1>
+  <div class="hero-in">
+    <picture class="hero-foto"><source media="(max-width:760px)" srcset="/v2/img/hero-760.webp" /><img src="/v2/img/hero.webp" width="1300" height="1085" alt="Joaquín Álvarez Mercado" fetchpriority="high" /></picture>
+    <p class="lugar"><span data-es="De México.&lt;br&gt;Estudio en&lt;br&gt;India.">From Mexico.<br>Studying in<br>India.</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.2" ry="10"/><path d="M2 12h20M4.2 6.5h15.6M4.2 17.5h15.6"/></svg></i></p>
+    <div class="rol"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l12 12M13 3v10H3"/></svg><p data-es="Estudiante,&lt;br&gt;constructor y creador">Student,<br>Builder &amp; Creator</p></div>
+    <div class="marq" aria-hidden="true"><div class="marq-t"><span>Joaquín Álvarez Mercado —</span><span>Joaquín Álvarez Mercado —</span><span>Joaquín Álvarez Mercado —</span></div></div>
+  </div>
+</section>
 
-<section id="cap-1" data-cap="1" aria-labelledby="t1"><div class="esc">
-  <div class="t arriba" data-a=".35" data-b="1.55"><h2 id="t1" data-p data-en="I was born on the border.">Nací en la frontera.</h2></div>
-  <div class="t izq" data-a="1.75" data-b="2.75"><p class="solo" data-p data-en="I grew up in Ciudad Acuña. Mexico on one side of the river, Texas on the other.">Crecí en Ciudad Acuña. México de un lado del río, Texas del otro.</p></div>
-  <div class="t arriba" data-a="3.0" data-b="3.95"><h2 data-p data-en="Everything started here.">Aquí empezó todo.</h2></div>
-  <figure><img src="/v2/img/fotos/ch01-acuna-poster.webp" width="950" height="714" loading="lazy" alt="El letrero de Ciudad Acuña." data-en-alt="The Ciudad Acuña sign." /></figure>
-</div></section>
+<div class="claro">
+<section class="intro">
+  <h2 class="pal" data-es="No vengo a venderte nada. Esto es lo que llevo hecho, y sigo en eso.">I’m not here to sell you anything. This is the work so far, and I’m still at it.</h2>
+  <div class="intro-b">
+    <p class="pal" data-es="Estudio tecnología y negocios en TETR, llevo la logística y lo digital de Berri en India, y hago videos sobre cómo ganan dinero las empresas.">I study technology and business at TETR, run logistics and digital for Berri in India, and make videos about how companies make money.</p>
+    <div class="salto" data-par="-.1"><a class="bola" href="#sobre" data-iman=".4"><span data-iman-in data-es="Sobre mí">About me</span></a></div>
+  </div>
+</section>
 
-<section id="cap-2" data-cap="2" aria-labelledby="t2"><div class="esc">
-  <div class="t arriba ancho" data-a=".15" data-b="1.45"><h2 id="t2" data-p data-en="The park was a mess. I had no money.">El parque estaba sucio. Yo no tenía dinero.</h2></div>
-  <div class="t arriba" data-a="1.65" data-b="2.75"><p class="solo" data-p data-en="I got contacts, donations and my school’s support. Acuña Sin Huella was born.">Conseguí contactos, donaciones y el apoyo de mi escuela. Nació Acuña Sin Huella.</p>
-    <div class="datos"><div><b>100</b><span data-en="volunteers at the first drive">voluntarios en la primera limpieza</span></div><div><b>160</b><span data-en="at the second">en la segunda</span></div><div><b>~60</b><span data-en="bags of trash">bolsas de basura</span></div></div></div>
-  <div class="t arriba" data-a="2.9" data-b="3.75"><span class="num" data-num="1400" data-na="10.35" data-nb="11.0">1,400</span><p class="solo" data-en="plastic bottles. All of them are here.">botellas de plástico. Aquí están todas.</p></div>
-  <div class="t arriba" data-a="3.95" data-b="5.1"><span class="num">14</span><p class="solo" data-en="trees. That was the trade.">árboles. Ese fue el cambio.</p><ul class="ligas"><li><a href="https://www.instagram.com/acuna.sin.huella/" target="_blank" rel="noopener">@acuna.sin.huella</a></li></ul></div>
-  <figure><img src="/assets/img/acuna-grupo-1000.webp" width="1000" height="667" loading="lazy" alt="Voluntarios detrás de una montaña de bolsas de basura, al terminar una jornada de limpieza." data-en-alt="Volunteers behind a pile of trash bags at the end of a clean-up drive." /></figure>
-  <figure><img src="/v2/img/fotos/ch02-arboles.webp" width="819" height="1456" loading="lazy" alt="Joaquín sostiene árboles jóvenes en sus bolsas de vivero." data-en-alt="Joaquín holds young trees in their nursery bags." /></figure>
-</div></section>
+<section class="trabajo" id="trabajo">
+  <p data-es="Lo que llevo hecho">Work so far</p>
+  <ul class="obras">
+    <li>
+      <div class="obra-img" style="--c:#3b1513"><img src="/assets/img/sitio-berri-1080.webp" alt="" loading="lazy" /></div>
+      <button type="button" class="fila" aria-expanded="false"><h3>Berri</h3><span data-es="Logística y digital">Logistics &amp; Digital</span><span>2026</span></button>
+      <div class="det"><div><div class="det-in">
+        <p data-es="Marca D2C de TETR: frambuesas con chocolate, vendidas en India.">A TETR D2C brand: chocolate-covered raspberries, sold in India.</p>
+        <div><ul>
+          <li data-es="Coordino la operación desde la materia prima hasta el fabricante, el empaque y la entrega: inventario, fechas y costos.">I run operations from raw product to manufacturer, packaging and delivery: stock, dates and costs.</li>
+          <li data-es="Construí la página, el sistema de pedidos, el ERP y las automatizaciones de WhatsApp e Instagram.">I built the website, the ordering system, the ERP and the WhatsApp and Instagram automations.</li>
+          <li data-es="Produje 4 videos cortos con más de 30,000 vistas orgánicas.">I produced 4 short videos with 30,000+ organic views.</li>
+        </ul><a href="https://berri.co.in" target="_blank" rel="noopener">berri.co.in</a></div>
+      </div></div></div>
+    </li>
+    <li>
+      <div class="obra-img" style="--c:#d9d6cd"><img src="/v2/img/obra-videos.webp" alt="" loading="lazy" /></div>
+      <button type="button" class="fila" aria-expanded="false"><h3 data-es="Videos de negocios">Business videos</h3><span data-es="Creador">Creator</span><span>2025</span></button>
+      <div class="det"><div><div class="det-in">
+        <p data-es="Un formato propio en español: cómo ganan dinero las empresas.">My own format in Spanish: how companies make money.</p>
+        <div><ul>
+          <li data-es="Video más visto: más de 850,000 vistas en Instagram y 400,000 en TikTok. Ni un peso en publicidad.">Top video: 850,000+ views on Instagram and 400,000+ on TikTok. Not one peso on ads.</li>
+          <li data-es="Miraba dónde se iba la gente y ajustaba el formato.">I watched where people dropped off, and changed the format.</li>
+          <li data-es="Un segundo canal, en inglés, sobre estudiar fuera de México.">A second channel, in English, about studying abroad.</li>
+        </ul><a href="https://www.instagram.com/joaquin.alvarezm" target="_blank" rel="noopener">Instagram</a></div>
+      </div></div></div>
+    </li>
+    <li>
+      <div class="obra-img" style="--c:#1d4a33"><img src="/assets/img/acuna-grupo-1000.webp" alt="" loading="lazy" /></div>
+      <button type="button" class="fila" aria-expanded="false"><h3>Acuña Sin Huella</h3><span data-es="Cofundador">Co-founder</span><span>2025</span></button>
+      <div class="det"><div><div class="det-in">
+        <p data-es="Iniciativa ecológica comunitaria en México, cofundada con Alejandra.">A community ecology initiative in Mexico, co-founded with Alejandra.</p>
+        <div><ul>
+          <li data-es="Dos limpiezas del parque con 100 y 160 voluntarios, y unas 60 bolsas de basura.">Two park clean-ups with 100 and 160 volunteers, and about 60 bags of trash.</li>
+          <li data-es="1,400 botellas de plástico cambiadas por 14 árboles, plantados en una escuela.">1,400 plastic bottles traded for 14 trees, planted at a school.</li>
+          <li data-es="Pláticas sobre el cuidado del agua en la ciudad.">Talks on water conservation in the city.</li>
+        </ul></div>
+      </div></div></div>
+    </li>
+    <li>
+      <div class="obra-img" style="--c:#15130f"><p data-es="Con honor, México.">With honor, Mexico.</p></div>
+      <button type="button" class="fila" aria-expanded="false"><h3 data-es="Consejo Universitario">University Council</h3><span data-es="Representante estudiantil">Student representative</span><span>2024</span></button>
+      <div class="det"><div><div class="det-in">
+        <p data-es="Los estudiantes me eligieron para el Consejo Universitario de una de las universidades públicas más grandes de México.">Students elected me to the University Council of one of Mexico’s largest public universities.</p>
+        <div><ul>
+          <li>Universidad Autónoma de Coahuila, 2024–2025.</li>
+        </ul></div>
+      </div></div></div>
+    </li>
+  </ul>
+  <div class="mas"><a class="pastilla" href="#sobre" data-iman=".3" data-es="Quién está detrás">Who’s behind it</a></div>
+</section>
+</div>
 
-<section id="cap-3" data-cap="3" aria-labelledby="t3"><div class="esc">
-  <div class="t izq" data-a=".55" data-b="1.65"><h2 id="t3" data-p data-en="Then I built an app.">Luego hice una app.</h2></div>
-  <div class="t izq" data-a="2.1" data-b="3.4"><span class="num">$0</span><p class="solo" data-en="is what it made. Building something isn’t enough: you also have to know how to sell it.">fue lo que ganó. Construir algo no basta: también hay que saber venderlo.</p></div>
-  <figure><img src="/v2/img/fotos/ch03-flint.webp" width="434" height="767" loading="lazy" alt="Flint en la App Store." data-en-alt="Flint on the App Store." /></figure>
-</div></section>
+<div class="vista" aria-hidden="true"><div><div class="vista-t">
+  <div style="--c:#3b1513"><img src="/assets/img/sitio-berri-1080.webp" alt="" loading="lazy" /></div>
+  <div style="--c:#d9d6cd"><img src="/v2/img/obra-videos.webp" alt="" loading="lazy" /></div>
+  <div style="--c:#1d4a33"><img src="/assets/img/acuna-grupo-1000.webp" alt="" loading="lazy" /></div>
+  <div style="--c:#15130f"><p data-es="Con honor, México.">With honor, Mexico.</p></div>
+</div></div></div>
+<div class="vista-c" aria-hidden="true"><span data-es="Abrir">Open</span></div>
 
-<section id="cap-4" data-cap="4" aria-labelledby="t4"><div class="esc">
-  <div class="t izq" data-a=".3" data-b="1.2"><h2 id="t4" data-p data-en="So I made videos.">Entonces hice videos.</h2><p data-en="How real businesses work, in one minute. I had 3,000 followers.">Cómo funcionan negocios reales, en un minuto. Tenía 3,000 seguidores.</p></div>
-  <div class="t arriba ancho" data-a="1.75" data-b="3.6"><span class="num" data-num="1100000" data-na="19.3" data-nb="20.75" data-pot="2.2">1,100,000</span><p class="solo" data-en="views on a single video, the one about Trisol. Every light is a handful of them.">vistas en un solo video, el de Trisol. Cada luz es un puñado de ellas.</p></div>
-  <div class="t abajo ancho" data-a="3.8" data-b="4.5"><p class="solo" data-en="The series is called Hablemos de Negocios.">La serie se llama Hablemos de Negocios.</p><ul class="ligas"><li><a href="https://www.instagram.com/reel/DbmOgAZBFpU/" target="_blank" rel="noopener" data-en="Watch the Trisol one">Ver el de Trisol</a></li><li><a href="https://www.instagram.com/joaquin.alvarezm" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@joaquinalvarez614" target="_blank" rel="noopener">TikTok</a></li><li><a href="/media-kit">Media kit</a></li></ul></div>
-</div></section>
+<section class="sobre" id="sobre">
+  <div class="curva" style="--arriba:var(--papel);--abajo:var(--tinta)"><i></i></div>
+  <div class="sobre-in">
+    <div class="sobre-t">
+      <h2 class="pal" data-es="Con honor, México.">With honor, Mexico.</h2>
+      <p data-es="Empezó con un parque sucio y nada de dinero. Después, un lugar en el Consejo Universitario.">It started with a dirty park and no money. Then a seat on the University Council.</p>
+      <p data-es="Salí a aprender: estudio tecnología y negocios en TETR. Ahora India; Shanghái es la siguiente parada. Un segundo canal, en inglés, lo documenta.">I left to learn: I study technology and business at TETR. India now; Shanghai is the next stop. A second channel, in English, documents it.</p>
+      <div class="ruta">
+        <svg viewBox="0 0 1000 150" aria-hidden="true"><path pathLength="1" d="M0 46 H420 C470 46 500 66 500 100 C500 132 460 132 460 100 C460 66 500 46 560 46 H1000"/></svg>
+        <ol>
+          <li><b data-es="México">Mexico</b> · <span data-es="el inicio">the start</span></li>
+          <li><b>India</b> · <span data-es="ahora">now</span></li>
+          <li><b data-es="Shanghái">Shanghai</b> · <span data-es="sigue">next</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="figura"><picture><source media="(max-width:760px)" srcset="/v2/img/figura-400.webp" /><img src="/v2/img/figura.webp" width="619" height="1674" alt="" loading="lazy" /></picture></div>
+  </div>
+</section>
 
-<section id="cap-5" data-cap="5" aria-labelledby="t5"><div class="esc">
-  <div class="t izq" data-a=".35" data-b="1.3"><h2 id="t5" data-p data-en="I left Mexico.">Me fui de México.</h2><p data-en="I was going to study Government. I chose business, and chose to learn it abroad.">Iba a estudiar Gobierno. Elegí negocios, y elegí aprenderlos afuera.</p></div>
-  <div class="t izq" data-a="1.5" data-b="2.4"><span class="g" data-p>India</span><p data-en="Where I live now. I study at TETR, a term in each country.">Donde vivo ahora. Estudio en TETR, un semestre en cada país.</p></div>
-  <div class="t izq" data-a="2.6" data-b="3.5"><span class="g" data-p data-en="Shanghai">Shanghái</span><p data-en="From January.">Desde enero.</p></div>
-  <div class="t izq" data-a="3.7" data-b="4.45"><span class="g" data-p data-en="Dubai">Dubái</span><p data-en="Another term. What I learn, I take back home.">Otro semestre. Lo que aprendo, lo llevo a casa.</p></div>
-  <figure><img src="/v2/img/fotos/ch05-aeropuerto.webp" width="950" height="657" loading="lazy" alt="Joaquín mira la pista desde la ventana de un aeropuerto." data-en-alt="Joaquín looks out at the runway from an airport window." /></figure>
-</div></section>
-
-<section id="cap-6" data-cap="6" aria-labelledby="t6"><div class="esc">
-  <h2 class="oculto" id="t6" data-en="Now I build">Ahora construyo</h2>
-  <div class="t izq" data-a=".6" data-b="1.85"><span class="g" data-p data-en="Berri.co is open.">Berri.co ya está abierta.</span><p data-en="Chocolate-covered raspberries in Delhi NCR. I run logistics and built the store, the orders, the ERP and the bots.">Frambuesas con chocolate en Delhi NCR. Llevo la logística y construí la tienda, los pedidos, el ERP y los bots.</p><ul class="ligas"><li><a href="https://berri.co.in" target="_blank" rel="noopener">berri.co.in</a></li></ul></div>
-  <div class="t izq" data-a="3.75" data-b="4.65"><span class="g" data-p data-en="ScaNxt is still empty.">ScaNxt sigue vacía.</span><p data-en="With Emiliano, exploring how to bring Indian farm sensors to the Bajío.">Con Emiliano, exploramos llevar sensores agrícolas de India al Bajío.</p></div>
-  <div class="t izq" data-a="5.15" data-b="6.1"><span class="g" data-p data-en="Hachi is just cardboard.">Hachi apenas es cartón.</span><p data-en="A dog collar we’ll launch on Kickstarter from China, with Franco, Tiago and Lázaro.">Un collar para perro que lanzaremos en Kickstarter desde China, con Franco, Tiago y Lázaro.</p></div>
-  <div class="t arriba ancho" data-a="6.5" data-b="7.45"><span class="g" data-p data-en="And this is life in between.">Y esta es la vida entre cajas.</span></div>
-  <figure><img src="/v2/img/fotos/ch06-berri-puesto-poster.webp" width="762" height="1018" loading="lazy" alt="Joaquín en el puesto de Berri.co." data-en-alt="Joaquín at the Berri.co stall." /></figure>
-  <figure><img src="/assets/img/ahora-taj-700.webp" width="700" height="933" loading="lazy" alt="Joaquín frente al Taj Mahal." data-en-alt="Joaquín in front of the Taj Mahal." /></figure>
-</div></section>
-
-<section id="cap-7" data-cap="7" aria-labelledby="t7"><div class="esc">
-  <div class="t izq" data-a=".15" data-b="1.0"><h2 id="t7" data-p data-en="This is just the start.">Esto apenas empieza.</h2></div>
-  <div class="t izq contacto" data-a="1.3" data-b="99"><span class="g" data-p data-en="The next box is empty.">La siguiente caja está vacía.</span>
-    <p data-en="If you want to be in the next chapter, need a website or want a video for your brand, write to me. I’ll be the one who answers.">Si quieres estar en el siguiente capítulo, necesitas una página o quieres un video para tu marca, escríbeme. Contesto yo.</p>
-    <p><a class="correo" href="mailto:joaquinalvarezme@gmail.com">joaquinalvarezme@gmail.com</a></p>
-    <ul class="ligas"><li><a href="https://www.instagram.com/joaquin.alvarezm" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@joaquinalvarez614" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.youtube.com/@joaquinalvarezmercado" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.linkedin.com/in/joaquin-alvarez-mercado" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="/media-kit">Media kit</a></li></ul></div>
-  <figure><img src="/v2/img/fotos/ch07-mirador-poster.webp" width="762" height="1020" loading="lazy" alt="Joaquín en un mirador frente a las montañas." data-en-alt="Joaquín at a mountain viewpoint." /></figure>
-</div></section>
+<footer class="contacto" id="contacto">
+  <div class="curva" style="--arriba:var(--tinta);--abajo:var(--mar)"><i></i></div>
+  <div class="contacto-in">
+    <h2><img src="/v2/img/yo.webp" width="240" height="240" alt="" loading="lazy" /><span class="pal" data-es="Hablemos">Let’s talk</span></h2>
+    <div class="raya"><div class="salto"><a class="bola" href="mailto:joaquinalvarezme@gmail.com" data-iman=".4"><span data-iman-in data-es="Escríbeme">Write to me</span></a></div></div>
+    <div class="vias">
+      <a class="pastilla" href="mailto:joaquinalvarezme@gmail.com" data-iman=".25">joaquinalvarezme@gmail.com</a>
+      <a class="pastilla" href="https://www.linkedin.com/in/joaquin-alvarez-mercado" target="_blank" rel="noopener" data-iman=".25">LinkedIn</a>
+      <a class="pastilla" href="https://www.instagram.com/joaquin.alvarezm" target="_blank" rel="noopener" data-iman=".25">Instagram</a>
+    </div>
+    <div class="pie">
+      <div>
+        <p><small data-es="Versión">Version</small><span data-es="Edición 2026">2026 Edition</span></p>
+        <p><small data-es="Otras páginas">Other pages</small><a class="punto" href="/" style="text-decoration:none" data-es="Página principal">Main page</a></p>
+      </div>
+      <p><small data-es="Idioma">Language</small><span class="idioma" style="display:inline-flex"><button type="button" data-l="en" aria-pressed="true">English</button><span aria-hidden="true">/</span><button type="button" data-l="es" aria-pressed="false">Español</button></span></p>
+    </div>
+  </div>
+</footer>
 </main>
-<script type="module" src="/v2/inicio.js"></script>
+
+<script type="module" src="/v2/app.js"></script>
 </body>
 </html>

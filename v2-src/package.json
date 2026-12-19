@@ -1,15 +1,13 @@
 {
-  "name": "v2-la-caja",
+  "name": "v2-directo",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild app=src/main.js inicio=src/inicio.js --bundle --minify --format=esm --target=es2020 --outdir=../v2",
-    "dev": "esbuild app=src/main.js inicio=src/inicio.js --bundle --sourcemap=inline --format=esm --target=es2020 --outdir=../v2 --watch"
+    "build": "esbuild app=src/app.js --bundle --minify --format=esm --target=es2020 --outdir=../v2",
+    "dev": "esbuild app=src/app.js --bundle --sourcemap=inline --format=esm --target=es2020 --outdir=../v2 --watch"
   },
   "dependencies": {
     "esbuild": "^0.28.2",
-    "gsap": "^3.15.1",
-    "lenis": "^1.3.31",
-    "three": "^0.187.0"
+    "lenis": "^1.3.31"
   }
 }
