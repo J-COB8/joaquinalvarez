@@ -55,3 +55,12 @@ A Joaquín le encantó el globo. Pidió tres cosas, hechas sin tocar la estructu
   - *Borde*: 6 opciones para el borde entre secciones, contra la curva de siempre (`?b=N`; la 0 es la curva): Horizonte (la sección de abajo asoma como un planeta de puntos que gira), Puntos (trama que se deshace), Onda, Diagonal, Columnas y Recto. Se dibujan en `v2-src/src/bordes.js`.
   - Al elegir: fijar el color en `:root`, dejar un solo borde y quitar el script del `<head>`, los botones y lo que sobre de `bordes.js`.
 - **Globo chico del inicio**: la línea blanca se cortaba porque el arco se salía del recuadro del dibujo. Ahora el recuadro tiene aire alrededor (el globo se ve del mismo tamaño) y el tramo que pasa por detrás se ve tenue en vez de desaparecer.
+
+## Decisiones fijas (2026-12-19, cuarta ronda)
+Joaquín eligió y se quitaron los botones de prueba (y su script del `<head>`):
+- **Colores**: cobalto `--tinta:#1a33b0`, mandarina `--mar:#ff9a52`, papel `#f5f4ee`, gris `#5667c1`. Todo sale de `:root`; el canvas los lee de ahí.
+- **Bordes entre secciones** (`v2-src/src/bordes.js`, un canvas por franja `.curva`):
+  - Inicio → trabajo: **onda** que sube (`data-sube`). Con la página quieta arriba no se ve; se levanta al empezar a bajar y se calma.
+  - Trabajo → "Sobre mí": **horizonte**, la sección azul asoma como un planeta de puntos que gira con el scroll.
+  - "Sobre mí" → contacto: **onda**.
+- Las otras opciones que se probaron (curva, puntos, diagonal, columnas, recto) y los otros colores quedaron en el historial de git (`a6dedb6`).

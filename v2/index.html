@@ -6,34 +6,15 @@
 <title>Joaquín Álvarez Mercado</title>
 <meta name="robots" content="noindex, nofollow" />
 <meta name="description" content="Joaquín Álvarez Mercado. Student, builder and creator, from Mexico, studying in India." />
-<meta name="theme-color" content="#f6c12a" />
+<meta name="theme-color" content="#ff9a52" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 <!-- VERSIÓN DIRECTA. Una sola página: inicio, trabajo, sobre mí, contacto.
      Tres colores, uno por escena. Código en /v2-src (npm run build genera /v2/app.js). -->
 <script>document.documentElement.classList.add('js')</script>
-<script>
-/* A prueba (temporal). El cobalto ya quedó fijo; aquí se compara el color que lo acompaña (en vez del amarillo) y el borde entre secciones.
-   Se cambian con los botones de abajo a la izquierda, o con ?p=N (color) y ?b=N (borde). El 0 de cada uno es el de ahora.
-   Al elegir: el color se fija en :root, el borde en bordes.js, y esto y los botones se quitan. */
-(function(){
-  var P=[["Amarillo","#f6c12a"],["Mandarina","#ff9a52"],["Durazno","#ffae8a"],["Coral","#ff9486"],["Rosa","#f7b2c8"],["Orquídea","#e6a8f2"],["Lavanda","#c9b8ff"],["Celeste","#a5c8ff"],["Aqua","#6fd0ee"],["Menta","#7fdcb4"],["Lima","#b4dc3c"]];
-  var B=["Curva","Horizonte","Puntos","Onda","Diagonal","Columnas","Recto"];
-  var R=document.documentElement,q=location.search;
-  function lee(k,re,n,i){try{var g=localStorage.getItem(k);if(g)i=+g}catch(e){}var m=re.exec(q);if(m)i=+m[1];return i>=0&&i<n?i:0}
-  function color(n){
-    n=((n%P.length)+P.length)%P.length;var c=P[n][1],e=R.style;
-    e.setProperty('--mar',c);e.setProperty('--mar-rgb',[1,3,5].map(function(k){return parseInt(c.slice(k,k+2),16)}).join(' '));
-    var t=document.querySelector('meta[name=theme-color]');if(t)t.content=c;
-    return n;
-  }
-  function borde(n){n=((n%B.length)+B.length)%B.length;R.setAttribute('data-borde',n);return n}
-  window.__prueba={colores:P,bordes:B,color:color,borde:borde,c:color(lee('acento',/[?&]p=(\d+)/,P.length,1)),b:borde(lee('borde',/[?&]b=(\d+)/,B.length,0))};
-})();
-</script>
 <style>
 @font-face{ font-family:"Archivo"; src:url("/assets/fonts/archivo-latin.woff2") format("woff2"); font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
-:root{ --mar:#f6c12a; --tinta:#1a33b0; --papel:#f5f4ee; --gris:#5667c1; --mar-rgb:246 193 42; --tinta-rgb:26 51 176; --papel-rgb:245 244 238; --linea:rgb(var(--tinta-rgb)/.2); --m:clamp(20px,4.4vw,64px); --e:cubic-bezier(.7,0,.2,1); }
+:root{ --mar:#ff9a52; --tinta:#1a33b0; --papel:#f5f4ee; --gris:#5667c1; --mar-rgb:255 154 82; --tinta-rgb:26 51 176; --papel-rgb:245 244 238; --linea:rgb(var(--tinta-rgb)/.2); --m:clamp(20px,4.4vw,64px); --e:cubic-bezier(.7,0,.2,1); }
 *{ box-sizing:border-box; margin:0; }
 html{ -webkit-text-size-adjust:100%; }
 body{ font:440 clamp(16px,1.3vw,20px)/1.5 "Archivo",system-ui,sans-serif; color:var(--tinta); background:var(--tinta); overflow-x:hidden; -webkit-font-smoothing:antialiased; }
@@ -164,14 +145,11 @@ ul{ list-style:none; padding:0; }
 .vista-c.on>span{ transform:scale(1); }
 
 /* Curva entre escenas */
-.curva{ position:relative; height:11vh; overflow:hidden; background:var(--abajo); }
-.curva i{ position:absolute; left:50%; top:0; width:150%; height:750%; border-radius:50%; background:var(--arriba); transform-origin:50% 86.666%; transform:translate(-50%,-86.666%); will-change:transform; }
-/* Bordes a prueba: del 1 en adelante se dibujan en un canvas y la curva se esconde */
-.curva canvas{ position:absolute; inset:0; width:100%; height:100%; display:none; }
-html[data-borde]:not([data-borde="0"]) .curva i{ display:none; }
-html[data-borde]:not([data-borde="0"]) .curva canvas{ display:block; }
-html[data-borde="1"] .curva{ height:26vh; }
-html[data-borde="2"] .curva,html[data-borde="3"] .curva,html[data-borde="4"] .curva,html[data-borde="5"] .curva{ height:17vh; }
+/* Bordes entre secciones: se dibujan en un canvas (bordes.js). Sin JS queda una franja lisa del color de abajo. */
+.curva{ position:relative; height:17vh; overflow:hidden; background:var(--abajo); }
+.curva[data-borde="horizonte"]{ height:26vh; }
+.curva canvas{ position:absolute; inset:0; width:100%; height:100%; }
+.hero>.curva{ position:absolute; z-index:5; left:0; right:0; bottom:-1px; background:none; pointer-events:none; }
 
 /* 4. Sobre mí */
 .sobre{ position:relative; z-index:1; background:var(--tinta); color:var(--papel); overflow:hidden; }
@@ -207,22 +185,8 @@ html:not(.js) .paradas{ display:none; }
 .pie small{ display:block; font-size:12px; opacity:.6; margin-bottom:6px; }
 .pie div{ display:flex; gap:44px; }
 
-/* Botones temporales para comparar color y borde (no usan los colores de la página, para leerse sobre cualquiera) */
-.paletas{ position:fixed; z-index:45; left:clamp(10px,2vw,24px); bottom:clamp(10px,2vw,24px); display:flex; flex-direction:column; align-items:flex-start; gap:6px; color:#141414; font:500 13px/1 system-ui,-apple-system,sans-serif; }
-.paletas .fila{ display:flex; align-items:center; padding:4px; border-radius:99px; background:#fff; box-shadow:0 8px 28px rgb(0 0 0/.24),0 0 0 1px rgb(0 0 0/.08); }
-.paletas button{ display:flex; align-items:center; justify-content:center; height:34px; min-width:34px; padding:0; border:0; border-radius:99px; background:none; color:inherit; font:inherit; cursor:pointer; }
-.paletas button:hover{ background:#ececec; }
-.paletas .cual{ gap:8px; padding:0 12px 0 14px; }
-.paletas i{ display:flex; } .paletas i b{ width:16px; height:16px; margin-left:-5px; border-radius:50%; box-shadow:0 0 0 1.5px #fff; }
-.paletas em{ font-style:normal; opacity:.55; }
-.paletas small{ font-size:12px; opacity:.55; }
 
 @media (max-width:760px){
-  .paletas{ left:auto; right:8px; bottom:auto; top:36%; align-items:flex-end; }
-  .paletas .fila{ flex-direction:column; }
-  .paletas button:first-child,.paletas span{ display:none; }
-  .paletas .cual{ flex-direction:column; height:auto; gap:6px; padding:10px 5px 2px; font-size:11px; }
-  .paletas i{ padding-left:5px; }
   .arriba nav{ display:none; }
   .abre-menu{ display:inline-block !important; padding-left:16px !important; }
   .abre-menu::before{ content:""; position:absolute; left:0; top:50%; width:5px; height:5px; margin-top:-2.5px; border-radius:50%; background:currentColor; }
@@ -307,6 +271,7 @@ html:not(.js) .paradas{ display:none; }
     <div class="rol"><canvas class="g-mini" aria-hidden="true"></canvas><p class="rol-l" data-es="De México.&lt;br&gt; Estudio en India.">From Mexico.<br> Studying in India.</p><p class="rol-t" data-es="Estudiante,&lt;br&gt;constructor y creador">Student,<br>Builder &amp; Creator</p></div>
     <div class="marq" aria-hidden="true"><div class="marq-t"><span>Joaquín Álvarez Mercado —</span><span>Joaquín Álvarez Mercado —</span><span>Joaquín Álvarez Mercado —</span></div></div>
   </div>
+  <div class="curva" data-borde="onda" data-fase="2" data-sube data-abajo="papel"></div>
 </section>
 
 <div class="claro">
@@ -381,7 +346,7 @@ html:not(.js) .paradas{ display:none; }
 <div class="vista-c" aria-hidden="true"><span data-es="Abrir">Open</span></div>
 
 <section class="sobre" id="sobre">
-  <div class="curva" data-arriba="papel" data-abajo="tinta" style="--arriba:var(--papel);--abajo:var(--tinta)"><i></i></div>
+  <div class="curva" data-borde="horizonte" data-fase="0" data-arriba="papel" data-abajo="tinta" style="--abajo:var(--tinta)"></div>
   <div class="sobre-in">
     <div class="sobre-t">
       <h2 class="pal" data-es="Con honor, México.">With honor, Mexico.</h2>
@@ -393,7 +358,7 @@ html:not(.js) .paradas{ display:none; }
 </section>
 
 <footer class="contacto" id="contacto">
-  <div class="curva" data-arriba="tinta" data-abajo="mar" style="--arriba:var(--tinta);--abajo:var(--mar)"><i></i></div>
+  <div class="curva" data-borde="onda" data-fase="1" data-arriba="tinta" data-abajo="mar" style="--abajo:var(--mar)"></div>
   <div class="contacto-in">
     <h2><img src="/v2/img/yo.webp" width="240" height="240" alt="" loading="lazy" /><span class="pal" data-es="Hablemos">Let’s talk</span></h2>
     <div class="raya"><div class="salto"><a class="bola" href="mailto:joaquinalvarezme@gmail.com" data-iman=".4"><span data-iman-in data-es="Escríbeme">Write to me</span></a></div></div>

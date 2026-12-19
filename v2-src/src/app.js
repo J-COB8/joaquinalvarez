@@ -125,37 +125,9 @@ if (fino) $$('.bola,.pastilla').forEach(b => {
   b.addEventListener('mouseleave', () => { b.classList.remove('entra'); b.classList.add('sale'); });
 });
 
-/* ---------- A prueba (temporal): botones para comparar el color que acompaña al cobalto y el borde entre secciones ---------- */
-const prueba = window.__prueba, COL = {};
-const trio = n => getComputedStyle(R).getPropertyValue(n).trim().split(/\s+/).join(',');
-function colores() { COL.mar = trio('--mar-rgb'); COL.tinta = trio('--tinta-rgb'); COL.papel = trio('--papel-rgb'); }
-colores();
-let modoBorde = prueba ? prueba.b : 0;
-if (prueba) {
-  const caja = d.createElement('div');
-  caja.className = 'paletas';
-  // cada fila: ‹ [qué es · nombre · n/total] ›
-  const fila = (que, total, cero, pinta, cambia) => {
-    const f = d.createElement('div');
-    f.className = 'fila'; f.setAttribute('role', 'group'); f.setAttribute('aria-label', que);
-    f.innerHTML = `<button type="button" aria-label="${que}: anterior">‹</button><button type="button" class="cual" aria-live="polite"></button><button type="button" aria-label="${que}: siguiente">›</button>`;
-    const [ant, cual, sig] = f.children;
-    const ve = () => { const [i, nombre, muestra] = pinta(); cual.innerHTML = `${muestra}<em>${que}</em><span>${nombre}</span><small>${i ? i + '/' + total : cero}</small>`; };
-    const va = k => { cambia(k); ve(); };
-    ant.addEventListener('click', () => va(-1)); sig.addEventListener('click', () => va(1)); cual.addEventListener('click', () => va(1));
-    ve(); caja.append(f);
-  };
-  const guarda = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
-  fila('Borde', prueba.bordes.length - 1, 'el de ahora', () => [prueba.b, prueba.bordes[prueba.b], ''], k => {
-    modoBorde = prueba.b = prueba.borde(prueba.b + k); guarda('borde', prueba.b);
-    medir(); if (quieto) pintaBordes(scrollY, innerHeight);
-  });
-  fila('Color', prueba.colores.length - 1, 'el de ahora', () => { const c = prueba.colores[prueba.c]; return [prueba.c, c[0], `<i><b style="background:${c[1]}"></b><b style="background:rgb(${COL.tinta})"></b></i>`]; }, k => {
-    prueba.c = prueba.color(prueba.c + k); guarda('acento', prueba.c); colores();
-    if (quieto) { medir(); pintaBordes(scrollY, innerHeight); }
-  });
-  d.body.append(caja);
-}
+/* ---------- Colores de la página, para lo que se dibuja en canvas ---------- */
+const COL = {};
+for (const n of ['mar', 'tinta', 'papel']) COL[n] = getComputedStyle(R).getPropertyValue(`--${n}-rgb`).trim().split(/\s+/).join(',');
 
 /* ---------- Globo: el chico del inicio y la ruta de "Sobre mí" ---------- */
 const LUGARES = [[-100.9, 29.3], [78.5, 21], [121.5, 31.2]];        // México, India, Shanghái
@@ -215,13 +187,16 @@ $$('.pal').forEach(p => ojo.observe(p));
 
 /* ---------- Bucle por cuadro ---------- */
 const cinta = $('.marq-t'), heroIn = $('.hero-in'), hero = $('.hero');
-const curvas = $$('.curva').map((c, k) => [c, c.firstElementChild, crearBorde(c, k), c.dataset.arriba, c.dataset.abajo]);
-// Bordes a prueba (los que no son la curva): se dibujan en su canvas según por dónde va la franja
+// Bordes entre secciones: onda (bajo el inicio y antes del contacto) y horizonte (antes de "Sobre mí")
+const curvas = $$('.curva').map(c => ({ c, b: crearBorde(c, +c.dataset.fase || 0), forma: c.dataset.borde, arriba: COL[c.dataset.arriba], abajo: COL[c.dataset.abajo], sube: 'sube' in c.dataset }));
 function pintaBordes(y, vh) {
-  for (const [c, , b, arriba, abajo] of curvas) {
-    const r = c.getBoundingClientRect();
+  for (const q of curvas) {
+    const r = q.c.getBoundingClientRect();
     if (r.bottom < -50 || r.top > vh + 50) continue;
-    b.dibuja(modoBorde, quieto ? 0.6 : entre(r.top / (vh * 0.96)), y, COL[arriba], COL[abajo]);
+    // La del inicio no se ve con la página quieta arriba: la ola se levanta al empezar a bajar y se calma al subir.
+    // Las demás entran con toda su forma por abajo de la pantalla y se calman hasta llegar arriba.
+    const p = q.sube ? (quieto ? 0 : suave(entre(y / (vh * 0.18))) * entre(r.bottom / vh)) : quieto ? 0.6 : entre(r.top / (vh * 0.96));
+    q.b.dibuja({ forma: q.forma, p, y, arriba: q.arriba, abajo: q.abajo, sube: q.sube });
   }
 }
 const pars = $$('[data-par]').map(e => [e, +e.dataset.par]);
@@ -230,12 +205,12 @@ let anchoCinta = 0, mx = 0, dir = -1, sy = scrollY, t0 = performance.now();
 function medir() {
   anchoCinta = cinta.firstElementChild.getBoundingClientRect().width || 1;
   mini?.medir(); mundo?.medir();
-  curvas.forEach(q => q[2].medir());
+  curvas.forEach(q => q.b.medir());
   if (mundo) {
     tam = paradas.map(li => [li.offsetWidth, li.offsetHeight]);
     figX = figura.getBoundingClientRect().left; lado = (figura.clientWidth - lienzoMundo.clientWidth) / 2; altoG = lienzoMundo.offsetTop;
   }
-  if (quieto) { if (mini) pintaMini(0); if (mundo) pintaMundo(1, 0, true); if (modoBorde) pintaBordes(scrollY, innerHeight); }
+  if (quieto) { if (mini) pintaMini(0); if (mundo) pintaMundo(1, 0, true); pintaBordes(scrollY, innerHeight); }
 }
 addEventListener('resize', medir);
 d.fonts?.ready.then(medir);
@@ -260,14 +235,8 @@ function cuadro(t) {
       const r = e.parentElement.getBoundingClientRect();
       if (r.bottom > -200 && r.top < vh + 200) e.style.transform = `translate3d(0,${(r.top + r.height / 2 - vh / 2) * k}px,0)`;
     }
-    // Curvas entre escenas: empiezan como un arco enorme y se aplanan al subir
-    if (modoBorde) pintaBordes(y, vh);
-    else for (const [c, i] of curvas) {
-      const r = c.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > vh + 50) continue;
-      // el arco siempre cruza todo el ancho; solo pierde altura hasta quedar plano
-      i.style.transform = `translate(-50%,-86.666%) scaleY(${entre(r.top / (vh * 0.96)).toFixed(4)})`;
-    }
+    // Bordes entre secciones
+    pintaBordes(y, vh);
     // Globo chico del inicio
     if (mini && y < vh) pintaMini(t);
     // Globo de la ruta: gira de México a India y a Shanghái con el scroll
