@@ -47,3 +47,11 @@ A Joaquín le encantó el globo. Pidió tres cosas, hechas sin tocar la estructu
 - **Paletas a prueba (temporal)**: amarillo con negro ya no lo convence. Hay 10 paletas (amarillo + un oscuro que no es negro) y un botón fijo para cambiarlas en vivo (abajo a la izquierda; en teléfono, a la derecha). La lista vive en un script corto del `<head>` de `v2/index.html`; `?p=N` abre una directa y la 0 es la de antes. Todos los colores salen de variables (`--mar`, `--tinta`, `--papel`, `--gris` y sus versiones `-rgb`), también los del globo. Cuando elija una: fijarla en `:root` y quitar el script y el botón.
 - **Inicio**: se quitó la pestaña negra pegada a la izquierda (delataba la referencia) y la flecha. En su lugar, junto al rol, un globo chico de puntos que gira con el tramo México → India.
 - **Ruta en "Sobre mí"**: se quitó la fila de pastillas con la línea que se cruzaba. Ahora las etiquetas van pegadas a su lugar en el globo (México · el inicio, India · ahora, Shanghái · sigue), la ruta corre a su ritmo cuando el globo entra en pantalla y el globo se puede girar arrastrándolo; al soltarlo regresa.
+
+## Avances (2026-12-19, tercera ronda)
+- **Cobalto elegido** como color oscuro (`--tinta:#1a33b0`, papel `#f5f4ee`, gris `#5667c1`); ya está fijo en `:root`.
+- **A prueba (temporal), dos botones abajo a la izquierda** (en teléfono, a la derecha):
+  - *Color*: 10 opciones para el color que acompaña al cobalto en vez del amarillo (`?p=N`; la 0 es el amarillo de ahora). Lista en el script del `<head>` de `v2/index.html`.
+  - *Borde*: 6 opciones para el borde entre secciones, contra la curva de siempre (`?b=N`; la 0 es la curva): Horizonte (la sección de abajo asoma como un planeta de puntos que gira), Puntos (trama que se deshace), Onda, Diagonal, Columnas y Recto. Se dibujan en `v2-src/src/bordes.js`.
+  - Al elegir: fijar el color en `:root`, dejar un solo borde y quitar el script del `<head>`, los botones y lo que sobre de `bordes.js`.
+- **Globo chico del inicio**: la línea blanca se cortaba porque el arco se salía del recuadro del dibujo. Ahora el recuadro tiene aire alrededor (el globo se ve del mismo tamaño) y el tramo que pasa por detrás se ve tenue en vez de desaparecer.

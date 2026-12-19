@@ -7,7 +7,7 @@ export const vec = (lon, lat) => { const c = Math.cos(lat * RAD); return [c * Ma
 
 // Tierra firme: una lista de puntos sobre la esfera, sacada de los bits de tierra.js
 let tierra = null;
-function puntosTierra() {
+export function puntosTierra() {
   if (tierra) return tierra;
   const bin = atob(TIERRA), v = [];
   let i = 0;
@@ -49,7 +49,8 @@ export function crearGlobo(canvas, o = {}) {
   const Y = (x, y, z) => y * cf - (x * sl + z * cl) * sf;
   const Z = (x, y, z) => y * sf + (x * sl + z * cl) * cf;
 
-  function trazo(p, hasta, levantado) {
+  // todo:true dibuja también lo que queda detrás del globo (el llamador lo pinta tenue, como los puntos de atrás)
+  function trazo(p, hasta, levantado, todo) {
     const n = p.length / 3, fin = Math.max(0, Math.min(n - 1, hasta * (n - 1)));
     let abierto = false, ux = 0, uy = 0, uv = false;
     ctx.beginPath();
@@ -57,7 +58,7 @@ export function crearGlobo(canvas, o = {}) {
       let x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2];
       if (i > fin) { const k = fin - (i - 1), j = (i - 1) * 3; x = p[j] + (x - p[j]) * k; y = p[j + 1] + (y - p[j + 1]) * k; z = p[j + 2] + (z - p[j + 2]) * k; }
       const vx = X(x, z), vy = Y(x, y, z), vz = Z(x, y, z);
-      const ve = vz > 0 || (levantado && vx * vx + vy * vy > 1);   // delante, o asomando por fuera del disco
+      const ve = todo || vz > 0 || (levantado && vx * vx + vy * vy > 1);   // delante, o asomando por fuera del disco
       const sx = W / 2 + vx * R, sy = W / 2 - vy * R;
       if (ve) { if (abierto) ctx.lineTo(sx, sy); else { ctx.moveTo(sx, sy); abierto = true; } } else abierto = false;
       ux = sx; uy = sy; uv = ve;
@@ -66,7 +67,7 @@ export function crearGlobo(canvas, o = {}) {
     return uv ? [ux, uy] : null;
   }
 
-  // e: { lon, lat, tramos:[0..1 por arco], futuro:índice del primer arco punteado, actual:lugar que late, fondo:color bajo las marcas apagadas,
+  // e: { lon, lat, tramos:[0..1 por arco], futuro:índice del primer arco punteado, actual:lugar que late, fondo:color bajo las marcas apagadas, atras:opacidad de la ruta por detrás del globo,
   //      todos:true enciende todos los lugares, t:ms, tinta, acento, alfa }
   function dibuja(e) {
     if (!W) medir();
@@ -99,6 +100,7 @@ export function crearGlobo(canvas, o = {}) {
       const k = e.tramos ? e.tramos[i] : 0;
       if (k <= 0) return;
       ctx.setLineDash(i >= (e.futuro ?? 99) ? [1, 6 * dpr] : []);
+      if (e.atras) { ctx.globalAlpha = e.atras; trazo(a, k, true, true); ctx.globalAlpha = 1; }
       const punta = trazo(a, k, true);
       ctx.setLineDash([]);
       if (punta && k < 1) { ctx.fillStyle = `rgb(${acento})`; ctx.beginPath(); ctx.arc(punta[0], punta[1], 3.2 * dpr * esc, 0, TAU); ctx.fill(); }
