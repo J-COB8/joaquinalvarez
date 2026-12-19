@@ -6,290 +6,286 @@
 <title>Joaquín Álvarez Mercado</title>
 <meta name="robots" content="noindex, nofollow" />
 <meta name="description" content="Joaquín Álvarez Mercado. Student, builder and creator, from Mexico, studying in India." />
-<meta name="theme-color" content="#1c2b6e" />
+<meta name="theme-color" content="#ffffff" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-<!-- VERSIÓN DIRECTA, segunda vuelta. Una sola página hecha de hojas de color que se apilan.
-     La idea propia: las letras se estiran con el movimiento (eje de ancho de la tipografía).
+<!-- VERSIÓN DIRECTA, tercera vuelta. Fondo blanco, cuatro colores, corta.
+     Estructura: inicio (retrato + nombre), presentación, lista de trabajo, sobre mí, contacto.
      Código en /v2-src (npm run build genera /v2/app.js). -->
 <script>document.documentElement.classList.add('js')</script>
 <style>
 @font-face{ font-family:"Archivo"; src:url("/assets/fonts/archivo-latin.woff2") format("woff2"); font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
-:root{
-  --anil:#1c2b6e; --noche:#0f1742; --fosa:#080d2b; --cempa:#f6a81c; --papel:#f3f2ed;
-  --m:clamp(20px,4.2vw,64px); --r:clamp(18px,2.4vw,36px); --e:cubic-bezier(.2,.7,.1,1);
-}
+/* Cuatro colores: blanco, tinta (azul muy oscuro, no negro), gris y sol. */
+:root{ --blanco:#ffffff; --tinta:#141a3a; --gris:#868a98; --sol:#f5a81c; --linea:rgba(20,26,58,.16); --m:clamp(20px,4.4vw,64px); --e:cubic-bezier(.2,.7,.1,1); }
 *{ box-sizing:border-box; margin:0; }
 html{ -webkit-text-size-adjust:100%; }
-body{ font:430 clamp(16px,1.22vw,19px)/1.5 "Archivo",system-ui,sans-serif; color:var(--papel); background:var(--fosa); -webkit-font-smoothing:antialiased; }
+body{ font:430 clamp(16px,1.25vw,19px)/1.5 "Archivo",system-ui,sans-serif; color:var(--tinta); background:var(--blanco); -webkit-font-smoothing:antialiased; }
 main{ overflow-x:clip; }
 img,video{ display:block; max-width:100%; }
 a{ color:inherit; }
 button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+h1,h2,h3{ font-weight:inherit; }
 ul,ol{ list-style:none; padding:0; }
 .oculto{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 :focus-visible{ outline:2px solid currentColor; outline-offset:4px; border-radius:4px; }
-
-/* Letra que se estira: una sola familia, el ancho es variable */
-.estira{ font-weight:740; font-variation-settings:"wght" 740,"wdth" var(--w,100); letter-spacing:-.022em; line-height:.82; }
-
-/* ---------- Hojas: cada sección es una hoja que se apila sobre la anterior ---------- */
-.hoja{ position:relative; --su:color-mix(in srgb,var(--fg) 68%,var(--bg)); --li:color-mix(in srgb,var(--fg) 26%,var(--bg)); }
-.js .hoja{ position:sticky; top:var(--top,0px); }
-.hoja::before{ content:""; position:absolute; inset:0; background:var(--fosa); opacity:var(--tapa,0); pointer-events:none; }
-.hoja-in{ position:relative; min-height:100vh; min-height:100svh; background:var(--bg); color:var(--fg); border-radius:var(--r) var(--r) var(--rb,0px) var(--rb,0px); overflow:hidden; padding:clamp(72px,11vh,130px) var(--m) clamp(110px,15vh,150px); transform-origin:50% calc(100% - 50vh); transform:scale(calc(1 - var(--c,0)*.06)); }
-.hoja-in::after{ content:""; position:absolute; inset:0; background:var(--fosa); opacity:calc(var(--c,0)*var(--c,0)); pointer-events:none; }
-
 .ya *{ transition:none !important; }
 
-/* ---------- Barra de abajo ---------- */
-.barra{ position:fixed; z-index:50; left:50%; bottom:max(16px,env(safe-area-inset-bottom)); translate:-50% 0; display:flex; align-items:center; gap:2px; padding:5px; border-radius:999px; background:rgba(8,13,43,.82); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:0 0 0 1px rgba(243,242,237,.14), 0 12px 30px rgba(8,13,43,.28); color:var(--papel); font-size:14px; line-height:1; white-space:nowrap; }
-.js .barra{ opacity:0; transform:translateY(24px); }
-.js.listo .barra{ opacity:1; transform:none; transition:opacity .6s .9s, transform .9s var(--e) .9s; }
-.barra a,.barra button{ position:relative; z-index:1; padding:11px 15px; border-radius:999px; text-decoration:none; transition:color .3s, opacity .3s; }
-.barra a[aria-current]{ color:var(--noche); }
-.barra-i{ position:absolute; z-index:0; top:5px; bottom:5px; left:0; width:var(--iw,0px); border-radius:999px; background:var(--papel); transform:translateX(var(--ix,0px)); transition:transform .5s var(--e), width .5s var(--e); }
-.barra-l{ display:flex; margin-left:4px; padding-left:6px; border-left:1px solid rgba(243,242,237,.2); }
-.barra-l button{ padding:11px 9px; opacity:.5; }
-.barra-l button[aria-pressed="true"]{ opacity:1; }
-@media (hover:hover){ .barra a:not([aria-current]):hover,.barra-l button:hover{ color:var(--cempa); opacity:1; } }
+/* ---------- Encabezado: se esconde al bajar y vuelve al subir ---------- */
+.arriba{ position:fixed; z-index:40; inset:0 0 auto 0; display:flex; justify-content:space-between; align-items:center; padding:clamp(14px,2.4vh,24px) var(--m); transition:transform .5s var(--e), background-color .3s, box-shadow .3s; }
+.arriba.pegada{ background:rgba(255,255,255,.88); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:0 1px 0 var(--linea); }
+.arriba.fuera{ transform:translateY(-110%); }
+.arriba nav{ display:flex; align-items:center; gap:clamp(16px,2.4vw,40px); }
+.arriba a{ text-decoration:none; background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat; padding-bottom:2px; transition:background-size .4s var(--e); }
+@media (hover:hover){ .arriba a:hover{ background-size:100% 1px; } }
+.idioma{ display:flex; gap:.5em; }
+.idioma button[aria-pressed="false"]{ color:var(--gris); }
 
 /* ---------- Inicio ---------- */
-.hoja:not(.hero) .hoja-in{ min-height:100lvh; }
-.hero .hoja-in{ border-radius:0; padding:0; height:100vh; height:100svh; }
-.h-lugar,.h-rol{ position:absolute; z-index:4; left:var(--m); font-size:clamp(14px,1.15vw,18px); line-height:1.3; }
-.h-lugar{ top:clamp(20px,3.6vh,36px); }
-.h-rol{ bottom:clamp(28px,5vh,52px); }
-.h-lugar i{ display:inline-block; width:.55em; height:.55em; margin-right:.6em; border-radius:50%; background:var(--cempa); vertical-align:.08em; }
-.nombre{ position:absolute; left:var(--m); right:var(--m); top:0; bottom:0; display:flex; flex-direction:column; justify-content:center; padding-bottom:3vh; }
-.n{ display:block; position:relative; z-index:1; white-space:nowrap; font-size:var(--fs,min(17vw,24vh)); line-height:.9; will-change:transform; }
-.n b{ display:inline-block; font-weight:inherit; will-change:transform; }
-.n3{ z-index:3; }
-.h-fig{ position:absolute; z-index:2; right:11vw; bottom:-3vh; height:96vh; height:96svh; aspect-ratio:615/1669; }
-.h-fig img{ width:100%; height:100%; will-change:transform; }
-.js .n b{ clip-path:inset(-20% -5% 110% -5%); transform:translateY(38%); }
-.js .h-fig{ opacity:0; transform:translateY(7%); }
-.js .h-lugar,.js .h-rol{ opacity:0; }
-.js.listo .n b{ clip-path:inset(-20% -5% -12% -5%); transform:none; transition:clip-path 1.1s var(--e) calc(var(--i)*110ms), transform 1.1s var(--e) calc(var(--i)*110ms); }
-.js.listo .h-fig{ opacity:1; transform:none; transition:opacity .5s .25s, transform 1.3s var(--e) .25s; }
-.js.listo .h-lugar,.js.listo .h-rol{ opacity:1; transition:opacity .8s .8s; }
+.hero{ position:relative; height:100vh; height:100svh; min-height:540px; overflow:hidden; }
+.arco{ position:absolute; z-index:1; left:50%; bottom:0; width:min(40vw,60vh); height:80%; translate:-50% 0; border-radius:999px 999px 0 0; background:var(--sol); overflow:hidden; }
+.arco img{ position:absolute; left:50%; bottom:6%; height:86%; width:auto; max-width:none; translate:-56% 0; transform:translateY(var(--fy,0)); will-change:transform; -webkit-mask-image:linear-gradient(#000 62%,transparent 92%); mask-image:linear-gradient(#000 62%,transparent 92%); }
+.h-lugar{ position:absolute; left:var(--m); top:44%; line-height:1.35; }
+.h-lugar i{ display:inline-block; width:.5em; height:.5em; margin-right:.55em; border-radius:50%; background:var(--sol); vertical-align:.1em; }
+.h-rol{ position:absolute; right:var(--m); top:40%; font-size:clamp(20px,2vw,32px); font-weight:500; line-height:1.15; letter-spacing:-.01em; }
+.nombre{ position:absolute; z-index:2; left:var(--m); right:var(--m); bottom:clamp(16px,3.6vh,40px); text-align:center; white-space:nowrap; font-size:var(--fs,6.2vw); font-weight:640; line-height:.9; letter-spacing:-.03em; }
+.nombre,.nombre span{ font-variation-settings:"wght" 640,"wdth" var(--w,88); }
+.js .arco{ clip-path:inset(100% 0 0 0); }
+.js .arco img{ opacity:0; }
+.js .nombre,.js .h-lugar,.js .h-rol{ opacity:0; }
+.js.listo .arco{ clip-path:inset(0); transition:clip-path 1.1s var(--e); }
+.js.listo .arco img{ opacity:1; transition:opacity .6s .35s; }
+.js.listo .nombre{ opacity:1; transition:opacity .5s .2s; }
+.js.listo .h-lugar,.js.listo .h-rol{ opacity:1; transition:opacity .8s .7s; }
 
-/* ---------- La frase ---------- */
-.dicho .hoja-in{ display:flex; flex-direction:column; justify-content:center; gap:clamp(32px,6vh,72px); }
-.lee{ max-width:17ch; font-size:clamp(34px,6.3vw,112px); font-weight:620; font-variation-settings:"wght" 620,"wdth" 88; letter-spacing:-.025em; line-height:1; }
+/* ---------- Presentación ---------- */
+.intro{ display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr); gap:clamp(28px,6vw,110px); align-items:start; padding:clamp(80px,16vh,170px) var(--m) clamp(64px,11vh,130px); }
+.lee{ max-width:20ch; font-size:clamp(28px,3.5vw,58px); font-weight:500; letter-spacing:-.022em; line-height:1.12; }
 .lee .w{ opacity:var(--o,1); }
-.dicho-p{ max-width:34ch; margin-left:auto; font-size:clamp(19px,1.9vw,30px); line-height:1.32; }
+.intro-b p{ max-width:34ch; }
+.boton{ position:relative; isolation:isolate; display:inline-flex; align-items:center; gap:.7em; margin-top:clamp(20px,3.4vh,36px); padding:.85em 1.4em .85em 1.2em; border-radius:999px; box-shadow:inset 0 0 0 1px var(--linea); overflow:hidden; text-decoration:none; font-weight:520; }
+.boton::before{ content:""; z-index:-1; width:.5em; height:.5em; border-radius:50%; background:var(--sol); transition:transform .6s var(--e); }
+@media (hover:hover){ .boton:hover::before{ transform:scale(70); } }
 
-/* ---------- Trabajo: una hoja por proyecto, mismo molde ---------- */
-.obra .hoja-in{ display:grid; grid-template-rows:auto auto 1fr; gap:clamp(18px,3vh,34px); }
-.meta{ display:flex; gap:1.4em; font-size:clamp(14px,1.15vw,18px); }
-.meta span:first-child{ font-variant-numeric:tabular-nums; }
-.meta span+span{ color:var(--su); }
-.tit{ font-size:var(--fs,13vw); white-space:nowrap; margin-left:-.04em; }
-html:not(.js) .tit{ font-size:clamp(40px,9vw,150px); white-space:normal; }
-.obra-c{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(28px,5vw,90px); align-items:end; }
-.obra-l{ max-width:26ch; font-size:clamp(20px,2.1vw,34px); font-weight:520; line-height:1.2; letter-spacing:-.01em; }
-.datos{ margin-top:clamp(20px,3.4vh,40px); max-width:46ch; }
-.datos li{ font-size:clamp(16px,1.3vw,20px); padding:.85em 0; border-top:1px solid var(--li); color:var(--su); }
-.datos li:last-child{ border-bottom:1px solid var(--li); }
-.enlace{ display:inline-flex; align-items:center; gap:.5em; margin-top:clamp(18px,3vh,32px); padding:.72em 1.15em; border-radius:999px; background:var(--fg); color:var(--bg); text-decoration:none; font-weight:560; transition:gap .35s var(--e); }
-.enlace svg{ width:.8em; height:.8em; }
-@media (hover:hover){ .enlace:hover{ gap:.9em; } }
-.foto{ border-radius:clamp(12px,1.4vw,22px); overflow:hidden; background:var(--li); }
-.foto img{ width:100%; height:112%; object-fit:cover; transform:translateY(var(--py,0%)); will-change:transform; }
-.foto.ancha{ aspect-ratio:16/10; }
-.clips{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(8px,1vw,16px); align-items:end; }
-.clips div{ aspect-ratio:9/16; border-radius:clamp(12px,1.4vw,22px); overflow:hidden; background:var(--li); }
-.clips div:nth-child(2){ translate:0 -9%; }
+/* ---------- Trabajo: una fila por proyecto ---------- */
+.trabajo{ padding:0 var(--m) clamp(70px,12vh,140px); }
+.rotulo{ padding-bottom:16px; font-size:14px; color:var(--gris); }
+.obras>li{ position:relative; border-top:1px solid var(--linea); }
+.obras>li:last-child{ border-bottom:1px solid var(--linea); }
+.obras>li::before{ content:""; position:absolute; left:0; right:0; top:-1px; height:2px; background:var(--tinta); transform:scaleX(0); transform-origin:0 50%; transition:transform .7s var(--e); }
+.obras>li.abierta::before{ transform:scaleX(1); }
+.fila{ display:grid; grid-template-columns:minmax(0,1fr) auto 5ch 1.1em; align-items:center; gap:clamp(14px,3vw,56px); width:100%; padding:clamp(20px,3.8vh,42px) 0; text-align:left; transition:color .3s; }
+.fila h3{ display:flex; align-items:center; font-size:clamp(30px,5vw,84px); font-weight:500; letter-spacing:-.03em; line-height:1; }
+.mini{ flex:none; width:0; height:.86em; border-radius:.13em; overflow:hidden; opacity:0; transition:width .5s var(--e), margin-right .5s var(--e), opacity .3s; }
+.mini img{ width:1.5em; height:100%; max-width:none; object-fit:cover; }
+.fila .ano{ color:var(--gris); font-variant-numeric:tabular-nums; }
+.mas{ position:relative; width:1.1em; height:1.1em; transition:transform .5s var(--e); }
+.mas::before,.mas::after{ content:""; position:absolute; left:0; right:0; top:50%; height:1.5px; margin-top:-.75px; background:currentColor; }
+.mas::after{ transform:rotate(90deg); }
+.fila[aria-expanded="true"] .mas{ transform:rotate(135deg); }
+.fila[aria-expanded="true"] .mini{ width:1.5em; margin-right:.26em; opacity:1; }
+@media (hover:hover){
+  .obras>li:hover::before{ transform:scaleX(1); }
+  .obras:hover .fila{ color:var(--gris); }
+  .obras .fila:hover,.obras .fila[aria-expanded="true"]{ color:var(--tinta); }
+  .fila:hover .mini{ width:1.5em; margin-right:.26em; opacity:1; }
+}
+.det{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .6s var(--e); }
+.det>div{ min-height:0; overflow:hidden; visibility:hidden; transition:visibility 0s .6s; }
+.abierta .det{ grid-template-rows:1fr; }
+.abierta .det>div{ visibility:visible; transition-delay:0s; }
+html:not(.js) .det{ grid-template-rows:1fr; }
+html:not(.js) .det>div{ visibility:visible; }
+.det-in{ display:grid; grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr); gap:clamp(20px,3.4vw,60px); align-items:start; padding:clamp(4px,1vh,10px) 0 clamp(28px,5.4vh,60px); }
+.det-l{ max-width:24ch; font-size:clamp(18px,1.7vw,26px); font-weight:500; line-height:1.25; letter-spacing:-.01em; }
+.det-in>.det-l:only-child{ grid-column:1/-1; max-width:36ch; }
+.datos li{ padding:.72em 0; border-top:1px solid var(--linea); }
+.datos li:first-child{ padding-top:0; border-top:0; }
+.enlace{ display:inline-block; margin-top:1em; text-underline-offset:4px; font-weight:520; }
+.det-img{ aspect-ratio:16/10; border-radius:12px; overflow:hidden; }
+.det-img img{ width:100%; height:100%; object-fit:cover; }
+.clips{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.clips div{ aspect-ratio:9/16; border-radius:10px; overflow:hidden; background:var(--linea); }
 .clips video{ width:100%; height:100%; object-fit:cover; }
-.obra.corta .hoja-in{ grid-template-rows:auto auto auto; align-content:center; }
-.obra.corta .obra-l{ max-width:24ch; font-size:clamp(24px,3.6vw,60px); line-height:1.1; }
 
 /* ---------- Sobre mí ---------- */
-.sobre .hoja-in{ display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr); gap:clamp(28px,5vw,90px); align-items:center; }
-.tit2{ font-size:clamp(46px,9.4vw,170px); max-width:9ch; }
-.sobre-p{ margin-top:clamp(24px,4.4vh,52px); display:grid; grid-template-columns:1fr 1fr; gap:clamp(18px,2.6vw,44px); max-width:62ch; }
-.sobre-p p:first-child{ font-weight:540; }
-.marco{ aspect-ratio:4/5; border-radius:var(--r); overflow:hidden; background:var(--cempa); }
-.marco img{ width:100%; height:106%; object-fit:cover; object-position:50% 0; transform:translateY(var(--py,0%)); }
-.ruta{ grid-column:1/-1; display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between; position:relative; margin-top:clamp(8px,2vh,24px); padding-top:22px; }
-.ruta::before,.ruta::after{ content:""; position:absolute; left:0; right:0; top:0; height:2px; background:var(--li); }
-.ruta::after{ background:var(--fg); transform-origin:0 50%; transform:scaleX(var(--p,1)); }
-.ruta li{ font-size:clamp(14px,1.15vw,18px); color:var(--su); }
-.ruta b{ display:block; color:var(--fg); font-size:clamp(26px,4vw,68px); font-weight:700; font-variation-settings:"wght" 700,"wdth" 80; letter-spacing:-.02em; line-height:1; margin-bottom:.12em; }
+.sobre{ display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr); gap:clamp(24px,5vw,90px); align-items:end; padding:clamp(20px,5vh,70px) var(--m) 0; }
+.sobre-t{ padding-bottom:clamp(64px,11vh,130px); }
+.sobre h2{ font-size:clamp(40px,7vw,120px); font-weight:560; letter-spacing:-.035em; line-height:.95; }
+.sobre-p{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(18px,2.6vw,44px); max-width:62ch; margin-top:clamp(22px,4vh,46px); }
+.ruta{ position:relative; display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between; max-width:62ch; margin-top:clamp(30px,6vh,64px); padding-top:16px; }
+.ruta::before,.ruta::after{ content:""; position:absolute; left:0; right:0; top:0; height:2px; background:var(--linea); }
+.ruta::after{ background:var(--tinta); transform:scaleX(var(--p,1)); transform-origin:0 50%; }
+.ruta li{ font-size:14px; color:var(--gris); }
+.ruta b{ display:block; color:var(--tinta); font-size:clamp(20px,2.2vw,34px); font-weight:560; letter-spacing:-.02em; line-height:1.1; }
 .ruta li:nth-child(2){ text-align:center; }
 .ruta li:nth-child(3){ text-align:right; }
-.ruta li:nth-child(2) b::after{ content:""; display:inline-block; width:.22em; height:.22em; margin-left:.16em; border-radius:50%; background:var(--cempa); vertical-align:.5em; animation:late 2.4s ease-in-out infinite; }
-@keyframes late{ 50%{ transform:scale(1.7); opacity:.55; } }
+.ruta li:nth-child(2) b::after{ content:""; display:inline-block; width:.26em; height:.26em; margin-left:.2em; border-radius:50%; background:var(--sol); vertical-align:.45em; }
+.figura{ display:flex; justify-content:center; align-items:flex-start; height:min(74vh,58vw); overflow:hidden; }
+.figura picture{ display:contents; }
+.figura img{ height:126%; width:auto; max-width:none; transform:translateY(var(--fy,0)); will-change:transform; }
 
 /* ---------- Contacto ---------- */
-.fin .hoja-in{ display:flex; flex-direction:column; justify-content:center; padding-bottom:clamp(120px,17vh,170px); }
-.fin .tit{ color:var(--cempa); }
-.correo{ display:inline-block; align-self:flex-start; margin-top:clamp(24px,5vh,56px); font-size:clamp(20px,3.6vw,60px); font-weight:520; letter-spacing:-.02em; line-height:1.1; text-decoration:none; background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat; padding-bottom:.12em; transition:background-size .5s var(--e), color .3s; overflow-wrap:anywhere; }
-@media (hover:hover){ .correo:hover{ color:var(--cempa); background-size:0 2px; background-position:100% 100%; } }
-.redes{ display:flex; flex-wrap:wrap; gap:10px; margin-top:clamp(20px,3.6vh,36px); }
-.redes a{ padding:.7em 1.2em; border-radius:999px; box-shadow:inset 0 0 0 1px var(--li); text-decoration:none; transition:background .3s,color .3s,box-shadow .3s; }
-@media (hover:hover){ .redes a:hover{ background:var(--papel); color:var(--noche); box-shadow:none; } }
-.pie{ position:absolute; left:var(--m); right:var(--m); bottom:clamp(84px,11vh,104px); display:flex; justify-content:space-between; gap:20px; font-size:14px; color:var(--su); }
+.contacto{ position:relative; display:flex; flex-direction:column; min-height:74vh; padding:clamp(70px,13vh,150px) var(--m) clamp(22px,4vh,38px); border-radius:clamp(18px,2.4vw,36px) clamp(18px,2.4vw,36px) 0 0; background:var(--tinta); color:var(--blanco); --linea:rgba(255,255,255,.2); }
+.contacto h2{ font-size:clamp(56px,13vw,230px); font-weight:620; font-variation-settings:"wght" 620,"wdth" var(--w,100); letter-spacing:-.035em; line-height:.9; white-space:nowrap; }
+.correo{ align-self:flex-start; margin-top:clamp(24px,5vh,56px); padding-bottom:.12em; font-size:clamp(19px,3vw,48px); font-weight:500; letter-spacing:-.02em; line-height:1.1; text-decoration:none; overflow-wrap:anywhere; background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat; transition:background-size .5s var(--e); }
+@media (hover:hover){ .correo:hover{ background-size:0 1.5px; background-position:100% 100%; } }
+.vias{ display:flex; flex-wrap:wrap; gap:10px; margin-top:clamp(20px,3.6vh,36px); }
+.contacto .boton{ margin-top:0; color:var(--blanco); }
+@media (hover:hover){ .contacto .boton:hover{ color:var(--tinta); } }
+.pie{ display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-top:auto; padding-top:clamp(40px,8vh,90px); font-size:14px; color:var(--gris); }
 .pie a{ text-underline-offset:3px; }
+.pie .idioma button[aria-pressed="true"]{ color:var(--blanco); }
 
 /* ---------- Teléfono ---------- */
 @media (max-width:760px){
-  .barra{ font-size:13px; }
-  .barra a{ padding:11px 11px; }
-  .barra-l button{ padding:11px 7px; }
-  .nombre{ justify-content:flex-start; padding:clamp(58px,9svh,84px) 0 0; }
-  .h-fig{ right:auto; left:50%; translate:-50% 0; height:66svh; bottom:-2svh; }
-  .n3{ z-index:1; }
-  .h-rol{ bottom:88px; max-width:8ch; }
-  .lee{ font-size:clamp(34px,10.4vw,60px); }
-  .dicho-p{ margin-left:0; }
-  .obra .hoja-in{ grid-template-rows:auto auto auto; align-content:start; }
-  .tit{ white-space:normal; line-height:.86; }
-  .obra-c{ grid-template-columns:1fr; align-items:start; }
-  .obra-c>:last-child{ order:-1; }
-  .clips div:nth-child(2){ translate:none; }
-  .sobre .hoja-in{ grid-template-columns:1fr; align-items:start; }
-  .tit2{ font-size:clamp(46px,16vw,96px); }
+  .arriba .marca{ display:none; }
+  .arriba nav{ width:100%; gap:18px; font-size:15px; }
+  .arriba nav .idioma{ margin-left:auto; }
+  .hero{ display:flex; flex-direction:column; padding:clamp(62px,9.6svh,84px) var(--m) 0; }
+  .h-lugar,.h-rol,.nombre{ position:static; }
+  .h-lugar{ font-size:15px; }
+  .nombre{ margin:10px 0 12px; text-align:left; white-space:normal; line-height:.92; }
+  .nombre span{ display:block; width:max-content; }
+  .h-rol{ order:3; font-size:18px; }
+  .nombre{ order:2; }
+  .arco{ width:76vw; height:44svh; }
+  .arco img{ bottom:0; height:92%; -webkit-mask-image:none; mask-image:none; }
+  .intro{ grid-template-columns:1fr; padding-top:clamp(64px,11vh,100px); }
+  .fila{ grid-template-columns:minmax(0,1fr) auto 1.1em; grid-template-areas:"h h m" "r a ."; row-gap:8px; column-gap:14px; align-items:start; }
+  .fila h3{ grid-area:h; font-size:clamp(30px,9.4vw,46px); }
+  .fila .mas{ grid-area:m; margin-top:.5em; }
+  .fila .rol{ grid-area:r; }
+  .fila .ano{ grid-area:a; }
+  .det-in{ grid-template-columns:1fr; }
+  .sobre{ grid-template-columns:1fr; }
+  .sobre-t{ padding-bottom:28px; }
+  .sobre h2{ font-size:clamp(44px,14vw,80px); }
   .sobre-p{ grid-template-columns:1fr; }
-  .marco{ width:72%; }
-  .ruta b{ font-size:clamp(22px,7vw,40px); }
-  .pie{ flex-direction:column; gap:6px; }
+  .figura{ height:min(52svh,96vw); }
+  .contacto{ min-height:68svh; }
+  .pie{ flex-wrap:wrap; }
 }
 @media (prefers-reduced-motion:reduce){
-  .js .n b,.js .h-fig,.js .h-lugar,.js .h-rol,.js .barra{ clip-path:none; transform:none; opacity:1; transition:none; }
-  .ruta li:nth-child(2) b::after{ animation:none; }
+  *{ transition:none !important; }
+  .js .arco{ clip-path:none; }
+  .js .arco img,.js .nombre,.js .h-lugar,.js .h-rol{ opacity:1; }
 }
 </style>
 </head>
 <body>
 
-<nav class="barra" aria-label="Main">
-  <i class="barra-i" aria-hidden="true"></i>
-  <a href="#inicio" data-es="Inicio">Home</a>
-  <a href="#trabajo" data-es="Trabajo">Work</a>
-  <a href="#sobre" data-es="Sobre mí">About</a>
-  <a href="#contacto" data-es="Contacto">Contact</a>
-  <div class="barra-l"><button type="button" data-l="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-l="es" aria-pressed="false" aria-label="Español">ES</button></div>
-</nav>
+<header class="arriba">
+  <a class="marca" href="#inicio">Joaquín Álvarez</a>
+  <nav aria-label="Main">
+    <a href="#trabajo" data-es="Trabajo">Work</a>
+    <a href="#sobre" data-es="Sobre mí">About</a>
+    <a href="#contacto" data-es="Contacto">Contact</a>
+    <div class="idioma"><button type="button" data-l="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-l="es" aria-pressed="false" aria-label="Español">ES</button></div>
+  </nav>
+</header>
 
 <main>
-<section class="hoja hero" id="inicio" data-s="inicio" style="--bg:var(--anil);--fg:var(--papel)">
-  <div class="hoja-in">
-    <h1 class="oculto">Joaquín Álvarez Mercado</h1>
-    <p class="h-lugar"><i aria-hidden="true"></i><span data-es="De México. Estudio en India.">From Mexico. Studying in India.</span></p>
-    <div class="nombre" aria-hidden="true">
-      <span class="n n1 estira" style="--i:0"><b>JOAQUÍN</b></span>
-      <span class="n n2 estira" style="--i:1"><b>ÁLVAREZ</b></span>
-      <span class="n n3 estira" style="--i:2"><b>MERCADO</b></span>
-    </div>
-    <picture class="h-fig"><source media="(max-width:760px)" srcset="/v2/img/figura-1000.webp" /><img src="/v2/img/figura.webp" width="615" height="1669" alt="Joaquín Álvarez Mercado" fetchpriority="high" /></picture>
-    <p class="h-rol" data-es="Estudiante, constructor y creador">Student, builder &amp; creator</p>
+<section class="hero" id="inicio">
+  <h1 class="oculto">Joaquín Álvarez Mercado</h1>
+  <p class="h-lugar"><i aria-hidden="true"></i><span data-es="De México.&lt;br&gt;Estudio en India.">From Mexico.<br>Studying in India.</span></p>
+  <div class="arco"><picture><source media="(max-width:760px)" srcset="/v2/img/hero-820.webp" /><img src="/v2/img/hero.webp" width="1400" height="1171" alt="Joaquín Álvarez Mercado" fetchpriority="high" /></picture></div>
+  <p class="h-rol" data-es="Estudiante,&lt;br&gt;constructor y creador">Student,<br>builder &amp; creator</p>
+  <div class="nombre" aria-hidden="true"><span>Joaquín</span> <span>Álvarez</span> <span>Mercado</span></div>
+</section>
+
+<section class="intro">
+  <h2 class="lee" data-es="No vengo a venderte nada. Esto es lo que llevo hecho, y sigo en eso.">I’m not here to sell you anything. This is the work so far, and I’m still at it.</h2>
+  <div class="intro-b">
+    <p data-es="Estudio tecnología y negocios en TETR, llevo la logística y lo digital de Berri en India, y hago videos sobre cómo ganan dinero las empresas.">I study technology and business at TETR, run logistics and digital for Berri in India, and make videos about how companies make money.</p>
+    <a class="boton" href="#sobre" data-es="Sobre mí">About me</a>
   </div>
 </section>
 
-<section class="hoja dicho" data-s="inicio" style="--bg:var(--papel);--fg:var(--anil)">
-  <div class="hoja-in">
-    <h2 class="lee" data-es="No vengo a venderte nada. Esto es lo que llevo hecho, y sigo en eso.">I’m not here to sell you anything. This is the work so far, and I’m still at it.</h2>
-    <p class="dicho-p" data-es="Estudio tecnología y negocios en TETR, llevo la logística y lo digital de Berri en India, y hago videos sobre cómo ganan dinero las empresas.">I study technology and business at TETR, run logistics and digital for Berri in India, and make videos about how companies make money.</p>
-  </div>
-</section>
-
-<section class="hoja obra" id="trabajo" data-s="trabajo" style="--bg:#9a1c3c;--fg:#fbefe9">
-  <div class="hoja-in">
-    <p class="meta"><span>2026</span><span data-es="Logística y digital">Logistics &amp; digital</span></p>
-    <h3 class="tit estira">Berri</h3>
-    <div class="obra-c">
-      <div>
-        <p class="obra-l" data-es="Marca D2C de TETR: frambuesas con chocolate, vendidas en India.">A TETR D2C brand: chocolate-covered raspberries, sold in India.</p>
-        <ul class="datos">
-          <li data-es="Coordino la operación desde la materia prima hasta el fabricante, el empaque y la entrega: inventario, fechas y costos.">I run operations from raw product to manufacturer, packaging and delivery: stock, dates and costs.</li>
-          <li data-es="Construí la página, el sistema de pedidos, el ERP y las automatizaciones de WhatsApp e Instagram.">I built the website, the ordering system, the ERP and the WhatsApp and Instagram automations.</li>
-          <li data-es="Produje 4 videos cortos con más de 30,000 vistas orgánicas.">I produced 4 short videos with 30,000+ organic views.</li>
-        </ul>
-        <a class="enlace" href="https://berri.co.in" target="_blank" rel="noopener">berri.co.in <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
-      </div>
-      <figure class="foto ancha"><img src="/assets/img/sitio-berri-1080.webp" width="1080" height="675" alt="" loading="lazy" /></figure>
-    </div>
-  </div>
-</section>
-
-<section class="hoja obra" data-s="trabajo" style="--bg:var(--cempa);--fg:#141d52">
-  <div class="hoja-in">
-    <p class="meta"><span>2025</span><span data-es="Creador">Creator</span></p>
-    <h3 class="tit estira" data-es="Videos de negocios">Business videos</h3>
-    <div class="obra-c">
-      <div>
-        <p class="obra-l" data-es="Un formato propio en español: cómo ganan dinero las empresas.">My own format in Spanish: how companies make money.</p>
-        <ul class="datos">
-          <li data-es="Video más visto: más de 850,000 vistas en Instagram y 400,000 en TikTok. Ni un peso en publicidad.">Top video: 850,000+ views on Instagram and 400,000+ on TikTok. Not one peso on ads.</li>
-          <li data-es="Miraba dónde se iba la gente y ajustaba el formato.">I watched where people dropped off, and changed the format.</li>
-          <li data-es="Un segundo canal, en inglés, sobre estudiar fuera de México.">A second channel, in English, about studying abroad.</li>
-        </ul>
-        <a class="enlace" href="https://www.instagram.com/joaquin.alvarezm" target="_blank" rel="noopener">Instagram <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
-      </div>
-      <div class="clips" aria-hidden="true">
-        <div><video muted loop playsinline preload="none" poster="/assets/img/abre-clip-360.webp" src="/assets/video/abre-clip.mp4"></video></div>
-        <div><video muted loop playsinline preload="none" poster="/assets/img/abre-kavak-360.webp" src="/assets/video/abre-kavak.mp4"></video></div>
-        <div><video muted loop playsinline preload="none" poster="/assets/img/abre-kidzania-360.webp" src="/assets/video/abre-kidzania.mp4"></video></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="hoja obra" data-s="trabajo" style="--bg:#1b5a3f;--fg:#eef4ea">
-  <div class="hoja-in">
-    <p class="meta"><span>2025</span><span data-es="Cofundador">Co-founder</span></p>
-    <h3 class="tit estira">Acuña Sin Huella</h3>
-    <div class="obra-c">
-      <div>
-        <p class="obra-l" data-es="Iniciativa ecológica comunitaria en México, cofundada con Alejandra.">A community ecology initiative in Mexico, co-founded with Alejandra.</p>
+<section class="trabajo" id="trabajo">
+  <p class="rotulo" data-es="Lo que llevo hecho">Work so far</p>
+  <ul class="obras">
+    <li>
+      <button type="button" class="fila" aria-expanded="false"><h3><span class="mini"><img src="/assets/img/sitio-berri-1080.webp" alt="" loading="lazy" /></span>Berri</h3><span class="rol" data-es="Logística y digital">Logistics &amp; digital</span><span class="ano">2026</span><i class="mas" aria-hidden="true"></i></button>
+      <div class="det"><div><div class="det-in">
+        <p class="det-l" data-es="Marca D2C de TETR: frambuesas con chocolate, vendidas en India.">A TETR D2C brand: chocolate-covered raspberries, sold in India.</p>
+        <div>
+          <ul class="datos">
+            <li data-es="Coordino la operación desde la materia prima hasta el fabricante, el empaque y la entrega: inventario, fechas y costos.">I run operations from raw product to manufacturer, packaging and delivery: stock, dates and costs.</li>
+            <li data-es="Construí la página, el sistema de pedidos, el ERP y las automatizaciones de WhatsApp e Instagram.">I built the website, the ordering system, the ERP and the WhatsApp and Instagram automations.</li>
+            <li data-es="Produje 4 videos cortos con más de 30,000 vistas orgánicas.">I produced 4 short videos with 30,000+ organic views.</li>
+          </ul>
+          <a class="enlace" href="https://berri.co.in" target="_blank" rel="noopener">berri.co.in</a>
+        </div>
+        <figure class="det-img"><img src="/assets/img/sitio-berri-1080.webp" width="1080" height="675" alt="" loading="lazy" /></figure>
+      </div></div></div>
+    </li>
+    <li>
+      <button type="button" class="fila" aria-expanded="false"><h3><span class="mini"><img src="/assets/img/abre-kavak-360.webp" alt="" loading="lazy" /></span><span data-es="Videos de negocios">Business videos</span></h3><span class="rol" data-es="Creador">Creator</span><span class="ano">2025</span><i class="mas" aria-hidden="true"></i></button>
+      <div class="det"><div><div class="det-in">
+        <p class="det-l" data-es="Un formato propio en español: cómo ganan dinero las empresas.">My own format in Spanish: how companies make money.</p>
+        <div>
+          <ul class="datos">
+            <li data-es="Video más visto: más de 850,000 vistas en Instagram y 400,000 en TikTok. Ni un peso en publicidad.">Top video: 850,000+ views on Instagram and 400,000+ on TikTok. Not one peso on ads.</li>
+            <li data-es="Miraba dónde se iba la gente y ajustaba el formato.">I watched where people dropped off, and changed the format.</li>
+            <li data-es="Un segundo canal, en inglés, sobre estudiar fuera de México.">A second channel, in English, about studying abroad.</li>
+          </ul>
+          <a class="enlace" href="https://www.instagram.com/joaquin.alvarezm" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <div class="clips" aria-hidden="true">
+          <div><video muted loop playsinline preload="none" poster="/assets/img/abre-clip-360.webp" src="/assets/video/abre-clip.mp4"></video></div>
+          <div><video muted loop playsinline preload="none" poster="/assets/img/abre-kavak-360.webp" src="/assets/video/abre-kavak.mp4"></video></div>
+          <div><video muted loop playsinline preload="none" poster="/assets/img/abre-kidzania-360.webp" src="/assets/video/abre-kidzania.mp4"></video></div>
+        </div>
+      </div></div></div>
+    </li>
+    <li>
+      <button type="button" class="fila" aria-expanded="false"><h3><span class="mini"><img src="/assets/img/acuna-grupo-600.webp" alt="" loading="lazy" /></span>Acuña Sin Huella</h3><span class="rol" data-es="Cofundador">Co-founder</span><span class="ano">2025</span><i class="mas" aria-hidden="true"></i></button>
+      <div class="det"><div><div class="det-in">
+        <p class="det-l" data-es="Iniciativa ecológica comunitaria en México, cofundada con Alejandra.">A community ecology initiative in Mexico, co-founded with Alejandra.</p>
         <ul class="datos">
           <li data-es="Dos limpiezas del parque con 100 y 160 voluntarios, y unas 60 bolsas de basura.">Two park clean-ups with 100 and 160 volunteers, and about 60 bags of trash.</li>
           <li data-es="1,400 botellas de plástico cambiadas por 14 árboles, plantados en una escuela.">1,400 plastic bottles traded for 14 trees, planted at a school.</li>
           <li data-es="Pláticas sobre el cuidado del agua en la ciudad.">Talks on water conservation in the city.</li>
         </ul>
-      </div>
-      <figure class="foto ancha"><img src="/assets/img/acuna-grupo-1000.webp" width="1000" height="667" alt="" loading="lazy" /></figure>
-    </div>
-  </div>
+        <figure class="det-img"><img src="/assets/img/acuna-grupo-1000.webp" width="1000" height="667" alt="" loading="lazy" /></figure>
+      </div></div></div>
+    </li>
+    <li>
+      <button type="button" class="fila" aria-expanded="false"><h3><span data-es="Consejo Universitario">University Council</span></h3><span class="rol" data-es="Representante estudiantil">Student representative</span><span class="ano">2024</span><i class="mas" aria-hidden="true"></i></button>
+      <div class="det"><div><div class="det-in">
+        <p class="det-l" data-es="Los estudiantes me eligieron para el Consejo Universitario de una de las universidades públicas más grandes de México.">Students elected me to the University Council of one of Mexico’s largest public universities.</p>
+      </div></div></div>
+    </li>
+  </ul>
 </section>
 
-<section class="hoja obra corta" data-s="trabajo" style="--bg:var(--anil);--fg:var(--papel)">
-  <div class="hoja-in">
-    <p class="meta"><span>2024</span><span data-es="Representante estudiantil">Student representative</span></p>
-    <h3 class="tit estira" data-es="Consejo Universitario">University Council</h3>
-    <p class="obra-l" data-es="Los estudiantes me eligieron para el Consejo Universitario de una de las universidades públicas más grandes de México.">Students elected me to the University Council of one of Mexico’s largest public universities.</p>
-  </div>
-</section>
-
-<section class="hoja sobre" id="sobre" data-s="sobre" style="--bg:var(--papel);--fg:var(--anil)">
-  <div class="hoja-in">
-    <div>
-      <h2 class="tit2 estira" data-es="Con honor, México.">With honor, Mexico.</h2>
-      <div class="sobre-p">
-        <p data-es="Empezó con un parque sucio y nada de dinero. Después, un lugar en el Consejo Universitario.">It started with a dirty park and no money. Then a seat on the University Council.</p>
-        <p data-es="Salí a aprender: estudio tecnología y negocios en TETR. Ahora India; Shanghái es la siguiente parada. Un segundo canal, en inglés, lo documenta.">I left to learn: I study technology and business at TETR. India now; Shanghai is the next stop. A second channel, in English, documents it.</p>
-      </div>
+<section class="sobre" id="sobre">
+  <div class="sobre-t">
+    <h2 data-es="Con honor, México.">With honor, Mexico.</h2>
+    <div class="sobre-p">
+      <p data-es="Empezó con un parque sucio y nada de dinero. Después, un lugar en el Consejo Universitario.">It started with a dirty park and no money. Then a seat on the University Council.</p>
+      <p data-es="Salí a aprender: estudio tecnología y negocios en TETR. Ahora India; Shanghái es la siguiente parada. Un segundo canal, en inglés, lo documenta.">I left to learn: I study technology and business at TETR. India now; Shanghai is the next stop. A second channel, in English, documents it.</p>
     </div>
-    <figure class="marco"><picture><source media="(max-width:760px)" srcset="/v2/img/retrato-520.webp" /><img src="/v2/img/retrato.webp" width="900" height="1188" alt="" loading="lazy" /></picture></figure>
     <ol class="ruta">
       <li><b data-es="México">Mexico</b><span data-es="el inicio">the start</span></li>
       <li><b>India</b><span data-es="ahora">now</span></li>
       <li><b data-es="Shanghái">Shanghai</b><span data-es="sigue">next</span></li>
     </ol>
   </div>
+  <div class="figura"><picture><source media="(max-width:760px)" srcset="/v2/img/figura-1000.webp" /><img src="/v2/img/figura.webp" width="615" height="1669" alt="" loading="lazy" /></picture></div>
 </section>
 
-<footer class="hoja fin" id="contacto" data-s="contacto" style="--bg:var(--noche);--fg:var(--papel)">
-  <div class="hoja-in">
-    <h2 class="tit estira" data-es="Hablemos">Let’s talk</h2>
-    <a class="correo" href="mailto:joaquinalvarezme@gmail.com">joaquinalvarezme@gmail.com</a>
-    <div class="redes">
-      <a href="https://www.linkedin.com/in/joaquin-alvarez-mercado" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.instagram.com/joaquin.alvarezm" target="_blank" rel="noopener">Instagram</a>
-    </div>
-    <p class="pie"><span data-es="Edición 2026">2026 edition</span><a href="/" data-es="Página principal">Main page</a></p>
+<footer class="contacto" id="contacto">
+  <h2 data-es="Hablemos">Let’s talk</h2>
+  <a class="correo" href="mailto:joaquinalvarezme@gmail.com">joaquinalvarezme@gmail.com</a>
+  <div class="vias">
+    <a class="boton" href="https://www.linkedin.com/in/joaquin-alvarez-mercado" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="boton" href="https://www.instagram.com/joaquin.alvarezm" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <div class="pie">
+    <span data-es="Edición 2026">2026 edition</span>
+    <a href="/" data-es="Página principal">Main page</a>
+    <div class="idioma"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="es" aria-pressed="false">Español</button></div>
   </div>
 </footer>
 </main>
