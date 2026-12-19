@@ -26,12 +26,14 @@ ul{ list-style:none; padding:0; }
 .oculto{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 :focus-visible{ outline:2px solid currentColor; outline-offset:4px; }
 
-/* Entrada: saludos y cortina */
+/* Entrada: el globo gira por la ruta, un saludo por parada, y se abre un círculo */
 .pre{ display:none; position:fixed; inset:0; z-index:90; background:var(--tinta); color:var(--papel); place-items:center; animation:fuera 0s 6s forwards; }
 .js .pre{ display:grid; }
 .pre p{ display:flex; align-items:center; gap:.5em; font-size:clamp(28px,3vw,44px); }
 .pre p::before{ content:""; width:.28em; height:.28em; border-radius:50%; background:var(--mar); }
-.pre svg{ position:absolute; left:0; top:100%; width:100%; height:300px; margin-top:-1px; fill:var(--tinta); }
+.pre p{ position:relative; z-index:1; }
+.pre{ -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--r,0px) - 1px),#000 var(--r,0px)); mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--r,0px) - 1px),#000 var(--r,0px)); }
+.g-pre{ position:absolute; left:50%; top:50%; width:min(64vh,90vw); aspect-ratio:1; transform:translate(-50%,-50%); }
 @keyframes fuera{ to{ visibility:hidden; } }
 
 /* Barra superior */
@@ -48,9 +50,12 @@ ul{ list-style:none; padding:0; }
 
 /* Botones redondos */
 .bola{ position:relative; display:grid; place-items:center; width:var(--d,180px); aspect-ratio:1; border-radius:50%; border:0; background:var(--tinta); color:var(--papel); text-decoration:none; cursor:pointer; overflow:hidden; isolation:isolate; text-align:center; }
-.bola::before{ content:""; position:absolute; inset:-1px; border-radius:50%; background:var(--relleno,var(--mar)); transform:translateY(102%); transition:transform .5s var(--e); z-index:-1; }
-.bola:hover::before,.bola:focus-visible::before{ transform:none; }
-.bola:hover,.bola:focus-visible{ color:var(--tinta); }
+.bola{ transition:color .3s; }
+.bola::before,.pastilla::before{ content:""; position:absolute; left:-25%; top:-50%; width:150%; height:200%; border-radius:50%; transform:translateY(76%); z-index:-1; }
+.bola::before{ background:var(--relleno,var(--mar)); }
+.entra::before,.bola:focus-visible::before,.pastilla:focus-visible::before{ transform:none; transition:transform .55s var(--e); }
+.sale::before{ transform:translateY(-76%); transition:transform .5s var(--e); }
+.bola.entra,.bola:focus-visible{ color:var(--tinta); }
 .bola span{ display:block; pointer-events:none; }
 
 .ham{ --d:clamp(58px,5.4vw,78px); position:fixed; z-index:60; right:var(--m); top:clamp(14px,2vw,28px); transform:scale(0); transition:transform .45s var(--e); }
@@ -80,14 +85,15 @@ ul{ list-style:none; padding:0; }
 /* 1. Inicio */
 .hero{ position:relative; height:100vh; height:100svh; min-height:540px; background:var(--mar); overflow:hidden; }
 .hero-in{ position:absolute; inset:0; will-change:transform; }
-.hero-foto{ position:absolute; bottom:0; left:50%; height:83%; aspect-ratio:2272/1896; transform:translateX(-55.9%); }
+.hero-foto{ position:absolute; bottom:0; left:50%; height:83%; aspect-ratio:2265/1894; transform:translateX(-55.9%); }
 .hero-foto img{ width:100%; height:100%; }
 .js .hero-foto img{ transform:translateY(7%); transition:transform 1.3s var(--e); }
 .js.lista .hero-foto img{ transform:none; }
 .lugar{ position:absolute; z-index:3; left:0; top:50%; display:flex; align-items:center; gap:clamp(18px,2.4vw,40px); padding:10px 10px 10px var(--m); border-radius:0 99px 99px 0; background:var(--tinta); color:var(--papel); line-height:1.3; }
 .lugar i{ display:grid; place-items:center; width:clamp(48px,4.6vw,68px); aspect-ratio:1; border-radius:50%; background:var(--mar); color:var(--tinta); }
-.lugar svg{ width:52%; animation:gira 14s linear infinite; }
-@keyframes gira{ to{ transform:rotate(360deg); } }
+.lugar svg{ width:52%; }
+.lugar canvas{ width:56%; aspect-ratio:1; }
+.js .lugar svg,html:not(.js) .lugar canvas{ display:none; }
 .rol{ position:absolute; z-index:3; left:69%; top:41%; font-size:clamp(19px,2.2vw,36px); line-height:1.3; }
 .rol svg{ width:.62em; margin-bottom:clamp(26px,6vh,64px); display:block; }
 .marq{ position:absolute; z-index:2; left:0; right:0; bottom:clamp(8px,3.5vh,44px); overflow:hidden; white-space:nowrap; pointer-events:none; }
@@ -126,9 +132,8 @@ ul{ list-style:none; padding:0; }
 .obra-img{ display:none; }
 .mas{ display:flex; justify-content:center; padding-top:clamp(44px,9vh,90px); }
 .pastilla{ display:inline-block; padding:1.25em 2.3em; border:1px solid var(--linea); border-radius:99px; text-decoration:none; background:none; position:relative; overflow:hidden; isolation:isolate; transition:color .4s,border-color .4s; }
-.pastilla::before{ content:""; position:absolute; inset:-1px; border-radius:99px; background:var(--relleno,var(--tinta)); transform:translateY(102%); transition:transform .5s var(--e); z-index:-1; }
-.pastilla:hover::before,.pastilla:focus-visible::before{ transform:none; }
-.pastilla:hover,.pastilla:focus-visible{ color:var(--sobre,var(--papel)); border-color:transparent; }
+.pastilla::before{ background:var(--relleno,var(--tinta)); }
+.pastilla.entra,.pastilla:focus-visible{ color:var(--sobre,var(--papel)); border-color:transparent; }
 
 /* Vista que sigue al cursor */
 .vista,.vista-c{ position:fixed; z-index:30; left:0; top:0; pointer-events:none; will-change:transform; }
@@ -144,7 +149,7 @@ ul{ list-style:none; padding:0; }
 
 /* Curva entre escenas */
 .curva{ position:relative; height:11vh; overflow:hidden; background:var(--abajo); }
-.curva i{ position:absolute; left:50%; top:0; width:150%; height:750%; border-radius:50%; background:var(--arriba); transform:translate(-50%,-86.666%); will-change:transform; }
+.curva i{ position:absolute; left:50%; top:0; width:150%; height:750%; border-radius:50%; background:var(--arriba); transform-origin:50% 86.666%; transform:translate(-50%,-86.666%); will-change:transform; }
 
 /* 4. Sobre mí */
 .sobre{ position:relative; z-index:1; background:var(--tinta); color:var(--papel); overflow:hidden; }
@@ -159,8 +164,14 @@ ul{ list-style:none; padding:0; }
 .ruta ol{ list-style:none; padding:0; position:absolute; inset:0; }
 .ruta li{ position:absolute; top:31%; transform:translateY(-50%); padding:.42em 1em; border:1px solid var(--mar); border-radius:99px; background:var(--tinta); font-size:clamp(12px,1vw,15px); white-space:nowrap; }
 .ruta li:nth-child(1){ left:0; } .ruta li:nth-child(2){ left:50%; top:86%; transform:translate(-50%,-50%); } .ruta li:nth-child(3){ right:0; }
-.ruta li b{ font-weight:440; color:var(--mar); }
-.figura{ align-self:end; justify-self:center; width:min(100%,330px); will-change:transform; }
+.ruta li{ transition:background-color .5s,color .5s; }
+.ruta li b{ font-weight:440; color:var(--mar); transition:color .5s; }
+.ruta li.on{ background:var(--mar); color:var(--tinta); }
+.ruta li.on b{ color:inherit; }
+.ruta li:nth-child(3){ border-style:dashed; }
+.sobre-t{ position:relative; z-index:1; }
+.figura{ position:relative; align-self:end; justify-self:center; width:min(100%,330px); will-change:transform; }
+.g-mundo{ position:absolute; z-index:-1; left:50%; top:-7%; width:clamp(430px,48vw,720px); aspect-ratio:1; transform:translateX(-50%); pointer-events:none; }
 .figura img{ width:100%; height:auto; margin-bottom:-22%; }
 
 /* 5. Contacto */
@@ -203,6 +214,7 @@ ul{ list-style:none; padding:0; }
   .sobre-in{ grid-template-columns:1fr; padding:44px var(--m) 0; }
   .sobre-t{ padding-bottom:40px; }
   .figura{ width:50%; }
+  .g-mundo{ width:96vw; top:-5%; }
   .figura img{ margin-bottom:-96%; }
   .contacto-in{ padding:70px var(--m) 0; }
   .raya .salto{ right:4%; }
@@ -211,7 +223,6 @@ ul{ list-style:none; padding:0; }
 }
 @media (prefers-reduced-motion:reduce){
   .pre{ display:none !important; }
-  .lugar svg{ animation:none; }
   *,*::before,*::after{ transition-duration:.01s !important; }
   .js .pal .w span,.js .hero-foto img{ transform:none; }
 }
@@ -219,7 +230,7 @@ ul{ list-style:none; padding:0; }
 </head>
 <body>
 
-<div class="pre" aria-hidden="true"><p id="saludo">Hola</p><svg><path d=""/></svg></div>
+<div class="pre" aria-hidden="true"><canvas class="g-pre"></canvas><p id="saludo">Hola</p></div>
 
 <header class="arriba">
   <a href="#inicio" class="punto" data-iman=".3">© Joaquín Álvarez</a>
@@ -258,8 +269,8 @@ ul{ list-style:none; padding:0; }
 <section class="hero" id="inicio">
   <h1 class="oculto">Joaquín Álvarez Mercado</h1>
   <div class="hero-in">
-    <picture class="hero-foto"><source media="(max-width:760px)" srcset="/v2/img/hero-760.webp" /><img src="/v2/img/hero.webp" width="1300" height="1085" alt="Joaquín Álvarez Mercado" fetchpriority="high" /></picture>
-    <p class="lugar"><span data-es="De México.&lt;br&gt;Estudio en&lt;br&gt;India.">From Mexico.<br>Studying in<br>India.</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.2" ry="10"/><path d="M2 12h20M4.2 6.5h15.6M4.2 17.5h15.6"/></svg></i></p>
+    <picture class="hero-foto"><source media="(max-width:760px)" srcset="/v2/img/hero-760.webp" /><img src="/v2/img/hero.webp" width="1400" height="1171" alt="Joaquín Álvarez Mercado" fetchpriority="high" /></picture>
+    <p class="lugar"><span data-es="De México.&lt;br&gt;Estudio en&lt;br&gt;India.">From Mexico.<br>Studying in<br>India.</span><i aria-hidden="true"><canvas class="g-icono"></canvas><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.2" ry="10"/><path d="M2 12h20M4.2 6.5h15.6M4.2 17.5h15.6"/></svg></i></p>
     <div class="rol"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l12 12M13 3v10H3"/></svg><p data-es="Estudiante,&lt;br&gt;constructor y creador">Student,<br>Builder &amp; Creator</p></div>
     <div class="marq" aria-hidden="true"><div class="marq-t"><span>Joaquín Álvarez Mercado —</span><span>Joaquín Álvarez Mercado —</span><span>Joaquín Álvarez Mercado —</span></div></div>
   </div>
@@ -352,7 +363,7 @@ ul{ list-style:none; padding:0; }
         </ol>
       </div>
     </div>
-    <div class="figura"><picture><source media="(max-width:760px)" srcset="/v2/img/figura-400.webp" /><img src="/v2/img/figura.webp" width="619" height="1674" alt="" loading="lazy" /></picture></div>
+    <div class="figura"><canvas class="g-mundo" aria-hidden="true"></canvas><picture><source media="(max-width:760px)" srcset="/v2/img/figura-400.webp" /><img src="/v2/img/figura.webp" width="615" height="1669" alt="" loading="lazy" /></picture></div>
   </div>
 </section>
 

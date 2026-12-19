@@ -31,3 +31,13 @@ HTML y CSS en `v2/index.html`; `src/app.js` (Lenis + un bucle por cuadro) se emp
 ## Pendiente
 - Foto buena para el inicio (la actual es una selfie recortada, provisional).
 - Confirmar textos de postura con Joaquín.
+
+## Avances sobre esta base (2026-12-19)
+Joaquín pidió volver a esta versión y avanzar desde aquí con piezas propias, sin rediseñar. Estructura, colores y tamaños no cambian.
+- **Fotos**: recortes afinados (máscara de macOS + matizado propio; guion en `joaquinalvarez-v2-blender/estudio/recorte/`).
+- **Curva entre escenas**: el arco siempre cruza todo el ancho y solo pierde altura (`scaleY`), como un círculo enorme que se aplana. Antes el círculo se deslizaba hacia arriba y dejaba hombros planos.
+- **Globo en código** (`src/globo.js`, canvas 2D, sin librerías ni imágenes): la tierra son puntos generados desde contornos trazados a mano (`scripts/tierra.mjs` → `src/tierra.js`). Es el recurso propio de la página y aparece en tres lugares:
+  1. icono del inicio (retícula que gira en 3D),
+  2. entrada: el globo gira México → India → Shanghái, un saludo por parada, y la página se abre con un círculo desde el centro (sustituye la cortina curva),
+  3. "Sobre mí": globo grande detrás de la figura; con el scroll gira por la ruta, el tramo recorrido va en línea continua y el que sigue en punteada; las pastillas de la ruta se encienden al llegar y, al pasar el cursor por una, el globo voltea a ese lugar.
+- **Botones**: el relleno entra por abajo con borde curvo y sale por arriba.

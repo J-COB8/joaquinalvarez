@@ -1,5 +1,6 @@
 // Versión directa del portafolio. Sin motor 3D: scroll suave (Lenis) y un solo bucle por cuadro.
 import Lenis from 'lenis';
+import { crearGlobo } from './globo.js';
 
 const d = document, R = d.documentElement;
 const $ = (s, r = d) => r.querySelector(s), $$ = (s, r = d) => [...r.querySelectorAll(s)];
@@ -7,6 +8,7 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fino = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const q = new URLSearchParams(location.search);
 const entre = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const suave = t => t * t * (3 - 2 * t);
 
 /* ---------- Idioma: un solo idioma a la vez ---------- */
 let guardado = null;
@@ -105,16 +107,49 @@ if (fino && !quieto) $$('[data-iman]').forEach(el => {
     const r = el.getBoundingClientRect();
     const dx = e.clientX - (r.left - ox + r.width / 2), dy = e.clientY - (r.top - oy + r.height / 2);
     ox = dx * f; oy = dy * f;
-    el.style.transition = 'transform .25s ease-out';
+    el.style.transition = 'transform .25s ease-out, color .3s, border-color .3s';
     el.style.transform = `translate(${ox}px,${oy}px)`;
     if (hijo) { hijo.style.transition = 'transform .25s ease-out'; hijo.style.transform = `translate(${dx * f * 0.45}px,${dy * f * 0.45}px)`; }
   });
   el.addEventListener('mouseleave', () => {
     ox = oy = 0;
-    el.style.transition = 'transform .9s cubic-bezier(.2,1.7,.35,1)'; el.style.transform = '';
+    el.style.transition = 'transform .9s cubic-bezier(.2,1.7,.35,1), color .3s, border-color .3s'; el.style.transform = '';
     if (hijo) { hijo.style.transition = 'transform .9s cubic-bezier(.2,1.7,.35,1)'; hijo.style.transform = ''; }
   });
 });
+
+/* ---------- Relleno de los botones: entra por abajo y sale por arriba ---------- */
+if (fino) $$('.bola,.pastilla').forEach(b => {
+  b.addEventListener('mouseenter', () => { b.classList.remove('sale'); void b.offsetWidth; b.classList.add('entra'); });
+  b.addEventListener('mouseleave', () => { b.classList.remove('entra'); b.classList.add('sale'); });
+});
+
+/* ---------- Globo: icono del inicio y ruta de "Sobre mí" ---------- */
+const LUGARES = [[-100.9, 29.3], [78.5, 21], [121.5, 31.2]];        // México, India, Shanghái
+const VISTAS = [[-65, 15], [114, 8], [157.5, 17]];                  // hacia dónde mira el globo en cada parada (el lugar queda a la izquierda de la figura)
+const TINTA = '21,19,15';
+const lienzoIcono = $('.g-icono'), lienzoMundo = $('.g-mundo'), paradas = $$('.ruta li');
+const icono = lienzoIcono && crearGlobo(lienzoIcono, { modo: 'icono', radio: 0.9, linea: 1.25 });
+const mundo = lienzoMundo && crearGlobo(lienzoMundo, { radio: 0.78, lugares: LUGARES });
+let gLon = VISTAS[0][0], gLat = VISTAS[0][1], mira = -1, nx = 0.5;
+function vistaMundo(p) {
+  const a = suave(entre((p - 0.06) / 0.58)), b = suave(entre((p - 0.72) / 0.28));
+  let lon = VISTAS[0][0] + (VISTAS[1][0] - VISTAS[0][0]) * a + (VISTAS[2][0] - VISTAS[1][0]) * b;
+  let lat = VISTAS[0][1] + (VISTAS[1][1] - VISTAS[0][1]) * a + 22 * Math.sin(Math.PI * a) + (VISTAS[2][1] - VISTAS[1][1]) * b;
+  if (mira >= 0) { lon = VISTAS[mira][0]; lat = VISTAS[mira][1]; }
+  return { lon, lat, a, b };
+}
+function pintaMundo(p, t, directo) {
+  const v = vistaMundo(p), k = directo ? 1 : 0.09;
+  gLon += (v.lon + (nx - 0.5) * 7 - gLon) * k; gLat += (v.lat - gLat) * k;
+  mundo.dibuja({ lon: gLon, lat: gLat, tramos: [v.a, v.b], futuro: 1, actual: 1, t });
+  paradas[0]?.classList.toggle('on', p > 0.03);
+  paradas[1]?.classList.toggle('on', v.a >= 1);
+}
+if (fino && !quieto) {
+  addEventListener('pointermove', e => { nx = e.clientX / innerWidth; }, { passive: true });
+  paradas.forEach((li, i) => { li.addEventListener('mouseenter', () => { mira = i; }); li.addEventListener('mouseleave', () => { mira = -1; }); });
+}
 
 /* ---------- Texto que sube al entrar en pantalla ---------- */
 const ojo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); ojo.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
@@ -124,11 +159,16 @@ $$('.pal').forEach(p => ojo.observe(p));
 const cinta = $('.marq-t'), heroIn = $('.hero-in'), hero = $('.hero');
 const curvas = $$('.curva').map(c => [c, c.firstElementChild]);
 const pars = $$('[data-par]').map(e => [e, +e.dataset.par]);
-const trazo = $('.ruta path'), ruta = $('.ruta'), figura = $('.figura'), contacto = $('.contacto'), contactoIn = $('.contacto-in');
+const trazo = $('.ruta path'), ruta = $('.ruta'), figura = $('.figura'), sobre = $('.sobre'), contacto = $('.contacto'), contactoIn = $('.contacto-in');
 let anchoCinta = 0, mx = 0, dir = -1, sy = scrollY, t0 = performance.now();
-function medir() { anchoCinta = cinta.firstElementChild.getBoundingClientRect().width || 1; }
+function medir() {
+  anchoCinta = cinta.firstElementChild.getBoundingClientRect().width || 1;
+  icono?.medir(); mundo?.medir();
+  if (quieto) { icono?.dibuja({ lon: 30, lat: 16, tinta: TINTA }); if (mundo) pintaMundo(0.68, 0, true); }
+}
 addEventListener('resize', medir);
 d.fonts?.ready.then(medir);
+addEventListener('load', medir);
 
 function cuadro(t) {
   const dt = Math.min(50, t - t0); t0 = t;
@@ -149,13 +189,17 @@ function cuadro(t) {
       const r = e.parentElement.getBoundingClientRect();
       if (r.bottom > -200 && r.top < vh + 200) e.style.transform = `translate3d(0,${(r.top + r.height / 2 - vh / 2) * k}px,0)`;
     }
-    // Curvas entre escenas: se aplanan al subir
+    // Curvas entre escenas: empiezan como un arco enorme y se aplanan al subir
     for (const [c, i] of curvas) {
       const r = c.getBoundingClientRect();
       if (r.bottom < -50 || r.top > vh + 50) continue;
-      const p = entre(1 - (r.top - vh * 0.25) / (vh * 0.75));
-      i.style.transform = `translate(-50%,${-86.666 - 13.334 * p}%)`;
+      // el arco siempre cruza todo el ancho; solo pierde altura hasta quedar plano
+      i.style.transform = `translate(-50%,-86.666%) scaleY(${entre(r.top / (vh * 0.96)).toFixed(4)})`;
     }
+    // Globo del inicio: gira de verdad, sobre su eje
+    if (icono && y < vh) icono.dibuja({ lon: (t * 0.022) % 360, lat: 16, tinta: TINTA });
+    // Globo de la ruta: gira de México a India y a Shanghái con el scroll
+    if (mundo) { const sr = sobre.getBoundingClientRect(); if (sr.top < vh && sr.bottom > 0) pintaMundo(entre((vh * 0.62 - sr.top) / (vh * 0.92 + Math.max(0, sr.height - vh))), t); }
     // Ruta México → India → Shanghái
     const rr = ruta.getBoundingClientRect();
     if (rr.top < vh + 100 && rr.bottom > -100) trazo.style.strokeDashoffset = 1 - entre((vh * 0.95 - rr.top) / (vh * 0.5));
@@ -174,31 +218,33 @@ function cuadro(t) {
   requestAnimationFrame(cuadro);
 }
 
-/* ---------- Entrada: saludos por su ruta y cortina curva ---------- */
+/* ---------- Entrada: el globo gira por su ruta, un saludo por parada, y se abre un círculo ---------- */
 const pre = $('.pre');
 function listo() { R.classList.add('lista'); }
 function entrada() {
   if (!pre || quieto || q.has('sinpre')) { pre?.remove(); listo(); return; }
   lenis?.stop();
-  const saludo = $('#saludo'), camino = $('path', pre);
-  const palabras = ['Hola', 'Hello', 'नमस्ते', '你好'];
-  let i = 0;
-  const sigue = () => {
-    i++;
-    if (i < palabras.length) { saludo.textContent = palabras[i]; setTimeout(sigue, 210); return; }
-    setTimeout(() => {
-      listo();
-      const ini = performance.now(), dur = 900, W = innerWidth, H = innerHeight + 160;
-      const sube = t => {
-        const k = entre((t - ini) / dur), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-        pre.style.transform = `translate3d(0,${-e * H}px,0)`;
-        camino.setAttribute('d', `M0 0 H${W} Q${W / 2} ${300 * (1 - e)} 0 0Z`);
-        if (k < 1) requestAnimationFrame(sube); else { pre.remove(); lenis?.start(); }
-      };
-      requestAnimationFrame(sube);
-    }, 240);
+  const saludo = $('#saludo'), g = crearGlobo($('.g-pre'), { radio: 0.96, lugares: LUGARES });
+  const pasos = [['Hola', -100.9, 6, 480], ['नमस्ते', 78.5, -2, 480], ['你好', 121.5, 8, 400]];   // saludo, vista (el lugar queda arriba de la palabra), duración
+  let i = 0, lon = -150, lat = 0, lon0 = lon, lat0 = lat, ini = performance.now(), abre = 0, vivo = true;
+  const max = Math.hypot(innerWidth, innerHeight) / 2 + 6;
+  const paso = t => {
+    if (!vivo) return;
+    const [, hLon, hLat, dur] = pasos[i], k = entre((t - ini) / dur), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    lon = lon0 + (hLon - lon0) * e; lat = lat0 + (hLat - lat0) * e;
+    if (k > 0.45 && saludo.textContent !== pasos[i][0]) saludo.textContent = pasos[i][0];
+    g.dibuja({ lon, lat, tramos: [0, 0], todos: true, actual: i, t, alfa: 0.62 });
+    if (abre) {
+      const u = entre((t - abre) / 850), c = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      pre.style.setProperty('--r', (c * max).toFixed(1) + 'px');
+      if (u >= 1) { vivo = false; pre.remove(); lenis?.start(); return; }
+    } else if (k >= 1) {
+      if (i < pasos.length - 1) { i++; lon0 = lon; lat0 = lat; ini = t; }
+      else if (t - ini > dur + 110) { abre = t; listo(); }
+    }
+    requestAnimationFrame(paso);
   };
-  setTimeout(sigue, 520);
+  requestAnimationFrame(paso);
 }
 
 poner(idioma, false);
