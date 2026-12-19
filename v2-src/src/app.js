@@ -1,5 +1,4 @@
-// Portafolio directo, tercera vuelta. Página blanca y corta: inicio, presentación, lista de trabajo,
-// sobre mí, contacto. Scroll suave (Lenis) y un solo bucle por cuadro, sin lecturas de layout dentro.
+// Versión directa del portafolio. Sin motor 3D: scroll suave (Lenis) y un solo bucle por cuadro.
 import Lenis from 'lenis';
 
 const d = document, R = d.documentElement;
@@ -8,8 +7,6 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fino = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const q = new URLSearchParams(location.search);
 const entre = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const suave = t => 1 - Math.pow(1 - t, 3);
-const WMIN = 62, WMAX = 125, REPOSO = 88;   // eje de ancho de la tipografía
 
 /* ---------- Idioma: un solo idioma a la vez ---------- */
 let guardado = null;
@@ -17,13 +14,17 @@ try { guardado = localStorage.getItem('idioma'); } catch {}
 let idioma = q.get('l') || guardado || ((navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en');
 const textos = $$('[data-es]');
 textos.forEach(e => { e.dataset.en = e.innerHTML; });
-const lee = $('.lee');
-let palabras = [];
+
 function partir() {
-  const t = lee.textContent.trim().split(/\s+/);
-  lee.textContent = '';
-  palabras = t.map(p => { const s = d.createElement('span'); s.className = 'w'; s.textContent = p; lee.append(s, ' '); return s; });
-  pLee = -1;
+  $$('.pal').forEach(p => {
+    const palabras = p.textContent.trim().split(/\s+/);
+    p.textContent = '';
+    palabras.forEach((t, i) => {
+      const w = d.createElement('span'), s = d.createElement('span');
+      w.className = 'w'; s.textContent = t; s.style.transitionDelay = (i * 16) + 'ms';
+      w.append(s); p.append(w, ' ');
+    });
+  });
 }
 function poner(l, guardar) {
   idioma = l === 'es' ? 'es' : 'en';
@@ -38,148 +39,169 @@ $$('[data-l]').forEach(b => b.addEventListener('click', () => poner(b.dataset.l,
 
 /* ---------- Scroll suave ---------- */
 const lenis = quieto ? null : new Lenis({ lerp: 0.11 });
+const ir = el => lenis ? lenis.scrollTo(el, { duration: 1.3 }) : el.scrollIntoView();
+
+/* ---------- Menú lateral ---------- */
+const menu = $('#menu'), ham = $('.ham'), abreMenu = $('.abre-menu');
+let abridor = null;
+function abrir(si, quien) {
+  R.classList.toggle('menu-on', si);
+  ham.setAttribute('aria-expanded', String(si));
+  menu.inert = !si;
+  if (si) { abridor = quien || ham; lenis?.stop(); setTimeout(() => $('a', menu).focus({ preventScroll: true }), 60); }
+  else { lenis?.start(); abridor?.focus({ preventScroll: true }); abridor = null; }
+}
+ham.addEventListener('click', () => abrir(!R.classList.contains('menu-on'), ham));
+abreMenu.addEventListener('click', () => abrir(true, abreMenu));
+$('.velo').addEventListener('click', () => abrir(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && R.classList.contains('menu-on')) abrir(false); });
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-  const obj = $(a.getAttribute('href')); if (!obj) return;
+  const t = $(a.getAttribute('href'));
+  if (!t) return;
   e.preventDefault();
-  if (lenis) lenis.scrollTo(obj, { duration: 1.2 }); else obj.scrollIntoView();
+  if (R.classList.contains('menu-on')) { abridor = null; abrir(false); }
+  ir(t);
 }));
 
-/* ---------- Medidas ---------- */
-const nombre = $('.nombre'), partes = $$('span', nombre);
-const cab = $('.arriba'), foto = $('.arco img'), ruta = $('.ruta'), fin = $('.contacto'), finT = $('h2', fin), fig = $('.figura img'), sobre = $('.sobre');
-let vw = 0, vh = 0, movil = false;
-let leeTop = 0, rutaTop = 0, finTop = 0, sobreTop = 0, altoMain = 0;
-const wBase = [REPOSO, REPOSO, REPOSO], wAct = [WMIN, WMIN, WMIN];
-
-function ajustaNombre() {
-  const caja = nombre.clientWidth;
-  nombre.style.fontSize = '200px';
-  let fs;
-  if (movil) {
-    // teléfono: tres renglones; cada uno toma el ancho que lo deja justo del ancho de la pantalla
-    const m = partes.map(s => {
-      s.style.setProperty('--w', WMIN); const a = s.offsetWidth / 2;
-      s.style.setProperty('--w', WMAX); const b = s.offsetWidth / 2;
-      return [a, b];
-    });
-    const en = (i, w) => m[i][0] + (m[i][1] - m[i][0]) * (w - WMIN) / (WMAX - WMIN);
-    fs = Math.min(caja / Math.max(en(0, 72), en(1, 72), en(2, 72)) * 100, vh * 0.3 / (3 * 0.92));
-    partes.forEach((s, i) => {
-      wBase[i] = entre(WMIN + (caja * 0.985 / fs * 100 - m[i][0]) / (m[i][1] - m[i][0]) * (WMAX - WMIN), WMIN, WMAX);
-      s.style.setProperty('--w', wAct[i].toFixed(2));
-    });
-    nombre.style.removeProperty('--w');
-  } else {
-    // escritorio: un renglón de lado a lado
-    partes.forEach(s => s.style.removeProperty('--w'));
-    nombre.style.setProperty('--w', REPOSO + 5);
-    const a = partes[0], b = partes[2];
-    fs = Math.min(caja / (b.offsetLeft + b.offsetWidth - a.offsetLeft) * 200, vh * 0.24);
-    wBase[0] = REPOSO;
-    nombre.style.setProperty('--w', wAct[0].toFixed(2));
-  }
-  nombre.style.fontSize = '';
-  nombre.style.setProperty('--fs', fs.toFixed(1) + 'px');
-}
-
-function posiciones() {
-  const y = scrollY, top = el => el.getBoundingClientRect().top + y;
-  leeTop = top(lee); rutaTop = top(ruta); finTop = top(fin); sobreTop = top(sobre);
-  altoMain = $('main').offsetHeight;
-}
-function medir() {
-  vw = innerWidth; vh = innerHeight; movil = vw <= 760;
-  ajustaNombre();
-  posiciones();
-}
-
-/* ---------- Filas de trabajo: una abierta a la vez ---------- */
+/* ---------- Trabajo: filas que se abren ---------- */
 const filas = $$('.fila');
-function abrir(f, si) {
-  f.setAttribute('aria-expanded', String(si));
-  f.parentElement.classList.toggle('abierta', si);
-  $$('video', f.parentElement).forEach(v => { if (si && !quieto) v.play().catch(() => {}); else v.pause(); });
-}
 filas.forEach(f => f.addEventListener('click', () => {
-  const si = f.getAttribute('aria-expanded') !== 'true';
-  filas.forEach(o => { if (o !== f) abrir(o, false); });
-  abrir(f, si);
+  const li = f.parentElement, abre = !li.classList.contains('abierta');
+  filas.forEach(o => { o.parentElement.classList.remove('abierta'); o.setAttribute('aria-expanded', 'false'); });
+  if (abre) { li.classList.add('abierta'); f.setAttribute('aria-expanded', 'true'); }
+  rotulo();
 }));
 
-/* ---------- Cursor ---------- */
-let px = 0.5, cx = 0.5, movio = false;
-if (fino && !quieto) addEventListener('pointermove', e => { px = e.clientX / vw; movio = true; }, { passive: true });
+/* Vista previa que sigue al cursor (solo con ratón) */
+const vista = $('.vista'), tira = $('.vista-t'), cur = $('.vista-c'), curT = $('span', cur);
+let tx = 0, ty = 0, px = 0, py = 0, cx = 0, cy = 0, sobreFila = null, apaga = 0;
+function rotulo() {
+  if (!sobreFila) return;
+  const abierta = sobreFila.parentElement.classList.contains('abierta');
+  curT.textContent = idioma === 'es' ? (abierta ? 'Cerrar' : 'Abrir') : (abierta ? 'Close' : 'Open');
+  vista.classList.toggle('on', !abierta);
+}
+if (fino) {
+  filas.forEach((f, i) => {
+    f.addEventListener('mouseenter', e => {
+      clearTimeout(apaga);
+      if (!sobreFila) { px = cx = e.clientX; py = cy = e.clientY; }
+      sobreFila = f; tx = e.clientX; ty = e.clientY;
+      tira.style.transform = `translateY(${-i * 100}%)`;
+      cur.classList.add('on'); rotulo();
+    });
+    f.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+    f.addEventListener('mouseleave', () => {
+      apaga = setTimeout(() => { sobreFila = null; vista.classList.remove('on'); cur.classList.remove('on'); }, 70);
+    });
+  });
+}
 
-/* ---------- Bucle ---------- */
-let yAnt = 0, pLee = -1, pRuta = -1, wFin = -1, fyFoto = -1, fyFig = -1, arranco = false;
+/* ---------- Botones con imán ---------- */
+if (fino && !quieto) $$('[data-iman]').forEach(el => {
+  const f = +el.dataset.iman || 0.35, hijo = $('[data-iman-in]', el);
+  let ox = 0, oy = 0;
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect();
+    const dx = e.clientX - (r.left - ox + r.width / 2), dy = e.clientY - (r.top - oy + r.height / 2);
+    ox = dx * f; oy = dy * f;
+    el.style.transition = 'transform .25s ease-out';
+    el.style.transform = `translate(${ox}px,${oy}px)`;
+    if (hijo) { hijo.style.transition = 'transform .25s ease-out'; hijo.style.transform = `translate(${dx * f * 0.45}px,${dy * f * 0.45}px)`; }
+  });
+  el.addEventListener('mouseleave', () => {
+    ox = oy = 0;
+    el.style.transition = 'transform .9s cubic-bezier(.2,1.7,.35,1)'; el.style.transform = '';
+    if (hijo) { hijo.style.transition = 'transform .9s cubic-bezier(.2,1.7,.35,1)'; hijo.style.transform = ''; }
+  });
+});
+
+/* ---------- Texto que sube al entrar en pantalla ---------- */
+const ojo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); ojo.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+$$('.pal').forEach(p => ojo.observe(p));
+
+/* ---------- Bucle por cuadro ---------- */
+const cinta = $('.marq-t'), heroIn = $('.hero-in'), hero = $('.hero');
+const curvas = $$('.curva').map(c => [c, c.firstElementChild]);
+const pars = $$('[data-par]').map(e => [e, +e.dataset.par]);
+const trazo = $('.ruta path'), ruta = $('.ruta'), figura = $('.figura'), contacto = $('.contacto'), contactoIn = $('.contacto-in');
+let anchoCinta = 0, mx = 0, dir = -1, sy = scrollY, t0 = performance.now();
+function medir() { anchoCinta = cinta.firstElementChild.getBoundingClientRect().width || 1; }
+addEventListener('resize', medir);
+d.fonts?.ready.then(medir);
+
 function cuadro(t) {
-  if (lenis) lenis.raf(t);
-  const y = lenis ? lenis.scroll : scrollY;
-
-  // Encabezado: se va al bajar, vuelve al subir
-  const dy = y - yAnt; yAnt = y;
-  if (y < 40) { cab.classList.remove('pegada', 'fuera'); }
-  else { cab.classList.add('pegada'); if (dy > 3) cab.classList.add('fuera'); else if (dy < -3) cab.classList.remove('fuera'); }
+  const dt = Math.min(50, t - t0); t0 = t;
+  lenis?.raf(t);
+  const y = scrollY, v = y - sy, vh = innerHeight; sy = y;
+  if (Math.abs(v) > 0.4) dir = v > 0 ? -1 : 1;
+  ham.classList.toggle('ver', y > vh * 0.5);
 
   if (!quieto) {
-    const ph = entre(y / vh);
-    // Nombre: se abre al entrar y se cierra al bajar
-    if (arranco && ph < 1) {
-      cx += (px - cx) * 0.08;
-      if (movil) {
-        for (let i = 0; i < 3; i++) {
-          const obj = entre(wBase[i] + Math.sin(t / 2400 + i * 1.9) * 1.6 - ph * 12, WMIN, WMAX);
-          if (Math.abs(obj - wAct[i]) > 0.02) { wAct[i] += (obj - wAct[i]) * (0.1 - i * 0.02); partes[i].style.setProperty('--w', wAct[i].toFixed(2)); }
-        }
-      } else {
-        const obj = entre(REPOSO - ph * 30 + (movio ? (cx - 0.5) * 9 : 0), WMIN, REPOSO + 5);
-        if (Math.abs(obj - wAct[0]) > 0.02) { wAct[0] += (obj - wAct[0]) * 0.09; nombre.style.setProperty('--w', wAct[0].toFixed(2)); }
-      }
-      const f = Math.round(ph * 90) / 10;
-      if (f !== fyFoto) { fyFoto = f; foto.style.setProperty('--fy', f + '%'); }
+    // Nombre que corre; cambia de sentido con el scroll
+    mx += dir * (innerWidth * 0.00007 * dt + Math.abs(v) * 0.4);
+    mx = ((mx % anchoCinta) - anchoCinta) % anchoCinta;
+    cinta.style.transform = `translate3d(${mx}px,0,0)`;
+    // El inicio baja más lento que la página
+    if (y < vh * 1.3) heroIn.style.transform = `translate3d(0,${y * 0.3}px,0)`;
+    // Piezas con paralaje
+    for (const [e, k] of pars) {
+      const r = e.parentElement.getBoundingClientRect();
+      if (r.bottom > -200 && r.top < vh + 200) e.style.transform = `translate3d(0,${(r.top + r.height / 2 - vh / 2) * k}px,0)`;
     }
-    // La frase se enciende palabra por palabra
-    const pl = entre((y + vh * 0.86 - leeTop) / (vh * 0.5));
-    if (pl !== pLee) {
-      pLee = pl;
-      const N = palabras.length;
-      palabras.forEach((p, j) => p.style.setProperty('--o', (0.16 + 0.84 * entre(pl * (N + 2) - j)).toFixed(3)));
+    // Curvas entre escenas: se aplanan al subir
+    for (const [c, i] of curvas) {
+      const r = c.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) continue;
+      const p = entre(1 - (r.top - vh * 0.25) / (vh * 0.75));
+      i.style.transform = `translate(-50%,${-86.666 - 13.334 * p}%)`;
     }
-    // La ruta se traza
-    const rp = Math.round(entre((y + vh * 0.9 - rutaTop) / (vh * 0.35)) * 200) / 200;
-    if (rp !== pRuta) { pRuta = rp; ruta.style.setProperty('--p', rp); }
-    // La figura sube un poco más lento que la página
-    const ff = Math.round((1 - entre((y + vh - sobreTop) / (vh * 1.4))) * 80) / 10;
-    if (ff !== fyFig) { fyFig = ff; fig.style.setProperty('--fy', ff + '%'); }
-    // "Hablemos" se abre al entrar
-    const wf = Math.round((WMIN + (100 - WMIN) * suave(entre((y + vh - finTop) / (vh * 0.75)))) * 4) / 4;
-    if (wf !== wFin) { wFin = wf; finT.style.setProperty('--w', wf); }
+    // Ruta México → India → Shanghái
+    const rr = ruta.getBoundingClientRect();
+    if (rr.top < vh + 100 && rr.bottom > -100) trazo.style.strokeDashoffset = 1 - entre((vh * 0.95 - rr.top) / (vh * 0.5));
+    const fr = figura.parentElement.getBoundingClientRect();
+    if (fr.top < vh && fr.bottom > 0) figura.style.transform = `translate3d(0,${entre(fr.top / vh, -1, 1) * 70}px,0)`;
+    // El contacto aparece desde atrás
+    const cr = contacto.getBoundingClientRect();
+    if (cr.top < vh + 50) contactoIn.style.transform = `translate3d(0,${-entre(cr.top / vh) * vh * 0.22}px,0)`;
+    // Vista previa
+    if (fino && (sobreFila || vista.classList.contains('on'))) {
+      px += (tx - px) * 0.11; py += (ty - py) * 0.11; cx += (tx - cx) * 0.24; cy += (ty - cy) * 0.24;
+      vista.style.transform = `translate3d(${px}px,${py}px,0)`;
+      cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+    }
   }
   requestAnimationFrame(cuadro);
 }
 
-/* ---------- Arranque ---------- */
-partir();
-poner(idioma, false);
-if (quieto || q.has('sinpre')) {
-  for (let i = 0; i < 3; i++) wAct[i] = wBase[i];
-  if (q.has('sinpre')) R.classList.add('ya');
-  ajustaNombre();
-  if (quieto) palabras.forEach(p => p.style.removeProperty('--o'));
+/* ---------- Entrada: saludos por su ruta y cortina curva ---------- */
+const pre = $('.pre');
+function listo() { R.classList.add('lista'); }
+function entrada() {
+  if (!pre || quieto || q.has('sinpre')) { pre?.remove(); listo(); return; }
+  lenis?.stop();
+  const saludo = $('#saludo'), camino = $('path', pre);
+  const palabras = ['Hola', 'Hello', 'नमस्ते', '你好'];
+  let i = 0;
+  const sigue = () => {
+    i++;
+    if (i < palabras.length) { saludo.textContent = palabras[i]; setTimeout(sigue, 210); return; }
+    setTimeout(() => {
+      listo();
+      const ini = performance.now(), dur = 900, W = innerWidth, H = innerHeight + 160;
+      const sube = t => {
+        const k = entre((t - ini) / dur), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        pre.style.transform = `translate3d(0,${-e * H}px,0)`;
+        camino.setAttribute('d', `M0 0 H${W} Q${W / 2} ${300 * (1 - e)} 0 0Z`);
+        if (k < 1) requestAnimationFrame(sube); else { pre.remove(); lenis?.start(); }
+      };
+      requestAnimationFrame(sube);
+    }, 240);
+  };
+  setTimeout(sigue, 520);
 }
-let anchoAnt = innerWidth, altoAnt = innerHeight, espera = 0;
-addEventListener('resize', () => {
-  // en teléfono la barra del navegador cambia el alto al bajar: no se vuelve a medir por eso
-  if (innerWidth === anchoAnt && Math.abs(innerHeight - altoAnt) < 140) return;
-  anchoAnt = innerWidth; altoAnt = innerHeight;
-  clearTimeout(espera); espera = setTimeout(medir, 120);
-});
-addEventListener('load', medir);
-if ('ResizeObserver' in window) new ResizeObserver(() => { if (Math.abs($('main').offsetHeight - altoMain) > 1) posiciones(); }).observe($('main'));
-Promise.race([d.fonts ? d.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1400))]).then(() => {
-  medir();
-  requestAnimationFrame(() => { R.classList.add('listo'); arranco = true; });
-});
-requestAnimationFrame(cuadro);
 
-window.__v2 = { lenis, poner, medir };
+poner(idioma, false);
+entrada();
+requestAnimationFrame(cuadro);
+window.__v2 = { lenis, poner };
