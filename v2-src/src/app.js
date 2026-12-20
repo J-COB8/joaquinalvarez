@@ -74,6 +74,8 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
 const filas = $$('.fila'), obras = $$('.obras>li'), listaObras = $('.obras');
 const ficha = $('#ficha'), vuela = $('.vuela'), principal = $('main'), barra = $('.arriba');
 let abiertaF = -1, deDonde = null, arrastre = 0;
+// La dirección cambia con cada ficha; si el navegador no deja tocar el historial (página incrustada), la ficha abre igual
+const hist = (que, ...a) => { try { history[que](...a); } catch {} };
 
 /* Vista previa que sigue al cursor (solo con ratón, y solo en las versiones "Cuadro" y "Círculo") */
 const vista = $('.vista'), tira = $('.vista-t'), cur = $('.vista-c'), curT = $('span', cur);
@@ -127,7 +129,7 @@ function abreFicha(i, desde, empuja = true) {
   pintaFicha(i); abiertaF = i;
   ficha.hidden = false; ficha.scrollTop = 0;
   R.classList.add('ficha-on'); principal.inert = barra.inert = true; lenis?.stop();
-  if (empuja) history.pushState({ ficha: i }, '', '#/' + obras[i].dataset.id);
+  if (empuja) hist('pushState', { ficha: i }, '', '#/' + obras[i].dataset.id);
   const caja = $('.ficha-img');
   if (desde && !quieto) {
     const b = caja.getBoundingClientRect(), s = vuela.style, px_ = v => v.toFixed(1) + 'px';
@@ -148,7 +150,7 @@ function cierraFicha(atras = true) {
   principal.inert = barra.inert = false; lenis?.start();
   setTimeout(() => { if (abiertaF < 0) ficha.hidden = true; }, 420);
   deDonde?.focus?.({ preventScroll: true }); deDonde = null;
-  if (atras) { if (history.state && 'ficha' in history.state) history.back(); else history.replaceState(null, '', location.pathname + location.search); }
+  if (atras) { if (history.state && 'ficha' in history.state) hist('back'); else hist('replaceState', null, '', location.pathname + location.search); }
 }
 const fichaDeHash = () => obras.findIndex(li => '#/' + li.dataset.id === location.hash);
 addEventListener('popstate', () => { const i = fichaDeHash(); if (i >= 0) abreFicha(i, null, false); else cierraFicha(false); });
@@ -164,7 +166,7 @@ $('.ficha-s').addEventListener('click', () => {
   setTimeout(() => {
     if (abiertaF < 0) return;
     pintaFicha(n); abiertaF = n; ficha.scrollTop = 0;
-    history.replaceState({ ficha: n }, '', '#/' + obras[n].dataset.id);
+    hist('replaceState', { ficha: n }, '', '#/' + obras[n].dataset.id);
     ficha.classList.add('on');
   }, 300);
 });
@@ -401,7 +403,7 @@ function elige(k, v, anota) {
   apagaVista();
   const u = new URL(location.href);
   for (const [kk, p, , ops] of OPC) { const n = ops.findIndex(o => o[0] === R.dataset[kk]); if (n > 0) u.searchParams.set(p, n); else u.searchParams.delete(p); }
-  history.replaceState(history.state, '', u);
+  hist('replaceState', history.state, '', u);
   medir(); lenis?.resize();
 }
 for (const [k, p, , ops] of OPC) elige(k, (ops[+q.get(p)] || ops[0])[0], false);
