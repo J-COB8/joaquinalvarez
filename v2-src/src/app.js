@@ -327,12 +327,61 @@ function entrada() {
 const palabrasRol = $$('.rol-c span');
 let turnoRol = 0;
 palabrasRol[0]?.classList.add('on');
-if (!quieto && palabrasRol.length) setInterval(() => {
+const rolC = $('.rol-c');
+let relojRol = 0, esperaRol = 0, giroRol = -1e9;
+const giraRol = () => {
   const sale = palabrasRol[turnoRol]; turnoRol = (turnoRol + 1) % palabrasRol.length;
   const entra = palabrasRol[turnoRol];
   sale.classList.add('va'); sale.classList.remove('on');
   entra.style.transition = 'none'; entra.classList.remove('va'); void entra.offsetWidth; entra.style.transition = ''; entra.classList.add('on');
-}, 1900);
+  giroRol = performance.now();
+};
+const andaRol = () => { clearInterval(relojRol); if (!quieto && palabrasRol.length) relojRol = setInterval(giraRol, 1900); };
+andaRol();
+
+// Con el mouse encima se ven las tres a la vez: la ventana se abre y la lista baja entera hasta su orden
+// (la palabra que se veía se desliza a su renglón); al salir vuelve a quedar solo esa y sigue el cambio.
+// --y es el renglón de cada palabra (1 renglón = 1.08em, ver .rol-c.lista en el CSS).
+const FUERA = 1.16;   // renglones que separan a las que no se ven cuando la ventana es de una sola línea
+let rezagada = null, subeRol = 0;
+const filaDe = s => new DOMMatrix(getComputedStyle(s).transform).m42 / (parseFloat(getComputedStyle(rolC).fontSize) * 1.08);
+const aFila = (s, y) => s.style.setProperty('--y', y);
+const sinTransicion = (cuales, f) => { cuales.forEach(s => s.style.transition = 'none'); f(); void rolC.offsetWidth; cuales.forEach(s => s.style.transition = ''); };
+const llegaRezagada = () => { const s = rezagada, n = palabrasRol.length; rezagada = null; if (!s) return; sinTransicion([s], () => aFila(s, n)); aFila(s, n - 1); };
+function abreRol() {
+  clearInterval(relojRol); clearTimeout(esperaRol);
+  const n = palabrasRol.length;
+  if (!rolC.classList.contains('lista')) {
+    // Se parte de donde está cada palabra en este instante (puede ir a medio cambio), leído antes de tocar nada
+    const enVuelo = performance.now() - giroRol < 620, sale = enVuelo ? (turnoRol + n - 1) % n : -1;
+    const y0 = filaDe(palabrasRol[turnoRol]), ySale = sale < 0 ? 0 : filaDe(palabrasRol[sale]);
+    sinTransicion(palabrasRol, () => {
+      palabrasRol.forEach((s, j) => aFila(s, j === turnoRol ? y0 : j === sale ? ySale : (j - turnoRol) * FUERA + y0));
+      rolC.classList.add('lista');
+    });
+    // Si la que va saliendo hacia arriba es la última de la lista, termina de salir y luego entra por abajo: así no cruza a las demás
+    rezagada = sale > turnoRol ? palabrasRol[sale] : null;
+    // Cuánto tiene que subir el bloque para que la lista abierta no toque el nombre que corre abajo
+    const em = parseFloat(getComputedStyle(rolC).fontSize), cinta = $('.marq');
+    subeRol = cinta ? Math.max(0, Math.min(2.1 * em, rolC.getBoundingClientRect().top + 3.37 * em - cinta.getBoundingClientRect().top)) : 0;
+  }
+  rolC.parentElement.style.setProperty('--sube', subeRol.toFixed(1));
+  palabrasRol.forEach((s, j) => aFila(s, s === rezagada ? -FUERA : j));
+  if (rezagada) esperaRol = setTimeout(llegaRezagada, 620);
+  rolC.classList.add('todas');
+}
+function cierraRol() {
+  clearTimeout(esperaRol);
+  if (!rolC.classList.contains('lista')) { andaRol(); return; }
+  palabrasRol.forEach((s, j) => { if (s !== rezagada) aFila(s, (j - turnoRol) * FUERA); });
+  rolC.classList.remove('todas'); rolC.parentElement.style.setProperty('--sube', 0);
+  esperaRol = setTimeout(() => {
+    rezagada = null;
+    sinTransicion(palabrasRol, () => { palabrasRol.forEach((s, j) => { s.classList.toggle('on', j === turnoRol); s.classList.remove('va'); }); rolC.classList.remove('lista'); });
+    andaRol();
+  }, 640);
+}
+if (rolC && fino && palabrasRol.length > 1) { rolC.addEventListener('mouseenter', abreRol); rolC.addEventListener('mouseleave', cierraRol); }
 
 poner(idioma, false);
 // Enlace directo a un proyecto (#/berri…): llega ya abierto

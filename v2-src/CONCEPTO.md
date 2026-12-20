@@ -99,3 +99,10 @@ Al picar un proyecto se abre hacia abajo: la tira que se veía bajo el mouse baj
 ## Séptima ronda (2026-12-20, noche)
 
 Se cerraron las últimas opciones: al picar un proyecto abre **hacia abajo** y la foto del inicio es **la actual** (habrá fotos nuevas después). Se quitó el botón "Opciones", la ficha (panel al lado, tarjeta, página completa), la fila de fotos y la foto de saco; todo eso vive en el commit `ac299a8`. En computadora, el título y el texto de "Con honor, México" suben 8vh durante la pausa (`.pin .sobre-t`).
+
+## Octava ronda (2026-12-20, noche): dos detalles al pasar el mouse
+
+- **Nombre del encabezado:** dice "© Joaquín"; con el mouse encima (o al enfocarlo con el teclado) se despliega a "© Joaquín Álvarez Mercado". Es un `inline-grid` que pasa de `0fr` a `1fr`, sin medir nada en JS. El texto completo sigue en el HTML (lo leen los lectores de pantalla). En pantallas táctiles se queda corto.
+- **Rol que cambia:** con el mouse encima se ven las tres palabras a la vez, en su orden. La ventana (`.rol-c`) se abre de uno a tres renglones y la lista se mueve entera, así la palabra que se veía se desliza a su lugar y ninguna cruza a otra. Al salir vuelve a quedar solo esa y sigue el cambio. Si el mouse entra a medio cambio se parte de la posición real de cada palabra; la última, si iba saliendo, termina de salir y entra por abajo.
+- En pantallas bajas el bloque sube lo justo (`--sube`) para que la lista abierta no toque el nombre que corre.
+- Solo con mouse (`hover:hover` y puntero fino). En teléfono no cambia nada.

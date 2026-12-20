@@ -42,6 +42,12 @@ ul{ list-style:none; padding:0; }
 .arriba nav{ display:flex; align-items:center; gap:clamp(18px,2.6vw,40px); }
 .punto::after{ content:""; position:absolute; left:50%; bottom:0; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:currentColor; transform:scale(0); transition:transform .3s var(--e); }
 .punto:hover::after{ transform:scale(1); }
+/* Nombre del encabezado: corto; al pasar el mouse (o con el teclado) se despliega completo */
+.nom-x{ display:inline-grid; grid-template-columns:0fr; vertical-align:bottom; transition:grid-template-columns .6s var(--e); }
+.nom-x>span{ min-width:0; overflow:hidden; white-space:pre; opacity:0; transition:opacity .35s; }
+.nom:focus-visible .nom-x{ grid-template-columns:1fr; } .nom:focus-visible .nom-x>span{ opacity:1; transition-delay:.12s; }
+@media (hover:hover){ .nom:hover .nom-x{ grid-template-columns:1fr; } .nom:hover .nom-x>span{ opacity:1; transition-delay:.12s; } }
+@media (prefers-reduced-motion:reduce){ .nom-x,.nom-x>span{ transition:none; } }
 .idioma{ display:flex; gap:2px; align-items:center; }
 .idioma button{ background:none; border:0; padding:8px 6px; cursor:pointer; opacity:.45; }
 .idioma button[aria-pressed="true"]{ opacity:1; }
@@ -107,6 +113,12 @@ ul{ list-style:none; padding:0; }
 .rol-c span{ position:absolute; left:0; top:0; white-space:nowrap; transform:translateY(110%); transition:transform .6s var(--e); }
 .rol-c span.on{ transform:none; }
 .rol-c span.va{ transform:translateY(-110%); }
+/* Con el mouse encima la ventana se abre y se ven las tres; la lista se mueve entera (--y = renglón de cada palabra) */
+.rol-c{ transition:height .6s var(--e); }
+.rol-c.lista span{ transform:translateY(calc(var(--y,0) * 1.08em)); }
+.rol-c.todas{ height:3.41em; }
+/* En pantallas bajas la lista abierta tocaría el nombre que corre: el bloque sube lo justo (--sube, en px, lo pone el JS) */
+.rol{ transform:translateY(calc(var(--sube,0) * -1px)); transition:transform .6s var(--e); }
 html:not(.js) .rol-c{ display:none; }
 html:not(.js) .rol-t{ position:static; width:auto; height:auto; clip-path:none; white-space:normal; grid-column:1/-1; margin-top:clamp(18px,4vh,44px); }
 .marq{ position:absolute; z-index:2; left:0; right:0; bottom:clamp(8px,3.5vh,44px); overflow:hidden; white-space:nowrap; pointer-events:none; }
@@ -278,7 +290,7 @@ html:not(.js) .paradas{ display:none; }
 <div class="pre" aria-hidden="true"><canvas class="g-pre"></canvas><p id="saludo">Hola</p></div>
 
 <header class="arriba">
-  <a href="#inicio" class="punto" data-iman=".3">© Joaquín Álvarez Mercado</a>
+  <a href="#inicio" class="punto nom" data-iman=".3">© Joaquín<span class="nom-x"><span> Álvarez Mercado</span></span></a>
   <nav aria-label="Main">
     <a href="#trabajo" class="punto" data-iman=".3" data-es="Trabajo">Work</a>
     <a href="#sobre" class="punto" data-iman=".3" data-es="Sobre mí">About</a>
