@@ -78,3 +78,20 @@ A prueba (temporal), botón "Opciones" (abajo a la izquierda; en teléfono, arri
 - `data-rol` — cómo se describe en el inicio: actual, izq, cambia, pastillas, cinta.
 - `data-foto` (`?f=`) — foto del inicio: actual (selfie de polo), saco (recorte de `foto-ancha.jpg`, la misma de la página principal; `v2/img/hero-saco.webp`). Recorte: `estudio/recorte/mascara.swift` + `mate.py` con el Python de Blender (tiene numpy).
 Al elegir: dejar una de cada grupo, y quitar el bloque "A PRUEBA" del CSS, el de `app.js` y las piezas extra del HTML (`.rol-c`, `.rol-p`, `.marq-t i`, `.cara`, `.sello`).
+
+## Sexta ronda (2026-12-20, tarde)
+
+Quedó fijo (ya no son opciones; las versiones descartadas viven en el commit `9475a9d`):
+- Área de trabajo: lista.
+- Mouse sobre un proyecto: tira de fotos (falta sumar más fotos por proyecto; se hará con el contenido).
+- Botón "Sobre mí": sello que gira, en el lugar donde estaba la bola.
+- Descripción del inicio: una palabra que cambia (la frase completa queda para lectores de pantalla).
+
+Al picar un proyecto se abre hacia abajo: la tira que se veía bajo el mouse baja y se vuelve la imagen del panel, con el texto y el enlace como botón. A prueba en "Opciones" (`data-abre`, `?o=`): fotos en fila, panel al lado, tarjeta al centro, página completa. Sigue a prueba la foto del inicio (`data-foto`, `?f=`).
+
+"Con honor, México" se queda quieta con la pantalla toda azul mientras el scroll gira el mundo:
+- `.sobre-pin` envuelve la sección; la sección es `position:sticky` con `top: 100vh − --azul`, donde `--azul` = alto de la sección sin la ola de abajo (lo pone `medir()`).
+- El tramo quieto lo da `.sobre-pin::after` (120vh; 100vh en teléfono). Tiene que ser un elemento dentro de la caja: con `padding-bottom` lo pegajoso no se queda.
+- `.sobre-in` mide al menos 117vh para que el cuadro detenido sea azul completo (100vh + los 17vh de la ola).
+- La ruta avanza con lo que la página ha bajado durante la pausa; el último 14 % es un respiro con la ruta completa.
+- Con movimiento reducido no hay pausa (la clase `pin` no se pone).

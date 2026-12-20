@@ -11,6 +11,15 @@ const q = new URLSearchParams(location.search);
 const entre = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const suave = t => t * t * (3 - 2 * t);
 
+// Cada proyecto lleva en su panel la misma imagen que se ve al pasar el mouse, y después sus demás fotos.
+// (Se arma antes de leer los textos, para que lo copiado también cambie de idioma.)
+$$('.obras>li').forEach(li => {
+  const f = d.createElement('div'), mas = (li.dataset.mas || '').split(',').filter(Boolean);
+  f.className = mas.length ? 'det-f' : 'det-f sola';
+  f.innerHTML = `<div class="det-img">${$('.obra-img', li).innerHTML}</div>` + mas.map(s => `<img src="${s}" alt="" loading="lazy" />`).join('');
+  $('.det-in', li).prepend(f);
+});
+
 /* ---------- Idioma: un solo idioma a la vez ---------- */
 let guardado = null;
 try { guardado = localStorage.getItem('idioma'); } catch {}
@@ -70,35 +79,55 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   ir(t);
 }));
 
-/* ---------- Trabajo: cada proyecto abre su ficha ---------- */
-const filas = $$('.fila'), obras = $$('.obras>li'), listaObras = $('.obras');
+/* ---------- Trabajo: al picar un proyecto ---------- */
+// Elegido: se abre hacia abajo, y la tira que se veía bajo el mouse baja y se vuelve la imagen del panel.
+// A prueba (data-abre): fotos en fila, panel al lado, tarjeta al centro o página completa; esas tres usan la ficha.
+const filas = $$('.fila'), obras = $$('.obras>li');
 const ficha = $('#ficha'), vuela = $('.vuela'), principal = $('main'), barra = $('.arriba');
-let abiertaF = -1, deDonde = null, arrastre = 0;
-// La dirección cambia con cada ficha; si el navegador no deja tocar el historial (página incrustada), la ficha abre igual
+let abiertaF = -1, abiertaA = -1, deDonde = null, cajaVuelo = null, finVuelo = 0;
+// La dirección cambia con cada proyecto; si el navegador no deja tocar el historial (página incrustada), abre igual
 const hist = (que, ...a) => { try { history[que](...a); } catch {} };
+const haciaAbajo = () => R.dataset.abre === 'abajo' || R.dataset.abre === 'fila';
+const px_ = v => v.toFixed(1) + 'px';
+filas.forEach((f, i) => {
+  f.addEventListener('mouseenter', () => obras[i].classList.add('enc'));
+  f.addEventListener('mouseleave', () => obras[i].classList.remove('enc'));
+  f.addEventListener('click', () => haciaAbajo() ? alterna(i) : abreFicha(i, origenDe(obras[i])));
+});
 
-/* Vista previa que sigue al cursor (solo con ratón, y solo en las versiones "Cuadro" y "Círculo") */
-const vista = $('.vista'), tira = $('.vista-t'), cur = $('.vista-c'), curT = $('span', cur);
-let tx = 0, ty = 0, px = 0, py = 0, cx = 0, cy = 0, sobreFila = null, apaga = 0;
-const sigue = () => R.dataset.area === 'lista' && (R.dataset.hover === 'actual' || R.dataset.hover === 'iris');
-function apagaVista() { sobreFila = null; vista.classList.remove('on'); cur.classList.remove('on'); }
-if (fino) {
-  filas.forEach((f, i) => {
-    f.addEventListener('mouseenter', e => {
-      if (!sigue()) return;
-      clearTimeout(apaga);
-      if (!sobreFila) { px = cx = e.clientX; py = cy = e.clientY; }
-      sobreFila = f; tx = e.clientX; ty = e.clientY;
-      tira.style.transform = `translateY(${-i * 100}%)`;
-      curT.textContent = idioma === 'es' ? 'Abrir' : 'Open';
-      cur.classList.add('on'); vista.classList.add('on');
-    });
-    f.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
-    f.addEventListener('mouseleave', () => { apaga = setTimeout(apagaVista, 70); });
-  });
+// La caja que vuela: sale de `desde`, llega a `hasta` y al final deja ver la imagen de verdad (`caja`)
+function volar(caja, color, desde, hasta, padre) {
+  const s = vuela.style;
+  clearTimeout(finVuelo); if (cajaVuelo) cajaVuelo.style.visibility = '';
+  padre.append(vuela); vuela.classList.toggle('en', padre !== d.body);
+  cajaVuelo = caja; caja.style.visibility = 'hidden';
+  vuela.innerHTML = caja.innerHTML; s.setProperty('--c', color);
+  s.transition = 'none'; s.display = 'grid'; s.left = px_(desde.left); s.top = px_(desde.top); s.width = px_(desde.width); s.height = px_(desde.height);
+  void vuela.offsetWidth;
+  s.transition = ''; s.left = px_(hasta.left); s.top = px_(hasta.top); s.width = px_(hasta.width); s.height = px_(hasta.height);
+  finVuelo = setTimeout(() => { caja.style.visibility = ''; s.display = 'none'; cajaVuelo = null; }, 720);
 }
 
-/* Ficha: lo que se veía como vista previa vuela y se vuelve la imagen de la página del proyecto */
+/* Hacia abajo: una fila abierta a la vez */
+function alterna(i, vuelo = true) {
+  const li = obras[i], antes = abiertaA, abre = antes !== i;
+  const quita = antes >= 0 && antes < i ? $('.det', obras[antes]).offsetHeight : 0;   // lo que se cierra arriba sube esta fila
+  if (antes >= 0) { obras[antes].classList.remove('abierta'); filas[antes].setAttribute('aria-expanded', 'false'); }
+  abiertaA = abre ? i : -1;
+  hist('replaceState', history.state, '', location.pathname + location.search + (abre ? '#/' + li.dataset.id : ''));
+  if (!abre) return;
+  li.classList.add('abierta'); filas[i].setAttribute('aria-expanded', 'true');
+  const caja = $('.det-img', li), a = li.getBoundingClientRect(), alto = filas[i].offsetHeight;
+  if (vuelo && !quieto && li.classList.contains('enc') && caja.offsetWidth) {
+    const b = caja.getBoundingClientRect();
+    volar(caja, '', { left: 0, top: 0, width: a.width, height: alto }, { left: b.left - a.left, top: b.top - a.top, width: b.width, height: b.height }, li);
+  }
+  // Si el panel no va a caber en pantalla, la página lo acompaña
+  const arriba = a.top - quita, abajo = arriba + alto + $('.det-in', li).offsetHeight, vh = innerHeight;
+  if (vuelo && (abajo > vh - 16 || arriba < 70)) { const y = Math.max(0, scrollY + arriba - vh * 0.1); lenis ? lenis.scrollTo(y, { duration: 1 }) : scrollTo(0, y); }
+}
+
+/* Ficha (panel al lado, tarjeta o página completa): la vista previa vuela y se vuelve su imagen */
 function pintaFicha(i) {
   const li = obras[i], sig = obras[(i + 1) % obras.length], caja = $('.ficha-img'), [rol, ano] = $$('.fila>span', li);
   $('#ficha-t').innerHTML = $('h3', li).innerHTML;
@@ -113,16 +142,12 @@ function pintaFicha(i) {
   bs.style.setProperty('--c', sig.style.getPropertyValue('--c')); bs.style.setProperty('--t', sig.style.getPropertyValue('--t'));
   $('span', bs).innerHTML = $('h3', sig).innerHTML;
 }
-// De dónde sale la imagen: de la vista previa que esté a la vista; si no hay, del nombre del proyecto
+// De dónde sale la imagen: de la tira que se ve bajo el mouse (en teléfono, de la foto); si no hay, del nombre del proyecto
 function origenDe(li) {
-  const redonda = R.dataset.hover === 'iris';
-  for (const el of [vista.classList.contains('on') ? vista.firstElementChild : null, $('.obra-img', li)]) {
-    if (!el) continue;
-    const r = el.getBoundingClientRect();
-    if (r.width > 40 && r.height > 40) return { left: r.left, top: r.top, width: r.width, height: r.height, redonda: redonda && el !== $('.obra-img', li) };
-  }
-  const r = $('h3', li).getBoundingClientRect();
-  return { left: r.left, top: r.top, width: r.width, height: r.height };
+  const t = $(':scope>.obra-img', li), r = t.getBoundingClientRect();
+  const seVe = (li.classList.contains('enc') || getComputedStyle(t).clipPath === 'none') && r.width > 40 && r.height > 40;
+  const o = seVe ? r : $('h3', li).getBoundingClientRect();
+  return { left: o.left, top: o.top, width: o.width, height: o.height };
 }
 function abreFicha(i, desde, empuja = true) {
   if (abiertaF < 0) deDonde = d.activeElement;
@@ -131,16 +156,7 @@ function abreFicha(i, desde, empuja = true) {
   R.classList.add('ficha-on'); principal.inert = barra.inert = true; lenis?.stop();
   if (empuja) hist('pushState', { ficha: i }, '', '#/' + obras[i].dataset.id);
   const caja = $('.ficha-img');
-  if (desde && !quieto) {
-    const b = caja.getBoundingClientRect(), s = vuela.style, px_ = v => v.toFixed(1) + 'px';
-    caja.style.visibility = 'hidden';
-    vuela.innerHTML = caja.innerHTML; s.setProperty('--c', obras[i].style.getPropertyValue('--c'));
-    s.transition = 'none'; s.display = 'grid'; s.left = px_(desde.left); s.top = px_(desde.top); s.width = px_(desde.width); s.height = px_(desde.height); s.borderRadius = desde.redonda ? '50%' : '0';
-    void vuela.offsetWidth;
-    s.transition = ''; s.left = px_(b.left); s.top = px_(b.top); s.width = px_(b.width); s.height = px_(b.height); s.borderRadius = '0';
-    setTimeout(() => { caja.style.visibility = ''; s.display = 'none'; }, 720);
-  }
-  apagaVista();
+  if (desde && !quieto) volar(caja, obras[i].style.getPropertyValue('--c'), desde, caja.getBoundingClientRect(), d.body);
   requestAnimationFrame(() => ficha.classList.add('on'));
   setTimeout(() => $('.ficha-x').focus({ preventScroll: true }), 80);
 }
@@ -153,13 +169,9 @@ function cierraFicha(atras = true) {
   if (atras) { if (history.state && 'ficha' in history.state) hist('back'); else hist('replaceState', null, '', location.pathname + location.search); }
 }
 const fichaDeHash = () => obras.findIndex(li => '#/' + li.dataset.id === location.hash);
-addEventListener('popstate', () => { const i = fichaDeHash(); if (i >= 0) abreFicha(i, null, false); else cierraFicha(false); });
-obras.forEach((li, i) => li.addEventListener('click', e => {
-  if (e.target.closest('a')) return;
-  if (arrastre > 5) { arrastre = 0; return; }                       // venía de arrastrar el carrusel: no es un clic
-  abreFicha(i, origenDe(li));
-}));
+addEventListener('popstate', () => { if (haciaAbajo()) return; const i = fichaDeHash(); if (i >= 0) abreFicha(i, null, false); else cierraFicha(false); });
 $('.ficha-x').addEventListener('click', () => cierraFicha());
+$('.ficha-velo').addEventListener('click', () => cierraFicha());
 $('.ficha-s').addEventListener('click', () => {
   const n = (abiertaF + 1) % obras.length;
   ficha.classList.remove('on');
@@ -170,19 +182,6 @@ $('.ficha-s').addEventListener('click', () => {
     ficha.classList.add('on');
   }, 300);
 });
-
-/* Carrusel (a prueba): con ratón se arrastra de lado */
-let agarre = null;
-listaObras.addEventListener('pointerdown', e => {
-  if (R.dataset.area !== 'carrusel' || e.pointerType !== 'mouse' || e.button) return;
-  agarre = { x: e.clientX, s: listaObras.scrollLeft }; arrastre = 0;
-});
-addEventListener('pointermove', e => {
-  if (!agarre) return;
-  const dx = e.clientX - agarre.x; arrastre = Math.max(arrastre, Math.abs(dx));
-  if (arrastre > 5) { listaObras.classList.add('tira'); listaObras.scrollLeft = agarre.s - dx; }
-});
-addEventListener('pointerup', () => { if (agarre) { agarre = null; setTimeout(() => listaObras.classList.remove('tira'), 0); } });
 
 /* ---------- Botones con imán ---------- */
 if (fino && !quieto) $$('[data-iman]').forEach(el => {
@@ -217,6 +216,10 @@ for (const n of ['mar', 'tinta', 'papel']) COL[n] = getComputedStyle(R).getPrope
 const LUGARES = [[-100.9, 29.3], [78.5, 21], [121.5, 31.2]];        // México, India, Shanghái
 const VISTAS = [[-65, 15], [114, 8], [157.5, 17]];                  // hacia dónde ve el globo en cada parada (el lugar queda a la izquierda de la figura)
 const lienzoMini = $('.g-mini'), lienzoMundo = $('.g-mundo'), paradas = $$('.paradas li'), figura = $('.figura'), sobre = $('.sobre');
+// "Con honor, México" se queda quieta con la pantalla toda azul mientras el scroll gira el mundo (ver .pin en el CSS)
+const pin = $('.sobre-pin'), olaFin = $('.curva[data-calada]');
+let largoPin = 1;
+if (!quieto) R.classList.add('pin');
 const mini = lienzoMini && crearGlobo(lienzoMini, { radio: 0.76, lugares: LUGARES.slice(0, 2), escala: 0.62 });
 const mundo = lienzoMundo && crearGlobo(lienzoMundo, { radio: 0.78, lugares: LUGARES });
 // El chico gira despacio sobre el color del inicio: de México a India, e India late
@@ -293,6 +296,9 @@ function medir() {
   mini?.medir(); mundo?.medir();
   curvas.forEach(q => q.b.medir());
   viaje = Math.min(70, figura.clientWidth * 0.2);
+  sobre.style.setProperty('--azul', (sobre.offsetHeight - olaFin.offsetHeight) + 'px');
+  largoPin = Math.max(1, pin.offsetHeight - sobre.offsetHeight);
+  obras.forEach((li, i) => li.style.setProperty('--fh', filas[i].offsetHeight + 'px'));
   if (mundo) {
     tam = paradas.map(li => [li.offsetWidth, li.offsetHeight]);
     figX = figura.getBoundingClientRect().left; lado = (figura.clientWidth - lienzoMundo.clientWidth) / 2; altoG = lienzoMundo.offsetTop;
@@ -326,13 +332,13 @@ function cuadro(t) {
     pintaBordes(y, vh);
     // Globo chico del inicio
     if (mini && y < vh) pintaMini(t);
-    // Globo de la ruta: gira de México a India y a Shanghái con el scroll
+    // Globo de la ruta: mientras la sección está quieta, el scroll lo gira de México a India y a Shanghái
     if (mundo) {
       const gr = lienzoMundo.getBoundingClientRect();
       if (gr.top < vh && gr.bottom > 0) {
-        // la meta la pone el scroll (según dónde va el centro del globo), pero la ruta avanza a su ritmo para que se alcance a ver cada parada
-        const meta = entre((vh * 0.85 - (gr.top + gr.height / 2)) / (vh * 0.35)), paso = dt * 0.0003;
-        pRuta += entre(meta - pRuta, -paso, paso);
+        // cuánto ha bajado la página con la sección detenida; el último tramo es un respiro con la ruta ya completa
+        const meta = entre((sobre.getBoundingClientRect().top - pin.getBoundingClientRect().top) / (largoPin * 0.86));
+        pRuta += (meta - pRuta) * Math.min(1, dt * 0.009);
         pintaMundo(pRuta, t);
       }
     }
@@ -341,12 +347,6 @@ function cuadro(t) {
     // El contacto aparece desde atrás
     const cr = contacto.getBoundingClientRect();
     if (cr.top < vh + 50) contactoIn.style.transform = `translate3d(0,${-entre(cr.top / vh) * vh * 0.22}px,0)`;
-    // Vista previa
-    if (fino && sobreFila) {
-      px += (tx - px) * 0.11; py += (ty - py) * 0.11; cx += (tx - cx) * 0.24; cy += (ty - cy) * 0.24;
-      vista.style.transform = `translate3d(${px}px,${py}px,0)`;
-      cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
-    }
   }
   requestAnimationFrame(cuadro);
 }
@@ -381,35 +381,7 @@ function entrada() {
 }
 
 
-/* ---------- A PRUEBA (temporal): botón "Opciones" para comparar versiones ---------- */
-// Cada grupo pone un atributo en <html> (data-area, data-hover, data-sobre, data-rol, data-foto); el CSS hace el resto.
-// Se puede abrir una combinación directa con ?a=1&h=3&s=2&r=4&f=1 (el número es la posición de la opción).
-const OPC = [
-  ['area', 'a', 'Proyectos: forma del área', [['lista', 'Lista (actual)'], ['ruta', 'Ruta'], ['mosaico', 'Bloques'], ['carrusel', 'Carrusel']]],
-  ['hover', 'h', 'Al poner el mouse en un proyecto', [['actual', 'Cuadro (actual)'], ['iris', 'Círculo'], ['ventana', 'Ventana'], ['ola', 'Ola'], ['tira', 'Tira de fotos'], ['capsula', 'Cápsula']]],
-  ['sobre', 's', 'Botón "Sobre mí"', [['actual', 'Bola (actual)'], ['izq', 'Bola a la izquierda'], ['pastilla', 'Pastilla con foto'], ['sello', 'Sello que gira'], ['texto', 'Solo texto']]],
-  ['rol', 'r', 'Cómo me describo en el inicio', [['actual', 'Actual'], ['izq', 'A la izquierda'], ['cambia', 'Palabra que cambia'], ['pastillas', 'Pastillas'], ['cinta', 'En el nombre que corre']]],
-  ['foto', 'f', 'Foto del inicio', [['actual', 'Actual'], ['saco', 'De saco']]],
-];
-const cajaPr = d.createElement('div'); cajaPr.className = 'pruebas'; cajaPr.setAttribute('data-lenis-prevent', '');
-cajaPr.innerHTML = `<div class="pr-p" hidden>${OPC.map(([k, , titulo, ops]) => `<h4>${titulo}</h4><div data-g="${k}">${ops.map(([v, n]) => `<button type="button" data-v="${v}" aria-pressed="false">${n}</button>`).join('')}</div>${k === 'hover' ? '<small>Solo con mouse y en la forma "Lista".</small>' : ''}`).join('')}</div><button type="button" class="pr-b" aria-expanded="false">Opciones</button>`;
-d.body.append(cajaPr);
-const panelPr = $('.pr-p', cajaPr), botonPr = $('.pr-b', cajaPr);
-botonPr.addEventListener('click', () => { panelPr.hidden = !panelPr.hidden; botonPr.setAttribute('aria-expanded', String(!panelPr.hidden)); });
-function elige(k, v, anota) {
-  R.dataset[k] = v;
-  $$(`[data-g="${k}"] button`, cajaPr).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
-  $('[data-g="hover"]', cajaPr).classList.toggle('no', R.dataset.area !== 'lista' || !fino);
-  if (!anota) return;
-  apagaVista();
-  const u = new URL(location.href);
-  for (const [kk, p, , ops] of OPC) { const n = ops.findIndex(o => o[0] === R.dataset[kk]); if (n > 0) u.searchParams.set(p, n); else u.searchParams.delete(p); }
-  hist('replaceState', history.state, '', u);
-  medir(); lenis?.resize();
-}
-for (const [k, p, , ops] of OPC) elige(k, (ops[+q.get(p)] || ops[0])[0], false);
-cajaPr.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) elige(b.parentElement.dataset.g, b.dataset.v, true); });
-// "Palabra que cambia": una palabra a la vez
+/* ---------- Descripción del inicio: una palabra a la vez ---------- */
 const palabrasRol = $$('.rol-c span');
 let turnoRol = 0;
 palabrasRol[0]?.classList.add('on');
@@ -420,8 +392,43 @@ if (!quieto && palabrasRol.length) setInterval(() => {
   entra.style.transition = 'none'; entra.classList.remove('va'); void entra.offsetWidth; entra.style.transition = ''; entra.classList.add('on');
 }, 1900);
 
+/* ---------- A PRUEBA (temporal): botón "Opciones" para comparar versiones ---------- */
+// Cada grupo pone un atributo en <html> (data-abre, data-foto); el CSS y el script hacen el resto.
+// Se puede abrir una combinación directa con ?o=2&f=1 (el número es la posición de la opción).
+const OPC = [
+  ['abre', 'o', 'Al abrir un proyecto', [['abajo', 'Hacia abajo'], ['fila', 'Hacia abajo, fotos en fila'], ['lado', 'Panel al lado'], ['tarjeta', 'Tarjeta al centro'], ['pagina', 'Página completa']]],
+  ['foto', 'f', 'Foto del inicio', [['actual', 'Actual'], ['saco', 'De saco']]],
+];
+const cajaPr = d.createElement('div'); cajaPr.className = 'pruebas'; cajaPr.setAttribute('data-lenis-prevent', '');
+cajaPr.innerHTML = `<div class="pr-p" hidden>${OPC.map(([k, , titulo, ops]) => `<h4>${titulo}</h4><div data-g="${k}">${ops.map(([v, n]) => `<button type="button" data-v="${v}" aria-pressed="false">${n}</button>`).join('')}</div>`).join('')}</div><button type="button" class="pr-b" aria-expanded="false">Opciones</button>`;
+d.body.append(cajaPr);
+const panelPr = $('.pr-p', cajaPr), botonPr = $('.pr-b', cajaPr);
+botonPr.addEventListener('click', () => { panelPr.hidden = !panelPr.hidden; botonPr.setAttribute('aria-expanded', String(!panelPr.hidden)); });
+function elige(k, v, anota) {
+  if (k === 'abre') { if (abiertaA >= 0) alterna(abiertaA); if (abiertaF >= 0) cierraFicha(); }
+  R.dataset[k] = v;
+  if (k === 'abre') filas.forEach(f => haciaAbajo() ? f.setAttribute('aria-expanded', 'false') : f.removeAttribute('aria-expanded'));
+  $$(`[data-g="${k}"] button`, cajaPr).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  if (!anota) return;
+  const u = new URL(location.href);
+  for (const [kk, p, , ops] of OPC) { const n = ops.findIndex(o => o[0] === R.dataset[kk]); if (n > 0) u.searchParams.set(p, n); else u.searchParams.delete(p); }
+  hist('replaceState', history.state, '', u);
+  medir(); lenis?.resize();
+}
+for (const [k, p, , ops] of OPC) elige(k, (ops[+q.get(p)] || ops[0])[0], false);
+cajaPr.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) elige(b.parentElement.dataset.g, b.dataset.v, true); });
+
 poner(idioma, false);
-{ const i = fichaDeHash(); if (i >= 0) abreFicha(i, null, false); }
+// Enlace directo a un proyecto (#/berri…): llega ya abierto
+{
+  const i = fichaDeHash();
+  if (i >= 0 && !haciaAbajo()) abreFicha(i, null, false);
+  else if (i >= 0) {
+    alterna(i, false);
+    const llega = () => { const y = Math.max(0, scrollY + obras[i].getBoundingClientRect().top - innerHeight * 0.1); lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y); };
+    llega(); addEventListener('load', llega, { once: true });
+  }
+}
 entrada();
 requestAnimationFrame(cuadro);
 window.__v2 = { lenis, poner };
