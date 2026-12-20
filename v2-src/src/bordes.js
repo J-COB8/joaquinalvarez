@@ -34,6 +34,15 @@ export function crearBorde(franja, fase = 0) {
     ctx.lineTo(W, sube ? H : 0); ctx.fill();
   }
 
+  // Onda calada: pinta solo el color de abajo, de la ola hacia abajo. Arriba queda transparente,
+  // así la franja puede ir encima del final de una sección y la ola corta lo que haya ahí (una foto).
+  function calada(p, y, color) {
+    const n = 72, f = y * 0.0045 + fase * 2.1;
+    ctx.fillStyle = `rgb(${color})`; ctx.beginPath(); ctx.moveTo(0, H);
+    for (let k = 0; k <= n; k++) ctx.lineTo(W * k / n, H * p * ola(k / n, f));
+    ctx.lineTo(W, H); ctx.fill();
+  }
+
   function horizonte(p, y, arriba, abajo) {
     ctx.fillStyle = `rgb(${arriba})`; ctx.fillRect(0, 0, W, H);
     const flecha = H * 0.6, Rg = (W * W / 4 + flecha * flecha) / (2 * flecha), cx = W / 2, cy = H * (0.05 + 0.3 * p) + Rg;
@@ -66,6 +75,7 @@ export function crearBorde(franja, fase = 0) {
     if (!W) return;
     ctx.clearRect(0, 0, W, H);
     if (e.forma === 'horizonte') horizonte(e.p, e.y, e.arriba, e.abajo);
+    else if (e.calada) calada(e.p, e.y, e.abajo);
     else if (e.p > 0.001) onda(e.p, e.y, e.sube ? e.abajo : e.arriba, e.sube);
   }
   return { medir, dibuja };

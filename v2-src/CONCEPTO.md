@@ -64,3 +64,16 @@ Joaquín eligió y se quitaron los botones de prueba (y su script del `<head>`):
   - Trabajo → "Sobre mí": **horizonte**, la sección azul asoma como un planeta de puntos que gira con el scroll.
   - "Sobre mí" → contacto: **onda**.
 - Las otras opciones que se probaron (curva, puntos, diagonal, columnas, recto) y los otros colores quedaron en el historial de git (`a6dedb6`).
+
+## Quinta ronda (2026-12-20)
+Fijo:
+- Textos: "Student, Entrepreneur & Creator"; "From Mexico. Studying around the world."; arriba a la izquierda el nombre completo.
+- El globo chico del inicio y su texto son un enlace a la ruta de "Sobre mí" (`#ruta`).
+- **Onda antes del contacto**: ahora va encima del final de "Sobre mí" y es calada (`data-calada`, `bordes.js`): la ola corta la foto. Antes la foto quedaba cortada en recto arriba de la ola.
+- **Ficha de proyecto**: al abrir un proyecto ya no se despliega un acordeón; la vista previa vuela y se vuelve la imagen de la página del proyecto (`#ficha`, dirección `#/berri`, `#/videos`, `#/acuna`, `#/consejo`), con más fotos y "siguiente proyecto". El texto sale de la misma lista (`.det`), no está duplicado.
+A prueba (temporal), botón "Opciones" (abajo a la izquierda; en teléfono, arriba). Cada grupo pone un atributo en `<html>` y se puede abrir directo con `?a=&h=&s=&r=`:
+- `data-area` — forma del área de proyectos: lista (actual), ruta, mosaico (bloques), carrusel.
+- `data-hover` — al poner el mouse en un proyecto (solo en lista): actual (cuadro), iris (círculo), ventana, ola, tira, capsula.
+- `data-sobre` — botón "Sobre mí": actual, izq, pastilla, sello, texto.
+- `data-rol` — cómo se describe en el inicio: actual, izq, cambia, pastillas, cinta.
+Al elegir: dejar una de cada grupo, y quitar el bloque "A PRUEBA" del CSS, el de `app.js` y las piezas extra del HTML (`.rol-c`, `.rol-p`, `.marq-t i`, `.cara`, `.sello`).
