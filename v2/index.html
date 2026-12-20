@@ -87,6 +87,10 @@ ul{ list-style:none; padding:0; }
 .hero-in{ position:absolute; inset:0; will-change:transform; }
 .hero-foto{ position:absolute; bottom:0; left:50%; height:83%; aspect-ratio:2265/1894; transform:translateX(-55.9%); }
 .hero-foto img{ width:100%; height:100%; }
+/* a prueba: segunda foto del inicio (de saco) */
+.hero-foto-b{ display:none; }
+html[data-foto="saco"] .hero-foto-b{ display:block; }
+html[data-foto="saco"] .hero-foto:not(.hero-foto-b){ display:none; }
 .js .hero-foto img{ transform:translateY(7%); transition:transform 1.3s var(--e); }
 .js.lista .hero-foto img{ transform:none; }
 .rol{ position:absolute; z-index:3; left:69%; top:35%; display:grid; grid-template-columns:auto 1fr; align-items:center; column-gap:clamp(12px,1.2vw,20px); font-size:clamp(19px,2.2vw,36px); line-height:1.3; }
@@ -477,7 +481,7 @@ html[data-area="carrusel"] .obras>li:hover .obra-img{ transform:translateY(-53%)
 <section class="hero" id="inicio">
   <h1 class="oculto">Joaquín Álvarez Mercado</h1>
   <div class="hero-in">
-    <picture class="hero-foto"><source media="(max-width:760px)" srcset="/v2/img/hero-760.webp" /><img src="/v2/img/hero.webp" width="1400" height="1171" alt="Joaquín Álvarez Mercado" fetchpriority="high" /></picture>
+    <picture class="hero-foto"><source media="(max-width:760px)" srcset="/v2/img/hero-760.webp" /><img src="/v2/img/hero.webp" width="1400" height="1171" alt="Joaquín Álvarez Mercado" fetchpriority="high" /></picture><picture class="hero-foto hero-foto-b"><source media="(max-width:760px)" srcset="/v2/img/hero-saco-760.webp" /><img src="/v2/img/hero-saco.webp" width="1811" height="1514" alt="Joaquín Álvarez Mercado" loading="lazy" /></picture>
     <div class="rol"><a class="rol-g" href="#ruta"><canvas class="g-mini" aria-hidden="true"></canvas><span class="rol-l" data-es="De México.&lt;br&gt; Estudio alrededor del mundo.">From Mexico.<br> Studying around the world.</span></a><p class="rol-t" data-es="Estudiante,&lt;br&gt;emprendedor y creador">Student,<br>Entrepreneur &amp; Creator</p><p class="rol-c" aria-hidden="true"><span data-es="Estudiante">Student</span><span data-es="Emprendedor">Entrepreneur</span><span data-es="Creador">Creator</span></p><ul class="rol-p" aria-hidden="true"><li data-es="Estudiante">Student</li><li data-es="Emprendedor">Entrepreneur</li><li data-es="Creador">Creator</li></ul></div>
     <div class="marq" aria-hidden="true"><div class="marq-t"><span>Joaquín Álvarez Mercado —<i data-es=" Estudiante, emprendedor y creador —"> Student, Entrepreneur &amp; Creator —</i></span><span>Joaquín Álvarez Mercado —<i data-es=" Estudiante, emprendedor y creador —"> Student, Entrepreneur &amp; Creator —</i></span><span>Joaquín Álvarez Mercado —<i data-es=" Estudiante, emprendedor y creador —"> Student, Entrepreneur &amp; Creator —</i></span></div></div>
   </div>

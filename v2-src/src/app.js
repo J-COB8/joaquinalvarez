@@ -382,13 +382,14 @@ function entrada() {
 
 
 /* ---------- A PRUEBA (temporal): botón "Opciones" para comparar versiones ---------- */
-// Cada grupo pone un atributo en <html> (data-area, data-hover, data-sobre, data-rol); el CSS hace el resto.
-// Se puede abrir una combinación directa con ?a=1&h=3&s=2&r=4 (el número es la posición de la opción).
+// Cada grupo pone un atributo en <html> (data-area, data-hover, data-sobre, data-rol, data-foto); el CSS hace el resto.
+// Se puede abrir una combinación directa con ?a=1&h=3&s=2&r=4&f=1 (el número es la posición de la opción).
 const OPC = [
   ['area', 'a', 'Proyectos: forma del área', [['lista', 'Lista (actual)'], ['ruta', 'Ruta'], ['mosaico', 'Bloques'], ['carrusel', 'Carrusel']]],
   ['hover', 'h', 'Al poner el mouse en un proyecto', [['actual', 'Cuadro (actual)'], ['iris', 'Círculo'], ['ventana', 'Ventana'], ['ola', 'Ola'], ['tira', 'Tira de fotos'], ['capsula', 'Cápsula']]],
   ['sobre', 's', 'Botón "Sobre mí"', [['actual', 'Bola (actual)'], ['izq', 'Bola a la izquierda'], ['pastilla', 'Pastilla con foto'], ['sello', 'Sello que gira'], ['texto', 'Solo texto']]],
   ['rol', 'r', 'Cómo me describo en el inicio', [['actual', 'Actual'], ['izq', 'A la izquierda'], ['cambia', 'Palabra que cambia'], ['pastillas', 'Pastillas'], ['cinta', 'En el nombre que corre']]],
+  ['foto', 'f', 'Foto del inicio', [['actual', 'Actual'], ['saco', 'De saco']]],
 ];
 const cajaPr = d.createElement('div'); cajaPr.className = 'pruebas'; cajaPr.setAttribute('data-lenis-prevent', '');
 cajaPr.innerHTML = `<div class="pr-p" hidden>${OPC.map(([k, , titulo, ops]) => `<h4>${titulo}</h4><div data-g="${k}">${ops.map(([v, n]) => `<button type="button" data-v="${v}" aria-pressed="false">${n}</button>`).join('')}</div>${k === 'hover' ? '<small>Solo con mouse y en la forma "Lista".</small>' : ''}`).join('')}</div><button type="button" class="pr-b" aria-expanded="false">Opciones</button>`;

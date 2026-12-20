@@ -76,4 +76,5 @@ A prueba (temporal), botón "Opciones" (abajo a la izquierda; en teléfono, arri
 - `data-hover` — al poner el mouse en un proyecto (solo en lista): actual (cuadro), iris (círculo), ventana, ola, tira, capsula.
 - `data-sobre` — botón "Sobre mí": actual, izq, pastilla, sello, texto.
 - `data-rol` — cómo se describe en el inicio: actual, izq, cambia, pastillas, cinta.
+- `data-foto` (`?f=`) — foto del inicio: actual (selfie de polo), saco (recorte de `foto-ancha.jpg`, la misma de la página principal; `v2/img/hero-saco.webp`). Recorte: `estudio/recorte/mascara.swift` + `mate.py` con el Python de Blender (tiene numpy).
 Al elegir: dejar una de cada grupo, y quitar el bloque "A PRUEBA" del CSS, el de `app.js` y las piezas extra del HTML (`.rol-c`, `.rol-p`, `.marq-t i`, `.cara`, `.sello`).
