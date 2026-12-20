@@ -11,12 +11,12 @@ const q = new URLSearchParams(location.search);
 const entre = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const suave = t => t * t * (3 - 2 * t);
 
-// Cada proyecto lleva en su panel la misma imagen que se ve al pasar el mouse, y después sus demás fotos.
+// Cada proyecto lleva en su panel la misma imagen que se ve al pasar el mouse.
 // (Se arma antes de leer los textos, para que lo copiado también cambie de idioma.)
 $$('.obras>li').forEach(li => {
-  const f = d.createElement('div'), mas = (li.dataset.mas || '').split(',').filter(Boolean);
-  f.className = mas.length ? 'det-f' : 'det-f sola';
-  f.innerHTML = `<div class="det-img">${$('.obra-img', li).innerHTML}</div>` + mas.map(s => `<img src="${s}" alt="" loading="lazy" />`).join('');
+  const f = d.createElement('div');
+  f.className = 'det-f';
+  f.innerHTML = `<div class="det-img">${$('.obra-img', li).innerHTML}</div>`;
   $('.det-in', li).prepend(f);
 });
 
@@ -42,7 +42,6 @@ function poner(l, guardar) {
   idioma = l === 'es' ? 'es' : 'en';
   R.lang = idioma;
   textos.forEach(e => { e.innerHTML = idioma === 'es' ? e.dataset.es : e.dataset.en; });
-  if (abiertaF >= 0) pintaFicha(abiertaF);
   $$('[data-l]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === idioma)));
   partir();
   if (guardar) { try { localStorage.setItem('idioma', idioma); } catch {} }
@@ -69,7 +68,7 @@ abreMenu.addEventListener('click', () => abrir(true, abreMenu));
 $('.velo').addEventListener('click', () => abrir(false));
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (R.classList.contains('menu-on')) abrir(false); else if (abiertaF >= 0) cierraFicha();
+  if (R.classList.contains('menu-on')) abrir(false);
 });
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const t = $(a.getAttribute('href'));
@@ -79,109 +78,52 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   ir(t);
 }));
 
-/* ---------- Trabajo: al picar un proyecto ---------- */
-// Elegido: se abre hacia abajo, y la tira que se veía bajo el mouse baja y se vuelve la imagen del panel.
-// A prueba (data-abre): fotos en fila, panel al lado, tarjeta al centro o página completa; esas tres usan la ficha.
-const filas = $$('.fila'), obras = $$('.obras>li');
-const ficha = $('#ficha'), vuela = $('.vuela'), principal = $('main'), barra = $('.arriba');
-let abiertaF = -1, abiertaA = -1, deDonde = null, cajaVuelo = null, finVuelo = 0;
+/* ---------- Trabajo: al picar un proyecto se abre hacia abajo ---------- */
+// La tira que se veía bajo el mouse baja y se vuelve la imagen del panel; una fila abierta a la vez.
+const filas = $$('.fila'), obras = $$('.obras>li'), vuela = $('.vuela');
+let abierta = -1, cajaVuelo = null, finVuelo = 0;
 // La dirección cambia con cada proyecto; si el navegador no deja tocar el historial (página incrustada), abre igual
 const hist = (que, ...a) => { try { history[que](...a); } catch {} };
-const haciaAbajo = () => R.dataset.abre === 'abajo' || R.dataset.abre === 'fila';
 const px_ = v => v.toFixed(1) + 'px';
 filas.forEach((f, i) => {
+  f.setAttribute('aria-expanded', 'false');
   f.addEventListener('mouseenter', () => obras[i].classList.add('enc'));
   f.addEventListener('mouseleave', () => obras[i].classList.remove('enc'));
-  f.addEventListener('click', () => haciaAbajo() ? alterna(i) : abreFicha(i, origenDe(obras[i])));
+  f.addEventListener('click', () => alterna(i));
 });
 
-// La caja que vuela: sale de `desde`, llega a `hasta` y al final deja ver la imagen de verdad (`caja`)
-function volar(caja, color, desde, hasta, padre) {
+// La caja que vuela dentro de la fila: sale de `desde`, llega a `hasta` y al final deja ver la imagen de verdad (`caja`)
+function volar(caja, desde, hasta, li) {
   const s = vuela.style;
   clearTimeout(finVuelo); if (cajaVuelo) cajaVuelo.style.visibility = '';
-  padre.append(vuela); vuela.classList.toggle('en', padre !== d.body);
+  li.append(vuela);
   cajaVuelo = caja; caja.style.visibility = 'hidden';
-  vuela.innerHTML = caja.innerHTML; s.setProperty('--c', color);
+  vuela.innerHTML = caja.innerHTML;
   s.transition = 'none'; s.display = 'grid'; s.left = px_(desde.left); s.top = px_(desde.top); s.width = px_(desde.width); s.height = px_(desde.height);
   void vuela.offsetWidth;
   s.transition = ''; s.left = px_(hasta.left); s.top = px_(hasta.top); s.width = px_(hasta.width); s.height = px_(hasta.height);
   finVuelo = setTimeout(() => { caja.style.visibility = ''; s.display = 'none'; cajaVuelo = null; }, 720);
 }
 
-/* Hacia abajo: una fila abierta a la vez */
 function alterna(i, vuelo = true) {
-  const li = obras[i], antes = abiertaA, abre = antes !== i;
+  const li = obras[i], antes = abierta, abre = antes !== i;
   const quita = antes >= 0 && antes < i ? $('.det', obras[antes]).offsetHeight : 0;   // lo que se cierra arriba sube esta fila
   if (antes >= 0) { obras[antes].classList.remove('abierta'); filas[antes].setAttribute('aria-expanded', 'false'); }
-  abiertaA = abre ? i : -1;
+  abierta = abre ? i : -1;
   hist('replaceState', history.state, '', location.pathname + location.search + (abre ? '#/' + li.dataset.id : ''));
   if (!abre) return;
   li.classList.add('abierta'); filas[i].setAttribute('aria-expanded', 'true');
   const caja = $('.det-img', li), a = li.getBoundingClientRect(), alto = filas[i].offsetHeight;
   if (vuelo && !quieto && li.classList.contains('enc') && caja.offsetWidth) {
     const b = caja.getBoundingClientRect();
-    volar(caja, '', { left: 0, top: 0, width: a.width, height: alto }, { left: b.left - a.left, top: b.top - a.top, width: b.width, height: b.height }, li);
+    volar(caja, { left: 0, top: 0, width: a.width, height: alto }, { left: b.left - a.left, top: b.top - a.top, width: b.width, height: b.height }, li);
   }
   // Si el panel no va a caber en pantalla, la página lo acompaña
   const arriba = a.top - quita, abajo = arriba + alto + $('.det-in', li).offsetHeight, vh = innerHeight;
   if (vuelo && (abajo > vh - 16 || arriba < 70)) { const y = Math.max(0, scrollY + arriba - vh * 0.1); lenis ? lenis.scrollTo(y, { duration: 1 }) : scrollTo(0, y); }
 }
 
-/* Ficha (panel al lado, tarjeta o página completa): la vista previa vuela y se vuelve su imagen */
-function pintaFicha(i) {
-  const li = obras[i], sig = obras[(i + 1) % obras.length], caja = $('.ficha-img'), [rol, ano] = $$('.fila>span', li);
-  $('#ficha-t').innerHTML = $('h3', li).innerHTML;
-  $('.ficha-r').innerHTML = rol.innerHTML; $('.ficha-a').textContent = ano.textContent;
-  caja.style.setProperty('--c', li.style.getPropertyValue('--c')); caja.innerHTML = $('.obra-img', li).innerHTML;
-  $('.ficha-p').innerHTML = $('.det-in>p', li).innerHTML;
-  $('.ficha-l').innerHTML = $('.det-in ul', li).innerHTML;
-  const a = $('.det-in a', li), ea = $('.ficha-e');
-  ea.hidden = !a; if (a) { ea.href = a.href; ea.textContent = a.textContent; }
-  $('.ficha-g').innerHTML = (li.dataset.mas || '').split(',').filter(Boolean).map(s => `<img src="${s}" alt="" loading="lazy" />`).join('');
-  const bs = $('.ficha-s');
-  bs.style.setProperty('--c', sig.style.getPropertyValue('--c')); bs.style.setProperty('--t', sig.style.getPropertyValue('--t'));
-  $('span', bs).innerHTML = $('h3', sig).innerHTML;
-}
-// De dónde sale la imagen: de la tira que se ve bajo el mouse (en teléfono, de la foto); si no hay, del nombre del proyecto
-function origenDe(li) {
-  const t = $(':scope>.obra-img', li), r = t.getBoundingClientRect();
-  const seVe = (li.classList.contains('enc') || getComputedStyle(t).clipPath === 'none') && r.width > 40 && r.height > 40;
-  const o = seVe ? r : $('h3', li).getBoundingClientRect();
-  return { left: o.left, top: o.top, width: o.width, height: o.height };
-}
-function abreFicha(i, desde, empuja = true) {
-  if (abiertaF < 0) deDonde = d.activeElement;
-  pintaFicha(i); abiertaF = i;
-  ficha.hidden = false; ficha.scrollTop = 0;
-  R.classList.add('ficha-on'); principal.inert = barra.inert = true; lenis?.stop();
-  if (empuja) hist('pushState', { ficha: i }, '', '#/' + obras[i].dataset.id);
-  const caja = $('.ficha-img');
-  if (desde && !quieto) volar(caja, obras[i].style.getPropertyValue('--c'), desde, caja.getBoundingClientRect(), d.body);
-  requestAnimationFrame(() => ficha.classList.add('on'));
-  setTimeout(() => $('.ficha-x').focus({ preventScroll: true }), 80);
-}
-function cierraFicha(atras = true) {
-  if (abiertaF < 0) return;
-  abiertaF = -1; ficha.classList.remove('on'); R.classList.remove('ficha-on');
-  principal.inert = barra.inert = false; lenis?.start();
-  setTimeout(() => { if (abiertaF < 0) ficha.hidden = true; }, 420);
-  deDonde?.focus?.({ preventScroll: true }); deDonde = null;
-  if (atras) { if (history.state && 'ficha' in history.state) hist('back'); else hist('replaceState', null, '', location.pathname + location.search); }
-}
-const fichaDeHash = () => obras.findIndex(li => '#/' + li.dataset.id === location.hash);
-addEventListener('popstate', () => { if (haciaAbajo()) return; const i = fichaDeHash(); if (i >= 0) abreFicha(i, null, false); else cierraFicha(false); });
-$('.ficha-x').addEventListener('click', () => cierraFicha());
-$('.ficha-velo').addEventListener('click', () => cierraFicha());
-$('.ficha-s').addEventListener('click', () => {
-  const n = (abiertaF + 1) % obras.length;
-  ficha.classList.remove('on');
-  setTimeout(() => {
-    if (abiertaF < 0) return;
-    pintaFicha(n); abiertaF = n; ficha.scrollTop = 0;
-    hist('replaceState', { ficha: n }, '', '#/' + obras[n].dataset.id);
-    ficha.classList.add('on');
-  }, 300);
-});
+const obraDeHash = () => obras.findIndex(li => '#/' + li.dataset.id === location.hash);
 
 /* ---------- Botones con imán ---------- */
 if (fino && !quieto) $$('[data-iman]').forEach(el => {
@@ -355,7 +297,7 @@ function cuadro(t) {
 const pre = $('.pre');
 function listo() { R.classList.add('lista'); }
 function entrada() {
-  if (!pre || quieto || q.has('sinpre') || fichaDeHash() >= 0) { pre?.remove(); listo(); return; }
+  if (!pre || quieto || q.has('sinpre') || obraDeHash() >= 0) { pre?.remove(); listo(); return; }
   lenis?.stop();
   const saludo = $('#saludo'), g = crearGlobo($('.g-pre'), { radio: 0.96, lugares: LUGARES });
   const pasos = [['Hola', -100.9, 6, 480], ['नमस्ते', 78.5, -2, 480], ['你好', 121.5, 8, 400]];   // saludo, vista (el lugar queda arriba de la palabra), duración
@@ -392,38 +334,11 @@ if (!quieto && palabrasRol.length) setInterval(() => {
   entra.style.transition = 'none'; entra.classList.remove('va'); void entra.offsetWidth; entra.style.transition = ''; entra.classList.add('on');
 }, 1900);
 
-/* ---------- A PRUEBA (temporal): botón "Opciones" para comparar versiones ---------- */
-// Cada grupo pone un atributo en <html> (data-abre, data-foto); el CSS y el script hacen el resto.
-// Se puede abrir una combinación directa con ?o=2&f=1 (el número es la posición de la opción).
-const OPC = [
-  ['abre', 'o', 'Al abrir un proyecto', [['abajo', 'Hacia abajo'], ['fila', 'Hacia abajo, fotos en fila'], ['lado', 'Panel al lado'], ['tarjeta', 'Tarjeta al centro'], ['pagina', 'Página completa']]],
-  ['foto', 'f', 'Foto del inicio', [['actual', 'Actual'], ['saco', 'De saco']]],
-];
-const cajaPr = d.createElement('div'); cajaPr.className = 'pruebas'; cajaPr.setAttribute('data-lenis-prevent', '');
-cajaPr.innerHTML = `<div class="pr-p" hidden>${OPC.map(([k, , titulo, ops]) => `<h4>${titulo}</h4><div data-g="${k}">${ops.map(([v, n]) => `<button type="button" data-v="${v}" aria-pressed="false">${n}</button>`).join('')}</div>`).join('')}</div><button type="button" class="pr-b" aria-expanded="false">Opciones</button>`;
-d.body.append(cajaPr);
-const panelPr = $('.pr-p', cajaPr), botonPr = $('.pr-b', cajaPr);
-botonPr.addEventListener('click', () => { panelPr.hidden = !panelPr.hidden; botonPr.setAttribute('aria-expanded', String(!panelPr.hidden)); });
-function elige(k, v, anota) {
-  if (k === 'abre') { if (abiertaA >= 0) alterna(abiertaA); if (abiertaF >= 0) cierraFicha(); }
-  R.dataset[k] = v;
-  if (k === 'abre') filas.forEach(f => haciaAbajo() ? f.setAttribute('aria-expanded', 'false') : f.removeAttribute('aria-expanded'));
-  $$(`[data-g="${k}"] button`, cajaPr).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
-  if (!anota) return;
-  const u = new URL(location.href);
-  for (const [kk, p, , ops] of OPC) { const n = ops.findIndex(o => o[0] === R.dataset[kk]); if (n > 0) u.searchParams.set(p, n); else u.searchParams.delete(p); }
-  hist('replaceState', history.state, '', u);
-  medir(); lenis?.resize();
-}
-for (const [k, p, , ops] of OPC) elige(k, (ops[+q.get(p)] || ops[0])[0], false);
-cajaPr.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) elige(b.parentElement.dataset.g, b.dataset.v, true); });
-
 poner(idioma, false);
 // Enlace directo a un proyecto (#/berri…): llega ya abierto
 {
-  const i = fichaDeHash();
-  if (i >= 0 && !haciaAbajo()) abreFicha(i, null, false);
-  else if (i >= 0) {
+  const i = obraDeHash();
+  if (i >= 0) {
     alterna(i, false);
     const llega = () => { const y = Math.max(0, scrollY + obras[i].getBoundingClientRect().top - innerHeight * 0.1); lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y); };
     llega(); addEventListener('load', llega, { once: true });

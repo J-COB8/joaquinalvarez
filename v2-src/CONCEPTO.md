@@ -95,3 +95,7 @@ Al picar un proyecto se abre hacia abajo: la tira que se veía bajo el mouse baj
 - `.sobre-in` mide al menos 117vh para que el cuadro detenido sea azul completo (100vh + los 17vh de la ola).
 - La ruta avanza con lo que la página ha bajado durante la pausa; el último 14 % es un respiro con la ruta completa.
 - Con movimiento reducido no hay pausa (la clase `pin` no se pone).
+
+## Séptima ronda (2026-12-20, noche)
+
+Se cerraron las últimas opciones: al picar un proyecto abre **hacia abajo** y la foto del inicio es **la actual** (habrá fotos nuevas después). Se quitó el botón "Opciones", la ficha (panel al lado, tarjeta, página completa), la fila de fotos y la foto de saco; todo eso vive en el commit `ac299a8`. En computadora, el título y el texto de "Con honor, México" suben 8vh durante la pausa (`.pin .sobre-t`).

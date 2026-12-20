@@ -94,10 +94,6 @@ ul{ list-style:none; padding:0; }
 .hero-in{ position:absolute; inset:0; will-change:transform; }
 .hero-foto{ position:absolute; bottom:0; left:50%; height:83%; aspect-ratio:2265/1894; transform:translateX(-55.9%); }
 .hero-foto img{ width:100%; height:100%; }
-/* a prueba: segunda foto del inicio (de saco) */
-.hero-foto-b{ display:none; }
-html[data-foto="saco"] .hero-foto-b{ display:block; }
-html[data-foto="saco"] .hero-foto:not(.hero-foto-b){ display:none; }
 .js .hero-foto img{ transform:translateY(7%); transition:transform 1.3s var(--e); }
 .js.lista .hero-foto img{ transform:none; }
 .rol{ position:absolute; z-index:3; left:69%; top:35%; display:grid; grid-template-columns:auto 1fr; align-items:center; column-gap:clamp(12px,1.2vw,20px); font-size:clamp(19px,2.2vw,36px); line-height:1.3; }
@@ -166,14 +162,6 @@ html:not(.js) .det{ grid-template-rows:1fr; } html:not(.js) .det>div{ visibility
 .det-img{ display:grid; place-items:center; aspect-ratio:4/3; background:var(--c); overflow:hidden; }
 .det-img img{ width:78%; max-height:78%; object-fit:cover; }
 .det-img p{ font-size:clamp(24px,2.8vw,44px); line-height:1.1; padding:10%; color:var(--mar); letter-spacing:-.02em; }
-.det-f>img{ display:none; }
-/* a prueba: "hacia abajo, fotos en fila" */
-html[data-abre="fila"] .det-in{ grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); }
-html[data-abre="fila"] .det-f{ grid-column:1/-1; grid-row:auto; display:flex; gap:clamp(10px,1.2vw,20px); overflow-x:auto; scrollbar-width:none; margin-bottom:clamp(6px,1.6vh,20px); }
-html[data-abre="fila"] .det-f::-webkit-scrollbar{ display:none; }
-html[data-abre="fila"] .det-f>*{ flex:none; height:clamp(220px,36vh,380px); }
-html[data-abre="fila"] .det-f>img{ display:block; width:auto; max-width:none; }
-html[data-abre="fila"] .det-in>p{ grid-column:1; }
 .obra-img{ display:none; }
 .mas{ display:flex; justify-content:center; padding-top:clamp(44px,9vh,90px); }
 .pastilla{ display:inline-block; padding:1.25em 2.3em; border:1px solid var(--linea); border-radius:99px; text-decoration:none; background:none; position:relative; overflow:hidden; isolation:isolate; transition:color .4s,border-color .4s; }
@@ -196,6 +184,7 @@ html[data-abre="fila"] .det-in>p{ grid-column:1; }
 .pin .sobre-pin::after{ content:""; display:block; height:var(--pin,120vh); }   /* el tramo en que se queda quieta (va dentro de la caja: lo pegajoso no entra al relleno) */
 .pin .sobre{ position:sticky; top:calc(100vh - var(--azul,126vh)); }
 .pin .sobre-in{ min-height:117vh; }
+@media (min-width:761px){ .pin .sobre-t{ padding-bottom:calc(clamp(60px,13vh,150px) + 17vh); } }   /* título y texto un poco arriba del borde, sin llegar al centro */
 .sobre{ position:relative; z-index:1; background:var(--tinta); color:var(--papel); overflow:hidden; }
 .sobre-in{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:4vw; padding:clamp(40px,9vh,110px) calc(var(--m) + 9vw) 0; align-items:end; }
 .sobre-t{ padding-bottom:calc(clamp(60px,13vh,150px) + 9vh); }
@@ -253,12 +242,9 @@ html:not(.js) .paradas{ display:none; }
   .fila{ grid-template-columns:1fr auto; padding:0 0 14px; gap:10px 16px; border-bottom:1px solid var(--linea); }
   .fila h3{ grid-column:1/-1; font-size:38px; padding-bottom:12px; border-bottom:1px solid var(--linea); }
   .fila{ border-bottom:0; }
-  .det-in,html[data-abre="fila"] .det-in{ grid-template-columns:1fr; padding:14px 0 0; gap:18px; }
+  .det-in{ grid-template-columns:1fr; padding:14px 0 0; gap:18px; }
   .det-f{ display:none; }
   .det-in>p,.det-in>div:not(.det-f){ grid-column:1; }
-  html[data-abre="fila"] .det-f{ margin:0; }
-  html[data-abre="fila"] .det-f.sola,html[data-abre="fila"] .det-f .det-img{ display:none; }
-  html[data-abre="fila"] .det-f>*{ height:200px; }
   .sobre-in{ grid-template-columns:1fr; padding:44px var(--m) 0; }
   .sobre-pin{ --pin:100vh; }
   .pin .sobre-in{ padding-bottom:19vh; }   /* en teléfono la figura sube, para que el mundo se vea entero mientras gira */
@@ -272,88 +258,16 @@ html:not(.js) .paradas{ display:none; }
   .pie{ margin:0; padding:70px 0 26px; }
 }
 
-/* 6. Ficha de proyecto: la vista previa crece y se vuelve la página del proyecto */
-.ficha{ position:fixed; inset:0; z-index:70; overflow-y:auto; overscroll-behavior:contain; background:var(--papel); color:var(--tinta); opacity:0; transition:opacity .4s; }
-.ficha[hidden]{ display:none; }
-.ficha.on{ opacity:1; }
-.ficha-in{ min-height:100%; display:flex; flex-direction:column; padding:clamp(18px,2.6vw,38px) var(--m) 0; }
-.ficha-x{ background:none; border:0; padding:8px 4px; cursor:pointer; position:relative; }
-.ficha-m{ padding:0 9vw; }
-.ficha h2{ font-size:clamp(46px,9.4vw,170px); line-height:1; letter-spacing:-.04em; margin-top:clamp(36px,8vh,100px); transform:translateY(40px); transition:transform .8s var(--e); }
-.ficha.on h2{ transform:none; }
-.ficha-d{ display:flex; gap:1.6em; color:var(--gris); margin-top:clamp(12px,2vh,22px); }
-.ficha-img,.vuela{ place-items:center; background:var(--c); overflow:hidden; }
-.ficha-img{ display:grid; margin-top:clamp(28px,6vh,70px); aspect-ratio:2/1; }
-.ficha-img img,.vuela img{ width:78%; max-height:78%; object-fit:cover; }
-.ficha-img p,.vuela p{ font-size:clamp(26px,4vw,64px); line-height:1.1; padding:8%; color:var(--mar); letter-spacing:-.02em; }
-.vuela{ position:fixed; z-index:75; display:none; pointer-events:none; transition:left .7s var(--e),top .7s var(--e),width .7s var(--e),height .7s var(--e); }
-.vuela.en{ position:absolute; z-index:1; }
-.vuela.en>*{ animation:asoma .5s .1s both; }
+/* 6. La caja que vuela: la tira del proyecto baja y se vuelve la imagen de su panel */
+.vuela{ position:absolute; z-index:1; display:none; place-items:center; background:var(--c); overflow:hidden; pointer-events:none; transition:left .7s var(--e),top .7s var(--e),width .7s var(--e),height .7s var(--e); }
+.vuela img{ width:78%; max-height:78%; object-fit:cover; }
+.vuela p{ font-size:clamp(24px,2.8vw,44px); line-height:1.1; padding:10%; color:var(--mar); letter-spacing:-.02em; }
+.vuela>*{ animation:asoma .5s .1s both; }
 @keyframes asoma{ from{ opacity:0; } }
-.ficha-c{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(24px,6vw,100px); padding:clamp(40px,9vh,110px) 0; }
-.ficha-p{ font-size:clamp(22px,2.4vw,38px); line-height:1.28; letter-spacing:-.012em; max-width:18em; }
-.ficha-l li{ padding:13px 0; border-top:1px solid var(--linea); max-width:30em; }
-.ficha-l li:first-child{ border-top:0; padding-top:0; }
-.ficha-e{ margin-top:22px; } .ficha-e[hidden]{ display:none; }
-.ficha-g{ display:flex; gap:clamp(10px,1.2vw,20px); overflow-x:auto; scrollbar-width:none; padding-bottom:clamp(50px,10vh,120px); }
-.ficha-g:empty{ display:none; }
-.ficha-g::-webkit-scrollbar{ display:none; }
-.ficha-g img{ flex:none; height:clamp(240px,40vh,440px); width:auto; max-width:none; }
-.ficha-s{ display:block; width:calc(100% + var(--m) * 2); margin:auto calc(var(--m) * -1) 0; padding:clamp(40px,9vh,100px) calc(var(--m) + 9vw); border:0; background:var(--c); color:var(--t); text-align:left; cursor:pointer; }
-.ficha-s small{ display:block; font-size:14px; opacity:.7; margin-bottom:10px; }
-.ficha-s span{ display:block; font-size:clamp(40px,7vw,120px); line-height:1.02; letter-spacing:-.035em; transition:transform .5s var(--e); }
-@media (hover:hover){ .ficha-s:hover span{ transform:translateX(18px); } }
-.ficha-on .ham{ transform:scale(0); }
-@media (max-width:760px){
-  .ficha-m{ padding:0; }
-  .ficha-img{ aspect-ratio:1; }
-  .ficha-c{ grid-template-columns:1fr; padding:36px 0 44px; }
-  .ficha-s{ padding:44px var(--m); }
-}
-
-/* ============ A PRUEBA (temporal): versiones que se cambian con el botón "Opciones" ============ */
-.pruebas{ position:fixed; z-index:65; left:14px; bottom:14px; font-size:13px; line-height:1.3; color:var(--tinta); }
-.pr-b{ border:1px solid var(--tinta); background:var(--papel); border-radius:99px; padding:.6em 1.1em; cursor:pointer; box-shadow:0 2px 14px rgb(var(--tinta-rgb)/.2); }
-.pr-p{ position:absolute; left:0; bottom:calc(100% + 8px); width:min(340px,calc(100vw - 28px)); max-height:calc(100vh - 90px); overflow:auto; background:var(--papel); border:1px solid var(--tinta); border-radius:14px; padding:14px; box-shadow:0 8px 30px rgb(var(--tinta-rgb)/.24); }
-.pr-p[hidden]{ display:none; }
-.pr-p h4{ font-weight:600; font-size:12px; margin:14px 0 6px; }
-.pr-p h4:first-child{ margin-top:0; }
-.pr-p div{ display:flex; flex-wrap:wrap; gap:5px; }
-.pr-p button{ border:1px solid rgb(var(--tinta-rgb)/.35); background:none; border-radius:99px; padding:.4em .85em; cursor:pointer; }
-.pr-p button[aria-pressed="true"]{ background:var(--tinta); color:var(--papel); border-color:var(--tinta); }
-.pr-p small{ display:block; color:var(--gris); margin-top:5px; }
-@media (max-width:760px){ .pruebas{ bottom:auto; top:58px; } .pr-p{ bottom:auto; top:calc(100% + 8px); max-height:calc(100vh - 130px); } }
-
-/* --- Al abrir un proyecto: otras formas (usan la ficha) --- */
-.ficha-velo{ position:fixed; inset:0; z-index:69; background:rgb(var(--tinta-rgb)/.5); opacity:0; pointer-events:none; transition:opacity .4s; }
-html:is([data-abre="lado"],[data-abre="tarjeta"]).ficha-on .ficha-velo{ opacity:1; pointer-events:auto; }
-html:is([data-abre="lado"],[data-abre="tarjeta"]) .ficha-m{ padding:0; }
-html:is([data-abre="lado"],[data-abre="tarjeta"]) .ficha-g{ padding-bottom:clamp(30px,6vh,60px); }
-html:is([data-abre="lado"],[data-abre="tarjeta"]) .ficha-s{ padding:clamp(26px,5vh,48px) var(--m); }
-/* Panel al lado */
-html[data-abre="lado"] .ficha{ --m:clamp(20px,2.6vw,40px); left:auto; width:min(640px,100%); }
-html[data-abre="lado"] .ficha h2{ font-size:clamp(38px,4.4vw,68px); margin-top:clamp(24px,5vh,56px); }
-html[data-abre="lado"] .ficha-img{ aspect-ratio:4/3; margin-top:clamp(20px,4vh,40px); }
-html[data-abre="lado"] .ficha-c{ grid-template-columns:1fr; gap:24px; padding:clamp(28px,5vh,50px) 0; }
-html[data-abre="lado"] .ficha-p{ font-size:clamp(19px,1.6vw,24px); }
-html[data-abre="lado"] .ficha-g img{ height:clamp(180px,26vh,260px); }
-html[data-abre="lado"] .ficha-s span{ font-size:clamp(30px,3.4vw,52px); }
-/* Tarjeta al centro */
-html[data-abre="tarjeta"] .ficha{ --m:clamp(20px,3vw,48px); inset:auto; left:50%; top:50%; width:min(1040px,calc(100vw - 32px)); max-height:calc(100vh - 48px); max-height:calc(100dvh - 48px); transform:translate(-50%,-50%); border-radius:clamp(14px,1.6vw,24px); }
-html[data-abre="tarjeta"] .ficha h2{ font-size:clamp(40px,6vw,96px); margin-top:clamp(20px,4vh,48px); }
-html[data-abre="tarjeta"] .ficha-img{ aspect-ratio:21/9; }
-html[data-abre="tarjeta"] .ficha-c{ padding:clamp(28px,5vh,56px) 0; }
-html[data-abre="tarjeta"] .ficha-p{ font-size:clamp(20px,1.9vw,28px); }
-html[data-abre="tarjeta"] .ficha-g img{ height:clamp(180px,28vh,300px); }
-html[data-abre="tarjeta"] .ficha-s span{ font-size:clamp(30px,4vw,60px); }
-@media (max-width:760px){
-  html[data-abre="tarjeta"] .ficha{ width:calc(100vw - 20px); max-height:calc(100dvh - 32px); }
-  html[data-abre="tarjeta"] .ficha-img{ aspect-ratio:4/3; }
-}
 
 @media (prefers-reduced-motion:reduce){
   .pre{ display:none !important; }
-  .sello,.obra-img::after,.vuela.en>*{ animation:none !important; }
+  .sello,.obra-img::after,.vuela>*{ animation:none !important; }
   *,*::before,*::after{ transition-duration:.01s !important; }
   .js .pal .w span,.js .hero-foto img{ transform:none; }
 }
@@ -400,7 +314,7 @@ html[data-abre="tarjeta"] .ficha-s span{ font-size:clamp(30px,4vw,60px); }
 <section class="hero" id="inicio">
   <h1 class="oculto">Joaquín Álvarez Mercado</h1>
   <div class="hero-in">
-    <picture class="hero-foto"><source media="(max-width:760px)" srcset="/v2/img/hero-760.webp" /><img src="/v2/img/hero.webp" width="1400" height="1171" alt="Joaquín Álvarez Mercado" fetchpriority="high" /></picture><picture class="hero-foto hero-foto-b"><source media="(max-width:760px)" srcset="/v2/img/hero-saco-760.webp" /><img src="/v2/img/hero-saco.webp" width="1811" height="1514" alt="Joaquín Álvarez Mercado" loading="lazy" /></picture>
+    <picture class="hero-foto"><source media="(max-width:760px)" srcset="/v2/img/hero-760.webp" /><img src="/v2/img/hero.webp" width="1400" height="1171" alt="Joaquín Álvarez Mercado" fetchpriority="high" /></picture>
     <div class="rol"><a class="rol-g" href="#ruta"><canvas class="g-mini" aria-hidden="true"></canvas><span class="rol-l" data-es="De México.&lt;br&gt; Estudio alrededor del mundo.">From Mexico.<br> Studying around the world.</span></a><p class="rol-t" data-es="Estudiante,&lt;br&gt;emprendedor y creador">Student,<br>Entrepreneur &amp; Creator</p><p class="rol-c" aria-hidden="true"><span data-es="Estudiante">Student</span><span data-es="Emprendedor">Entrepreneur</span><span data-es="Creador">Creator</span></p></div>
     <div class="marq" aria-hidden="true"><div class="marq-t"><span>Joaquín Álvarez Mercado —</span><span>Joaquín Álvarez Mercado —</span><span>Joaquín Álvarez Mercado —</span></div></div>
   </div>
@@ -506,20 +420,6 @@ html[data-abre="tarjeta"] .ficha-s span{ font-size:clamp(30px,4vw,60px); }
 </footer>
 </main>
 
-<div class="ficha-velo"></div>
-<div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-t" data-lenis-prevent hidden>
-  <div class="ficha-in">
-    <div class="ficha-b"><button type="button" class="ficha-x punto" data-es="Volver al trabajo">Back to work</button></div>
-    <div class="ficha-m">
-      <h2 id="ficha-t"></h2>
-      <p class="ficha-d"><span class="ficha-r"></span><span class="ficha-a"></span></p>
-      <div class="ficha-img"></div>
-      <div class="ficha-c"><p class="ficha-p"></p><div><ul class="ficha-l"></ul><a class="pastilla ficha-e" target="_blank" rel="noopener" hidden></a></div></div>
-      <div class="ficha-g"></div>
-    </div>
-    <button type="button" class="ficha-s"><small data-es="Siguiente proyecto">Next project</small><span></span></button>
-  </div>
-</div>
 <div class="vuela" aria-hidden="true"></div>
 
 <script type="module" src="/v2/app.js"></script>
