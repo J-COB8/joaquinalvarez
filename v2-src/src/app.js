@@ -199,7 +199,7 @@ if (fino && !quieto && mundo) {
   const radio = e => { const c = lienzoMundo.getBoundingClientRect(), rr = c.width / 2 * 0.78; return Math.hypot(e.clientX - c.left - c.width / 2, e.clientY - c.top - c.height / 2) < rr ? rr : 0; };
   let ux = 0, uy = 0, rr = 1;
   sobre.addEventListener('pointerdown', e => {
-    rr = radio(e); if (!rr || e.button) return;
+    rr = radio(e); if (!rr || e.button || e.target.closest('a')) return;   // un enlace encima del globo sigue siendo enlace
     tirando = true; ux = e.clientX; uy = e.clientY; sobre.setPointerCapture(e.pointerId); sobre.classList.add('tirando'); e.preventDefault();
   });
   sobre.addEventListener('pointermove', e => {

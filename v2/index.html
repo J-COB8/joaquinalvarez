@@ -62,7 +62,7 @@ ul{ list-style:none; padding:0; }
 .entra::before,.bola:focus-visible::before,.pastilla:focus-visible::before{ transform:none; transition:transform .55s var(--e); }
 .sale::before{ transform:translateY(-76%); transition:transform .5s var(--e); }
 .bola.entra,.bola:focus-visible{ color:var(--tinta); }
-/* Botón "Sobre mí": un sello que gira con la cara al centro (el texto queda para lectores de pantalla) */
+/* Botón "Creador": un sello que gira con la cara al centro (el texto queda para lectores de pantalla) */
 .bola.sobre-b{ --d:clamp(150px,13vw,200px); --relleno:var(--papel); }
 .sobre-b .sello{ position:absolute; inset:0; width:100%; height:100%; animation:gira 18s linear infinite; }
 .sello text{ font-size:19px; fill:currentColor; }
@@ -188,7 +188,7 @@ html:not(.js) .det{ grid-template-rows:1fr; } html:not(.js) .det>div{ visibility
 .hero>.curva,.curva[data-calada]{ position:absolute; z-index:5; left:0; right:0; bottom:-1px; background:none; pointer-events:none; }
 .curva[data-calada]{ z-index:3; }
 
-/* 4. Sobre mí */
+/* 4. Creador (la pantalla azul; antes "Con honor, México") */
 /* Se queda quieta con la pantalla toda azul mientras el scroll gira el mundo; al terminar la ruta, la página sigue bajando.
    --azul (lo pone el script) es el alto de la sección sin la ola de abajo: se detiene justo antes de que asome el naranja. */
 .sobre-pin{ position:relative; }
@@ -200,10 +200,21 @@ html:not(.js) .det{ grid-template-rows:1fr; } html:not(.js) .det>div{ visibility
 .sobre{ position:relative; z-index:1; background:var(--tinta); color:var(--papel); overflow:hidden; }
 .sobre-in{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:4vw; padding:clamp(40px,9vh,110px) calc(var(--m) + 9vw) 0; align-items:end; }
 .sobre-t{ padding-bottom:calc(clamp(60px,13vh,150px) + 9vh); }
-.sobre h2{ font-size:clamp(44px,6.6vw,112px); line-height:1.02; letter-spacing:-.035em; margin-bottom:clamp(28px,6vh,64px); }
-.sobre-t>p{ max-width:27em; font-size:clamp(17px,1.5vw,23px); line-height:1.42; }
-.sobre-t>p+p{ margin-top:.9em; color:rgb(var(--papel-rgb)/.72); }
+.sobre h2{ font-size:clamp(44px,5.6vw,96px); line-height:1.02; letter-spacing:-.035em; margin-bottom:clamp(18px,3.4vh,40px); white-space:nowrap; }
+.sobre-t>p{ max-width:27em; font-size:clamp(16px,1.3vw,21px); line-height:1.4; }
+.sobre-t>p+p{ margin-top:.6em; color:rgb(var(--papel-rgb)/.72); }
 .sobre-t{ position:relative; z-index:1; }
+/* Los videos: tres portadas verticales, cada una abre su reel */
+.cortos{ list-style:none; padding:0; margin:clamp(18px,3.2vh,34px) 0 0; display:flex; gap:clamp(10px,1.1vw,18px); --alto:clamp(170px,27vh,270px); }
+.cortos li{ width:calc(var(--alto)*9/16); }
+.cortos a{ display:block; text-decoration:none; font-size:13px; line-height:1.35; }
+.cortos img{ width:100%; height:auto; aspect-ratio:9/16; object-fit:cover; margin-bottom:9px; transition:transform .6s var(--e); }
+.cortos b{ display:block; font-weight:440; }
+.cortos span{ display:block; color:rgb(var(--papel-rgb)/.72); white-space:nowrap; }
+@media (hover:hover){ .cortos a:hover img{ transform:translateY(-6px); } }
+.cortos a:focus-visible{ outline:2px solid var(--mar); outline-offset:4px; }
+.redes{ display:flex; flex-wrap:wrap; gap:10px; margin-top:clamp(16px,2.8vh,28px); }
+.redes .pastilla{ padding:.8em 1.5em; font-size:15px; border-color:rgb(var(--papel-rgb)/.42); --relleno:var(--mar); --sobre:var(--tinta); }
 .figura{ position:relative; align-self:end; justify-self:center; width:min(100%,330px); will-change:transform; }
 .g-mundo{ position:absolute; z-index:-1; left:50%; top:-7%; width:clamp(430px,48vw,720px); aspect-ratio:1; transform:translateX(-50%); pointer-events:none; }
 .paradas{ list-style:none; padding:0; margin:0; }
@@ -261,6 +272,7 @@ html:not(.js) .paradas{ display:none; }
   .sobre-pin{ --pin:100vh; }
   .pin .sobre-in{ padding-bottom:19vh; }   /* en teléfono la figura sube, para que el mundo se vea entero mientras gira */
   .sobre-t{ padding-bottom:40px; }
+  .cortos{ --alto:auto; } .cortos li{ flex:1; width:auto; min-width:0; }
   .figura{ width:50%; }
   .g-mundo{ width:96vw; top:-5%; }
   .figura img{ margin-bottom:-96%; }
@@ -293,7 +305,7 @@ html:not(.js) .paradas{ display:none; }
   <a href="#inicio" class="punto nom" data-iman=".3">© Joaquín<span class="nom-x"><span> Álvarez Mercado</span></span></a>
   <nav aria-label="Main">
     <a href="#trabajo" class="punto" data-iman=".3" data-es="Trabajo">Work</a>
-    <a href="#sobre" class="punto" data-iman=".3" data-es="Sobre mí">About</a>
+    <a href="#sobre" class="punto" data-iman=".3" data-es="Creador">Creator</a>
     <a href="#contacto" class="punto" data-iman=".3" data-es="Contacto">Contact</a>
     <div class="idioma"><button type="button" data-l="en" aria-pressed="true" aria-label="English">EN</button><span aria-hidden="true">/</span><button type="button" data-l="es" aria-pressed="false" aria-label="Español">ES</button></div>
   </nav>
@@ -308,7 +320,7 @@ html:not(.js) .paradas{ display:none; }
     <nav>
       <a href="#inicio" data-es="Inicio">Home</a>
       <a href="#trabajo" data-es="Trabajo">Work</a>
-      <a href="#sobre" data-es="Sobre mí">About</a>
+      <a href="#sobre" data-es="Creador">Creator</a>
       <a href="#contacto" data-es="Contacto">Contact</a>
     </nav>
   </div>
@@ -335,10 +347,10 @@ html:not(.js) .paradas{ display:none; }
 
 <div class="claro">
 <section class="intro">
-  <h2 class="pal" data-es="No vengo a venderte nada. Esto es lo que llevo hecho, y sigo en eso.">I’m not here to sell you anything. This is the work so far, and I’m still at it.</h2>
+  <h2 class="pal" data-es="Impulso mis negocios con IA, y te regalo cada herramienta que uso.">I grow my businesses with AI, and I give away every tool I use.</h2>
   <div class="intro-b">
-    <p class="pal" data-es="Estudio tecnología y negocios en TETR, llevo la logística y lo digital de Berri en India, y hago videos sobre cómo ganan dinero las empresas.">I study technology and business at TETR, run logistics and digital for Berri in India, and make videos about how companies make money.</p>
-    <div class="salto" data-par="-.1"><a class="bola sobre-b" href="#sobre" data-iman=".4"><svg class="sello" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="aro" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs><text><textPath href="#aro" textLength="496" data-es="Sobre mí — Sobre mí — Sobre mí — Sobre mí — ">About me — About me — About me — About me — </textPath></text></svg><img class="cara" src="/v2/img/yo.webp" width="240" height="240" alt="" loading="lazy" /><span data-iman-in data-es="Sobre mí">About me</span></a></div>
+    <p class="pal" data-es="Estudio tecnología y negocios en TETR, llevo la logística y lo digital de Berri en India, y comparto en video lo que voy aprendiendo.">I study technology and business at TETR, run logistics and digital for Berri in India, and share what I learn on video.</p>
+    <div class="salto" data-par="-.1"><a class="bola sobre-b" href="#sobre" data-iman=".4"><svg class="sello" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="aro" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs><text><textPath href="#aro" textLength="496" data-es="Creador — Creador — Creador — Creador — ">Creator — Creator — Creator — Creator — </textPath></text></svg><img class="cara" src="/v2/img/yo.webp" width="240" height="240" alt="" loading="lazy" /><span data-iman-in data-es="Creador">Creator</span></a></div>
   </div>
 </section>
 
@@ -355,18 +367,6 @@ html:not(.js) .paradas{ display:none; }
           <li data-es="Construí la página, el sistema de pedidos, el ERP y las automatizaciones de WhatsApp e Instagram.">I built the website, the ordering system, the ERP and the WhatsApp and Instagram automations.</li>
           <li data-es="Produje 4 videos cortos con más de 30,000 vistas orgánicas.">I produced 4 short videos with 30,000+ organic views.</li>
         </ul><a class="pastilla" href="https://berri.co.in" target="_blank" rel="noopener">berri.co.in</a></div>
-      </div></div></div>
-    </li>
-    <li data-id="videos" style="--c:#d9d6cd; --t:var(--tinta); --img:url('/v2/img/obra-videos.webp')" data-mas="/assets/img/abre-clip-360.webp,/assets/img/abre-kavak-360.webp,/assets/img/abre-kidzania-360.webp,/assets/img/abre-theory11-360.webp,/assets/img/abre-trisol-360.webp">
-      <div class="obra-img"><img src="/v2/img/obra-videos.webp" alt="" loading="lazy" /></div>
-      <button type="button" class="fila"><h3 data-es="Videos de negocios">Business videos</h3><span data-es="Creador">Creator</span><span>2025</span></button>
-      <div class="det"><div><div class="det-in">
-        <p data-es="Un formato propio en español: cómo ganan dinero las empresas.">My own format in Spanish: how companies make money.</p>
-        <div><ul>
-          <li data-es="Video más visto: más de 850,000 vistas en Instagram y 400,000 en TikTok. Ni un peso en publicidad.">Top video: 850,000+ views on Instagram and 400,000+ on TikTok. Not one peso on ads.</li>
-          <li data-es="Miraba dónde se iba la gente y ajustaba el formato.">I watched where people dropped off, and changed the format.</li>
-          <li data-es="Un segundo canal, en inglés, sobre estudiar fuera de México.">A second channel, in English, about studying abroad.</li>
-        </ul><a class="pastilla" href="https://www.instagram.com/joaquin.alvarezm" target="_blank" rel="noopener">Instagram</a></div>
       </div></div></div>
     </li>
     <li data-id="acuna" style="--c:#1d4a33; --t:var(--papel); --img:url('/assets/img/acuna-grupo-1000.webp')" data-mas="/assets/img/acuna-letrero-500.webp,/assets/img/acuna-arboles-500.webp,/assets/img/acuna-fundadores-600.webp">
@@ -392,7 +392,7 @@ html:not(.js) .paradas{ display:none; }
       </div></div></div>
     </li>
   </ul>
-  <div class="mas"><a class="pastilla" href="#sobre" data-iman=".3" data-es="Quién está detrás">Who’s behind it</a></div>
+  <div class="mas"><a class="pastilla" href="#sobre" data-iman=".3" data-es="Ver mis videos">See my videos</a></div>
 </section>
 </div>
 
@@ -402,9 +402,19 @@ html:not(.js) .paradas{ display:none; }
   <div class="curva" data-borde="horizonte" data-fase="0" data-arriba="papel" data-abajo="tinta" style="--abajo:var(--tinta)"></div>
   <div class="sobre-in">
     <div class="sobre-t">
-      <h2 class="pal" data-es="Con honor, México.">With honor, Mexico.</h2>
-      <p data-es="Empezó con un parque sucio y nada de dinero. Después, un lugar en el Consejo Universitario.">It started with a dirty park and no money. Then a seat on the University Council.</p>
-      <p data-es="Salí a aprender: estudio tecnología y negocios en TETR. Ahora India; Shanghái es la siguiente parada. Un segundo canal, en inglés, lo documenta.">I left to learn: I study technology and business at TETR. India now; Shanghai is the next stop. A second channel, in English, documents it.</p>
+      <h2 class="pal" data-es="Creador digital.">Digital creator.</h2>
+      <p data-es="Hago videos cortos de negocios en español, y tengo un segundo canal en inglés sobre estudiar fuera.">I make short videos about business in Spanish, and run a second channel in English about studying abroad.</p>
+      <p data-es="El más visto: más de 850,000 vistas en Instagram y 400,000 en TikTok. Ni un peso en publicidad.">Top video: 850,000+ views on Instagram and 400,000+ on TikTok. Not one peso on ads.</p>
+      <ul class="cortos">
+        <li><a href="https://www.instagram.com/reel/DbmOgAZBFpU/" target="_blank" rel="noopener"><img src="/v2/img/video-trisol.webp" width="540" height="960" alt="" loading="lazy" draggable="false" /><b>Trisol</b><span data-es="+850,000 vistas">850,000+ views</span></a></li>
+        <li><a href="https://www.instagram.com/reel/Db4QEdaBbVR/" target="_blank" rel="noopener"><img src="/v2/img/video-kavak.webp" width="360" height="640" alt="" loading="lazy" draggable="false" /><b>Kavak</b><span data-es="+41,000 vistas">41,000+ views</span></a></li>
+        <li><a href="https://www.instagram.com/reel/Dbt86GPhYmL/" target="_blank" rel="noopener"><img src="/v2/img/video-kidzania.webp" width="360" height="640" alt="" loading="lazy" draggable="false" /><b>KidZania</b><span data-es="+15,000 vistas">15,000+ views</span></a></li>
+      </ul>
+      <div class="redes">
+        <a class="pastilla" href="https://www.instagram.com/joaquin.alvarezm" target="_blank" rel="noopener">Instagram</a>
+        <a class="pastilla" href="https://www.tiktok.com/@joaquinalvarez614" target="_blank" rel="noopener">TikTok</a>
+        <a class="pastilla" href="https://www.youtube.com/@joaquinalvarezmercado" target="_blank" rel="noopener">YouTube</a>
+      </div>
     </div>
     <div class="figura"><canvas class="g-mundo" aria-hidden="true"></canvas><picture><source media="(max-width:760px)" srcset="/v2/img/figura-400.webp" /><img src="/v2/img/figura.webp" width="615" height="1669" alt="" loading="lazy" draggable="false" /></picture><ol class="paradas"><li class="on"><b data-es="México">Mexico</b> · <span data-es="el inicio">the start</span></li><li><b>India</b> · <span data-es="ahora">now</span></li><li><b data-es="Shanghái">Shanghai</b> · <span data-es="sigue">next</span></li></ol></div>
   </div>

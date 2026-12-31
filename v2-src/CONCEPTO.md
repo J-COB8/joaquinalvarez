@@ -106,3 +106,11 @@ Se cerraron las últimas opciones: al picar un proyecto abre **hacia abajo** y l
 - **Rol que cambia:** con el mouse encima se ven las tres palabras a la vez, en su orden. La ventana (`.rol-c`) se abre de uno a tres renglones y la lista se mueve entera, así la palabra que se veía se desliza a su lugar y ninguna cruza a otra. Al salir vuelve a quedar solo esa y sigue el cambio. Si el mouse entra a medio cambio se parte de la posición real de cada palabra; la última, si iba saliendo, termina de salir y entra por abajo.
 - En pantallas bajas el bloque sube lo justo (`--sube`) para que la lista abierta no toque el nombre que corre.
 - Solo con mouse (`hover:hover` y puntero fino). En teléfono no cambia nada.
+
+## Novena ronda (2026-12-31): la pantalla azul es Creador
+
+- "Con honor, México" deja su lugar a **Creador digital**: qué videos hace, tres portadas que abren su reel (Trisol, Kavak, KidZania) y las redes. El mundo, la figura y las paradas siguen igual.
+- La lista de trabajo es **solo para negocios**: salió "Videos de negocios". Acuña y Consejo siguen hasta que Joaquín elija qué negocios entran.
+- El inicio dice la promesa: "Impulso mis negocios con IA, y te regalo cada herramienta que uso."
+- Portadas en `v2/img/video-*.webp` (cuadros de sus propios videos). Para cambiar un video: la portada, el enlace y las vistas en `.cortos`.
+- El arrastre del globo ignora los enlaces, para que se puedan picar.
