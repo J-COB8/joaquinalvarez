@@ -13,8 +13,7 @@
 <!-- VERSIÓN DIRECTA. Una sola página: inicio, trabajo, sobre mí, contacto.
      Tres colores, uno por escena. Código en /v2-src (npm run build genera /v2/app.js). -->
 <script>/* .calmo = teléfono: casi sin movimiento */
-document.documentElement.classList.add('js');if(matchMedia('(max-width:760px),(pointer:coarse) and (max-height:500px)').matches)document.documentElement.classList.add('calmo')
-const F=/[?&]foto=([12])/.exec(location.search);if(F)document.documentElement.classList.add('foto-'+F[1])</script>
+document.documentElement.classList.add('js');if(matchMedia('(max-width:760px),(pointer:coarse) and (max-height:500px)').matches)document.documentElement.classList.add('calmo')</script>
 <style>
 @font-face{ font-family:"Archivo"; src:url("/assets/fonts/archivo-latin.woff2") format("woff2"); font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
 :root{ color-scheme:only light; --mar:#ff9a52; --tinta:#1a33b0; --papel:#f5f4ee; --gris:#5667c1; --mar-rgb:255 154 82; --tinta-rgb:26 51 176; --papel-rgb:245 244 238; --linea:rgb(var(--tinta-rgb)/.2); --m:clamp(20px,4.4vw,64px); --e:cubic-bezier(.7,0,.2,1); }
@@ -101,13 +100,9 @@ ul{ list-style:none; padding:0; }
 /* 1. Inicio */
 .hero{ position:relative; height:100vh; height:100svh; min-height:540px; background:var(--mar); overflow:hidden; }
 .hero-in{ position:absolute; inset:0; will-change:transform; }
-.hero-foto{ position:absolute; bottom:0; left:50%; height:min(94%,62vw); aspect-ratio:1; transform:translateX(-52.7%); }
+.hero-foto{ position:absolute; bottom:0; left:50%; height:min(119%,95vw); aspect-ratio:864/888; transform:translateX(-64.8%); }
 .hero-foto img{ width:100%; height:100%; }
-/* PRUEBA: ?foto=1 y ?foto=2 enseñan las dos opciones de portada. Se quita al escoger. */
-.foto-1 .hero-foto{ aspect-ratio:864/888; height:min(119%,88vw); transform:translateX(-64.8%); }
-.foto-2 .hero-foto{ aspect-ratio:864/1010; height:min(101%,112vw); transform:translateX(-52.3%); }
-.foto-2 .rol{ top:29%; }
-@media (max-width:760px){ .foto-1 .hero-foto{ height:min(80%,165vw); bottom:17%; } .foto-2 .hero-foto{ height:min(74%,160vw); bottom:17%; } .foto-2 .rol{ top:auto; } }
+@media (max-width:1200px){ .hero-foto{ left:43%; height:min(119%,120vw); } }   /* ventana angosta: la foto se corre a la izquierda para no bajar ni tapar el texto */
 .js .hero-foto img{ transform:translateY(7%); transition:transform 1.3s var(--e); }
 .js.lista .hero-foto img{ transform:none; }
 .rol{ position:absolute; z-index:3; left:69%; top:35%; display:grid; grid-template-columns:auto 1fr; align-items:center; column-gap:clamp(12px,1.2vw,20px); font-size:clamp(19px,2.2vw,36px); line-height:1.3; }
@@ -264,7 +259,7 @@ html:not(.js) .paradas{ display:none; }
   /* la foto termina justo donde empieza la franja clara, así el corte de la camisa no se nota */
   .hero{ background:var(--papel); }
   .hero-in::before{ content:""; position:absolute; inset:0 0 17%; background:var(--mar); }
-  .hero-foto{ height:min(70%,150vw); bottom:17%; }
+  .hero-foto{ left:50%; height:min(80%,165vw); bottom:17%; }
   .marq{ bottom:18%; }
   .rol{ left:var(--m); right:var(--m); top:auto; bottom:clamp(20px,4.5vh,40px); grid-template-columns:1fr auto; grid-template-areas:"t g" "l g"; font-size:21px; }
   .rol-g{ display:contents; }
@@ -366,7 +361,7 @@ html:not(.js) .paradas{ display:none; }
 <section class="hero" id="inicio">
   <h1 class="oculto">Joaquín Álvarez Mercado</h1>
   <div class="hero-in">
-    <picture class="hero-foto"><source media="(max-width:760px)" srcset="/v2/img/hero-camisa-calida-760.webp" /><img src="/v2/img/hero-camisa-calida.webp" width="1024" height="1024" alt="Joaquín Álvarez Mercado" fetchpriority="high" /></picture><script>if(F){const p=document.querySelector('.hero-foto');p.querySelector('source').remove();p.querySelector('img').src='/v2/img/hero-foto'+F[1]+'.webp'}</script>
+    <picture class="hero-foto"><img src="/v2/img/hero-portada.webp" width="864" height="888" alt="Joaquín Álvarez Mercado" fetchpriority="high" /></picture>
     <div class="rol"><a class="rol-g" href="#ruta"><canvas class="g-mini" aria-hidden="true"></canvas><span class="rol-l" data-es="De México.&lt;br&gt; Estudio alrededor del mundo.">From Mexico.<br> Studying around the world.</span></a><p class="rol-t" data-es="Estudiante,&lt;br&gt;emprendedor y creador">Student,<br>Entrepreneur &amp; Creator</p><p class="rol-c" aria-hidden="true"><span data-es="Estudiante">Student</span><span data-es="Emprendedor">Entrepreneur</span><span data-es="Creador">Creator</span></p></div>
     <div class="marq" aria-hidden="true"><div class="marq-t"><span>Joaquín Álvarez Mercado —</span><span>Joaquín Álvarez Mercado —</span><span>Joaquín Álvarez Mercado —</span></div></div>
   </div>
