@@ -173,7 +173,7 @@ let pRuta = 0, gLon = VISTAS[0][0], gLat = VISTAS[0][1], nx = 0.5, tiraLon = 0, 
 let tam = [], figX = 0, lado = 0, altoG = 0, viaje = 70;                         // medidas de las etiquetas y del globo, tomadas en medir()
 const ver = [0, 0, 0];
 function vistaMundo(p) {
-  if (calmo) return { lon: 104, lat: 16, a: 1, b: 1 };            // quieto y con India y Shanghái a la vista
+  if (calmo) return { lon: 148, lat: 14, a: 1, b: 1 };            // quieto y con India y Shanghái a la vista
   const a = suave(entre((p - 0.06) / 0.58)), b = suave(entre((p - 0.72) / 0.28));
   const lon = VISTAS[0][0] + (VISTAS[1][0] - VISTAS[0][0]) * a + (VISTAS[2][0] - VISTAS[1][0]) * b;
   const lat = VISTAS[0][1] + (VISTAS[1][1] - VISTAS[0][1]) * a + 22 * Math.sin(Math.PI * a) + (VISTAS[2][1] - VISTAS[1][1]) * b;

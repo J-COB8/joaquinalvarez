@@ -230,8 +230,8 @@ html:not(.js) .mas,.t-menos,[aria-expanded="true"]>.t-ver{ display:none; }
 .cortos a:focus-visible{ outline:2px solid var(--mar); outline-offset:4px; }
 .redes{ display:flex; flex-wrap:wrap; gap:10px; margin-top:clamp(16px,2.8vh,28px); }
 .redes .pastilla{ padding:.8em 1.5em; font-size:15px; border-color:rgb(var(--papel-rgb)/.42); --relleno:var(--mar); --sobre:var(--tinta); }
-/* Sin foto encima por ahora: el mundo va solo, enorme, y se sale por la derecha */
-.figura{ position:relative; align-self:start; justify-self:center; left:11vw; width:min(100%,330px); height:0; will-change:transform; --d:clamp(760px,84vw,150vh); }
+/* Sin foto encima por ahora: el mundo va solo, con su tamaño de siempre */
+.figura{ position:relative; align-self:start; justify-self:center; width:min(100%,330px); height:0; will-change:transform; --d:clamp(430px,48vw,720px); }
 .g-mundo{ position:absolute; z-index:-1; left:50%; top:calc(41vh - var(--d)/2); width:var(--d); aspect-ratio:1; transform:translateX(-50%); pointer-events:none; }
 .paradas{ list-style:none; padding:0; margin:0; }
 .paradas li{ position:absolute; z-index:2; left:0; top:0; padding:.42em 1em; border:1px solid var(--mar); border-radius:99px; background:var(--tinta); font-size:clamp(12px,1vw,15px); line-height:1.3; white-space:nowrap; pointer-events:none; opacity:0; will-change:transform,opacity; transition:background-color .5s,color .5s; }
@@ -290,8 +290,8 @@ html:not(.js) .paradas{ display:none; }
   .sobre-pin{ --pin:100vh; }
   .sobre-t{ padding-bottom:40px; }
   .cortos{ --alto:auto; } .cortos li{ flex:1; width:auto; min-width:0; }
-  .figura{ left:0; width:50%; height:112vw; --d:150vw; }
-  .g-mundo{ top:-10vw; }
+  .figura{ width:50%; height:84vw; --d:96vw; }
+  .g-mundo{ top:-8vw; }
   .contacto-in{ padding:70px var(--m) 0; }
   .raya .salto{ right:4%; }
   .vias .pastilla{ width:100%; text-align:center; }
