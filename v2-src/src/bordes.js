@@ -8,6 +8,21 @@ import { PASO } from './tierra.js';
 const TAU = Math.PI * 2, RAD = Math.PI / 180;
 const entre = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
+// El horizonte es un planeta enorme: cada punto de tierra se parte en 3x3 para que no se vean gigantes
+let fina = null;
+function tierraFina() {
+  if (fina) return fina;
+  const P = puntosTierra(), v = [], d = PASO / 3 * RAD;
+  for (let i = 0; i < P.length; i += 3) {
+    const lat = Math.asin(P[i + 1]), lon = Math.atan2(P[i], P[i + 2]);
+    for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) {
+      const f = lat + a * d, l = lon + b * d / Math.cos(lat), c = Math.cos(f);
+      v.push(c * Math.sin(l), Math.sin(f), c * Math.cos(l));
+    }
+  }
+  return (fina = new Float32Array(v));
+}
+
 // franja: el <div class="curva">. fase: desfasa una franja de otra para que no se vean iguales.
 export function crearBorde(franja, fase = 0) {
   const lienzo = document.createElement('canvas');
@@ -45,11 +60,11 @@ export function crearBorde(franja, fase = 0) {
 
   function horizonte(p, y, arriba, abajo) {
     ctx.fillStyle = `rgb(${arriba})`; ctx.fillRect(0, 0, W, H);
-    const flecha = H * 0.6, Rg = (W * W / 4 + flecha * flecha) / (2 * flecha), cx = W / 2, cy = H * (0.05 + 0.3 * p) + Rg;
+    const Rg = Math.max(W * 2, 1500 * dpr), cx = W / 2, cy = H * (0.05 + 0.3 * p) + Rg;
     ctx.fillStyle = `rgb(${abajo})`; ctx.beginPath(); ctx.arc(cx, cy, Rg, 0, TAU); ctx.fill();
-    const P = puntosTierra(), lon = (y * 0.018 + 20 - fase * 95) * RAD, lat = -46 * RAD;
+    const P = tierraFina(), lon = (y * 0.018 + 20 - fase * 95) * RAD, lat = -46 * RAD;
     const cl = Math.cos(lon), sl = Math.sin(lon), cf = Math.cos(lat), sf = Math.sin(lat);
-    const r0 = Rg * PASO * RAD * 0.2, minY = 1 - (H + r0) / Rg, maxX = (W / 2 + r0) / Rg, cubos = [[], [], [], []];
+    const r0 = Rg * PASO / 3 * RAD * 0.2, minY = 1 - (H + r0) / Rg, maxX = (W / 2 + r0) / Rg, cubos = [[], [], [], []];
     for (let i = 0; i < P.length; i += 3) {
       const x = P[i], yy = P[i + 1], z = P[i + 2], gz = x * sl + z * cl, vy = yy * cf - gz * sf;
       if (vy < minY) continue;

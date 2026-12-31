@@ -13,7 +13,8 @@
 <!-- VERSIÓN DIRECTA. Una sola página: inicio, trabajo, sobre mí, contacto.
      Tres colores, uno por escena. Código en /v2-src (npm run build genera /v2/app.js). -->
 <script>/* .calmo = teléfono: casi sin movimiento */
-document.documentElement.classList.add('js');if(matchMedia('(max-width:760px),(pointer:coarse) and (max-height:500px)').matches)document.documentElement.classList.add('calmo')</script>
+document.documentElement.classList.add('js');if(matchMedia('(max-width:760px),(pointer:coarse) and (max-height:500px)').matches)document.documentElement.classList.add('calmo')
+const F=/[?&]foto=([12])/.exec(location.search);if(F)document.documentElement.classList.add('foto-'+F[1])</script>
 <style>
 @font-face{ font-family:"Archivo"; src:url("/assets/fonts/archivo-latin.woff2") format("woff2"); font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
 :root{ color-scheme:only light; --mar:#ff9a52; --tinta:#1a33b0; --papel:#f5f4ee; --gris:#5667c1; --mar-rgb:255 154 82; --tinta-rgb:26 51 176; --papel-rgb:245 244 238; --linea:rgb(var(--tinta-rgb)/.2); --m:clamp(20px,4.4vw,64px); --e:cubic-bezier(.7,0,.2,1); }
@@ -102,6 +103,11 @@ ul{ list-style:none; padding:0; }
 .hero-in{ position:absolute; inset:0; will-change:transform; }
 .hero-foto{ position:absolute; bottom:0; left:50%; height:min(94%,62vw); aspect-ratio:1; transform:translateX(-52.7%); }
 .hero-foto img{ width:100%; height:100%; }
+/* PRUEBA: ?foto=1 y ?foto=2 enseñan las dos opciones de portada. Se quita al escoger. */
+.foto-1 .hero-foto{ aspect-ratio:864/888; height:min(119%,88vw); transform:translateX(-64.8%); }
+.foto-2 .hero-foto{ aspect-ratio:864/1010; height:min(101%,112vw); transform:translateX(-52.3%); }
+.foto-2 .rol{ top:29%; }
+@media (max-width:760px){ .foto-1 .hero-foto{ height:min(80%,165vw); bottom:17%; } .foto-2 .hero-foto{ height:min(74%,160vw); bottom:17%; } .foto-2 .rol{ top:auto; } }
 .js .hero-foto img{ transform:translateY(7%); transition:transform 1.3s var(--e); }
 .js.lista .hero-foto img{ transform:none; }
 .rol{ position:absolute; z-index:3; left:69%; top:35%; display:grid; grid-template-columns:auto 1fr; align-items:center; column-gap:clamp(12px,1.2vw,20px); font-size:clamp(19px,2.2vw,36px); line-height:1.3; }
@@ -224,8 +230,9 @@ html:not(.js) .mas,.t-menos,[aria-expanded="true"]>.t-ver{ display:none; }
 .cortos a:focus-visible{ outline:2px solid var(--mar); outline-offset:4px; }
 .redes{ display:flex; flex-wrap:wrap; gap:10px; margin-top:clamp(16px,2.8vh,28px); }
 .redes .pastilla{ padding:.8em 1.5em; font-size:15px; border-color:rgb(var(--papel-rgb)/.42); --relleno:var(--mar); --sobre:var(--tinta); }
-.figura{ position:relative; align-self:end; justify-self:center; width:min(100%,330px); will-change:transform; }
-.g-mundo{ position:absolute; z-index:-1; left:50%; top:-7%; width:clamp(430px,48vw,720px); aspect-ratio:1; transform:translateX(-50%); pointer-events:none; }
+/* Sin foto encima por ahora: el mundo va solo, enorme, y se sale por la derecha */
+.figura{ position:relative; align-self:start; justify-self:center; left:11vw; width:min(100%,330px); height:0; will-change:transform; --d:clamp(760px,84vw,150vh); }
+.g-mundo{ position:absolute; z-index:-1; left:50%; top:calc(41vh - var(--d)/2); width:var(--d); aspect-ratio:1; transform:translateX(-50%); pointer-events:none; }
 .paradas{ list-style:none; padding:0; margin:0; }
 .paradas li{ position:absolute; z-index:2; left:0; top:0; padding:.42em 1em; border:1px solid var(--mar); border-radius:99px; background:var(--tinta); font-size:clamp(12px,1vw,15px); line-height:1.3; white-space:nowrap; pointer-events:none; opacity:0; will-change:transform,opacity; transition:background-color .5s,color .5s; }
 .paradas li b{ font-weight:440; color:var(--mar); transition:color .5s; }
@@ -234,7 +241,6 @@ html:not(.js) .mas,.t-menos,[aria-expanded="true"]>.t-ver{ display:none; }
 .paradas li:nth-child(3){ border-style:dashed; }
 html:not(.js) .paradas{ display:none; }
 .sobre.agarra{ cursor:grab; } .sobre.tirando{ cursor:grabbing; user-select:none; -webkit-user-select:none; }
-.figura img{ width:100%; height:auto; margin-bottom:-22%; }
 
 /* 5. Contacto */
 .contacto{ position:relative; background:var(--mar); overflow:hidden; }
@@ -282,12 +288,10 @@ html:not(.js) .paradas{ display:none; }
   .det-in>p,.det-in>div:not(.det-f){ grid-column:1; }
   .sobre-in{ grid-template-columns:1fr; padding:44px var(--m) 0; }
   .sobre-pin{ --pin:100vh; }
-  .pin .sobre-in{ padding-bottom:19vh; }   /* en teléfono la figura sube, para que el mundo se vea entero mientras gira */
   .sobre-t{ padding-bottom:40px; }
   .cortos{ --alto:auto; } .cortos li{ flex:1; width:auto; min-width:0; }
-  .figura{ width:50%; }
-  .g-mundo{ width:96vw; top:-5%; }
-  .figura img{ margin-bottom:-96%; }
+  .figura{ left:0; width:50%; height:112vw; --d:150vw; }
+  .g-mundo{ top:-10vw; }
   .contacto-in{ padding:70px var(--m) 0; }
   .raya .salto{ right:4%; }
   .vias .pastilla{ width:100%; text-align:center; }
@@ -362,7 +366,7 @@ html:not(.js) .paradas{ display:none; }
 <section class="hero" id="inicio">
   <h1 class="oculto">Joaquín Álvarez Mercado</h1>
   <div class="hero-in">
-    <picture class="hero-foto"><source media="(max-width:760px)" srcset="/v2/img/hero-camisa-calida-760.webp" /><img src="/v2/img/hero-camisa-calida.webp" width="1024" height="1024" alt="Joaquín Álvarez Mercado" fetchpriority="high" /></picture>
+    <picture class="hero-foto"><source media="(max-width:760px)" srcset="/v2/img/hero-camisa-calida-760.webp" /><img src="/v2/img/hero-camisa-calida.webp" width="1024" height="1024" alt="Joaquín Álvarez Mercado" fetchpriority="high" /></picture><script>if(F){const p=document.querySelector('.hero-foto');p.querySelector('source').remove();p.querySelector('img').src='/v2/img/hero-foto'+F[1]+'.webp'}</script>
     <div class="rol"><a class="rol-g" href="#ruta"><canvas class="g-mini" aria-hidden="true"></canvas><span class="rol-l" data-es="De México.&lt;br&gt; Estudio alrededor del mundo.">From Mexico.<br> Studying around the world.</span></a><p class="rol-t" data-es="Estudiante,&lt;br&gt;emprendedor y creador">Student,<br>Entrepreneur &amp; Creator</p><p class="rol-c" aria-hidden="true"><span data-es="Estudiante">Student</span><span data-es="Emprendedor">Entrepreneur</span><span data-es="Creador">Creator</span></p></div>
     <div class="marq" aria-hidden="true"><div class="marq-t"><span>Joaquín Álvarez Mercado —</span><span>Joaquín Álvarez Mercado —</span><span>Joaquín Álvarez Mercado —</span></div></div>
   </div>
@@ -461,7 +465,7 @@ html:not(.js) .paradas{ display:none; }
         <a class="pastilla" href="https://www.youtube.com/@joaquinalvarezmercado" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
-    <div class="figura"><canvas class="g-mundo" aria-hidden="true"></canvas><picture><source media="(max-width:760px)" srcset="/v2/img/figura-400.webp" /><img src="/v2/img/figura.webp" width="615" height="1669" alt="" loading="lazy" draggable="false" /></picture><ol class="paradas"><li class="on"><b data-es="México">Mexico</b> · <span data-es="el inicio">the start</span></li><li><b>India</b> · <span data-es="ahora">now</span></li><li><b data-es="Shanghái">Shanghai</b> · <span data-es="sigue">next</span></li></ol></div>
+    <div class="figura"><canvas class="g-mundo" aria-hidden="true"></canvas><ol class="paradas"><li class="on"><b data-es="México">Mexico</b> · <span data-es="el inicio">the start</span></li><li><b>India</b> · <span data-es="ahora">now</span></li><li><b data-es="Shanghái">Shanghai</b> · <span data-es="sigue">next</span></li></ol></div>
   </div>
   <div class="curva" data-borde="onda" data-fase="1" data-calada data-abajo="mar"></div>
 </section>
