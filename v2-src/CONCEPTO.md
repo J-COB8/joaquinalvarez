@@ -117,7 +117,7 @@ Se cerraron las últimas opciones: al picar un proyecto abre **hacia abajo** y l
 
 ## Décima ronda (2026-12-31): solo Berri al frente
 
-- Trabajo enseña **solo Berri**. El botón "Ver todos los proyectos" abre el resto (`.resto`): En desarrollo, Paratu, PitchVoice, FounderLytics, Acuña Sin Huella y Consejo Universitario.
-- **En desarrollo** no dice nombres ni giros, a propósito: Joaquín no quiere que se sepa de qué van hasta tener ventaja en el mercado. No agregar pistas ahí.
+- Trabajo enseña **solo Berri**. El botón "Ver todos los proyectos" abre el resto (`.resto`): En desarrollo, Paratu, Acuña Sin Huella y Consejo Universitario.
+- **En desarrollo** no dice nombres ni giros, a propósito.
 - Pasar un proyecto al frente = quitarle la clase `resto` y subirlo en la lista.
 - El botón vive en un script corto en `v2/index.html`, antes de `app.js`, para que un enlace directo (`#/acuna`) abra la lista completa.
