@@ -7,17 +7,19 @@
 <meta name="robots" content="noindex, nofollow" />
 <meta name="description" content="Joaquín Álvarez Mercado. Student, entrepreneur and creator, from Mexico, studying around the world." />
 <meta name="theme-color" content="#ff9a52" />
+<meta name="color-scheme" content="only light" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 <!-- VERSIÓN DIRECTA. Una sola página: inicio, trabajo, sobre mí, contacto.
      Tres colores, uno por escena. Código en /v2-src (npm run build genera /v2/app.js). -->
-<script>document.documentElement.classList.add('js')</script>
+<script>/* .calmo = teléfono: casi sin movimiento */
+document.documentElement.classList.add('js');if(matchMedia('(max-width:760px),(pointer:coarse) and (max-height:500px)').matches)document.documentElement.classList.add('calmo')</script>
 <style>
 @font-face{ font-family:"Archivo"; src:url("/assets/fonts/archivo-latin.woff2") format("woff2"); font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
-:root{ --mar:#ff9a52; --tinta:#1a33b0; --papel:#f5f4ee; --gris:#5667c1; --mar-rgb:255 154 82; --tinta-rgb:26 51 176; --papel-rgb:245 244 238; --linea:rgb(var(--tinta-rgb)/.2); --m:clamp(20px,4.4vw,64px); --e:cubic-bezier(.7,0,.2,1); }
+:root{ color-scheme:only light; --mar:#ff9a52; --tinta:#1a33b0; --papel:#f5f4ee; --gris:#5667c1; --mar-rgb:255 154 82; --tinta-rgb:26 51 176; --papel-rgb:245 244 238; --linea:rgb(var(--tinta-rgb)/.2); --m:clamp(20px,4.4vw,64px); --e:cubic-bezier(.7,0,.2,1); }
 *{ box-sizing:border-box; margin:0; }
 html{ -webkit-text-size-adjust:100%; }
-body{ font:440 clamp(16px,1.3vw,20px)/1.5 "Archivo",system-ui,sans-serif; color:var(--tinta); background:var(--tinta); overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+body{ font:440 clamp(16px,1.3vw,20px)/1.5 "Archivo",system-ui,sans-serif; color:var(--tinta); background:var(--mar); overflow-x:hidden; -webkit-font-smoothing:antialiased; }
 img{ display:block; max-width:100%; }
 a{ color:inherit; }
 button{ font:inherit; color:inherit; }
@@ -198,7 +200,7 @@ html:not(.js) .mas,.t-menos,[aria-expanded="true"]>.t-ver{ display:none; }
 /* 4. Creador (la pantalla azul; antes "Con honor, México") */
 /* Se queda quieta con la pantalla toda azul mientras el scroll gira el mundo; al terminar la ruta, la página sigue bajando.
    --azul (lo pone el script) es el alto de la sección sin la ola de abajo: se detiene justo antes de que asome el naranja. */
-.sobre-pin{ position:relative; }
+.sobre-pin{ position:relative; background:var(--tinta); }
 .ancla{ position:absolute; top:26vh; }
 .pin .sobre-pin::after{ content:""; display:block; height:var(--pin,120vh); }   /* el tramo en que se queda quieta (va dentro de la caja: lo pegajoso no entra al relleno) */
 .pin .sobre{ position:sticky; top:calc(100vh - var(--azul,126vh)); }
@@ -253,7 +255,10 @@ html:not(.js) .paradas{ display:none; }
   .arriba nav{ display:none; }
   .abre-menu{ display:inline-block !important; padding-left:16px !important; }
   .abre-menu::before{ content:""; position:absolute; left:0; top:50%; width:5px; height:5px; margin-top:-2.5px; border-radius:50%; background:currentColor; }
-  .hero-foto{ height:60%; bottom:17%; }
+  /* la foto termina justo donde empieza la franja clara, así el corte de la camisa no se nota */
+  .hero{ background:var(--papel); }
+  .hero-in::before{ content:""; position:absolute; inset:0 0 17%; background:var(--mar); }
+  .hero-foto{ height:min(70%,150vw); bottom:17%; }
   .marq{ bottom:18%; }
   .rol{ left:var(--m); right:var(--m); top:auto; bottom:clamp(20px,4.5vh,40px); grid-template-columns:1fr auto; grid-template-areas:"t g" "l g"; font-size:21px; }
   .rol-g{ display:contents; }
@@ -296,7 +301,18 @@ html:not(.js) .paradas{ display:none; }
 .vuela>*{ animation:asoma .5s .1s both; }
 @keyframes asoma{ from{ opacity:0; } }
 
+/* 7. Teléfono: solo se mueven el nombre y la palabra del inicio; lo demás está en su lugar desde que carga */
+.calmo .pre{ display:none; }
+.calmo .marq-t{ animation:corre 36s linear infinite; }
+@keyframes corre{ to{ transform:translate3d(-33.3333%,0,0); } }
+.calmo .pal .w span,.calmo .hero-foto img{ transform:none; transition:none; }
+.calmo .sello,.calmo .obras.todas>.resto{ animation:none; }
+.calmo .det,.calmo .menu,.calmo .menu::before,.calmo .menu nav a{ transition-duration:.35s; }
+.calmo .det>div{ transition-delay:.35s; } .calmo .abierta .det>div{ transition-delay:0s; }
+.calmo .menu nav a{ transform:none; }
+
 @media (prefers-reduced-motion:reduce){
+  .marq-t{ animation:none !important; }
   .pre{ display:none !important; }
   .sello,.obra-img::after,.vuela>*,.obras.todas>.resto{ animation:none !important; }
   *,*::before,*::after{ transition-duration:.01s !important; }

@@ -5,7 +5,10 @@ import { crearBorde } from './bordes.js';
 
 const d = document, R = d.documentElement;
 const $ = (s, r = d) => r.querySelector(s), $$ = (s, r = d) => [...r.querySelectorAll(s)];
-const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sinMov = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// En teléfono (clase .calmo, la pone el <head>) la página se mueve lo mínimo: solo el nombre que corre y la palabra que cambia
+const calmo = R.classList.contains('calmo'), tel = matchMedia('(max-width:760px)').matches;
+const quieto = sinMov || calmo;
 const fino = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const q = new URLSearchParams(location.search);
 const entre = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -51,7 +54,7 @@ $$('[data-l]').forEach(b => b.addEventListener('click', () => poner(b.dataset.l,
 
 /* ---------- Scroll suave ---------- */
 const lenis = quieto ? null : new Lenis({ lerp: 0.11 });
-const ir = el => lenis ? lenis.scrollTo(el, { duration: 1.3 }) : el.scrollIntoView();
+const ir = el => lenis ? lenis.scrollTo(el, { duration: 1.3 }) : el.scrollIntoView({ behavior: sinMov ? 'auto' : 'smooth' });
 
 /* ---------- Menú lateral ---------- */
 const menu = $('#menu'), ham = $('.ham'), abreMenu = $('.abre-menu');
@@ -120,7 +123,7 @@ function alterna(i, vuelo = true) {
   }
   // Si el panel no va a caber en pantalla, la página lo acompaña
   const arriba = a.top - quita, abajo = arriba + alto + $('.det-in', li).offsetHeight, vh = innerHeight;
-  if (vuelo && (abajo > vh - 16 || arriba < 70)) { const y = Math.max(0, scrollY + arriba - vh * 0.1); lenis ? lenis.scrollTo(y, { duration: 1 }) : scrollTo(0, y); }
+  if (vuelo && (!calmo && abajo > vh - 16 || arriba < 70)) { const y = Math.max(0, scrollY + arriba - vh * 0.1); lenis ? lenis.scrollTo(y, { duration: 1 }) : scrollTo(0, y); }
 }
 
 const obraDeHash = () => obras.findIndex(li => '#/' + li.dataset.id === location.hash);
@@ -165,11 +168,12 @@ if (!quieto) R.classList.add('pin');
 const mini = lienzoMini && crearGlobo(lienzoMini, { radio: 0.76, lugares: LUGARES.slice(0, 2), escala: 0.62 });
 const mundo = lienzoMundo && crearGlobo(lienzoMundo, { radio: 0.78, lugares: LUGARES });
 // El chico gira despacio sobre el color del inicio: de México a India, e India late
-const pintaMini = t => mini.dibuja({ lon: quieto ? 62 : (40 + t * 0.009) % 360, lat: 18, tramos: [1], actual: 1, atras: 0.3, t, tinta: COL.tinta, acento: COL.papel, fondo: COL.mar });
+const pintaMini = t => mini.dibuja({ lon: quieto ? 62 : (40 + t * 0.009) % 360, lat: 18, tramos: [1], actual: 1, atras: 0.3, t, tinta: COL.tinta, acento: tel ? COL.mar : COL.papel, fondo: tel ? COL.papel : COL.mar });
 let pRuta = 0, gLon = VISTAS[0][0], gLat = VISTAS[0][1], nx = 0.5, tiraLon = 0, tiraLat = 0, tirando = false;
 let tam = [], figX = 0, lado = 0, altoG = 0, viaje = 70;                         // medidas de las etiquetas y del globo, tomadas en medir()
 const ver = [0, 0, 0];
 function vistaMundo(p) {
+  if (calmo) return { lon: 118, lat: 12, a: 1, b: 1 };            // quieto y con India y Shanghái a la vista
   const a = suave(entre((p - 0.06) / 0.58)), b = suave(entre((p - 0.72) / 0.28));
   const lon = VISTAS[0][0] + (VISTAS[1][0] - VISTAS[0][0]) * a + (VISTAS[2][0] - VISTAS[1][0]) * b;
   const lat = VISTAS[0][1] + (VISTAS[1][1] - VISTAS[0][1]) * a + 22 * Math.sin(Math.PI * a) + (VISTAS[2][1] - VISTAS[1][1]) * b;
@@ -222,7 +226,7 @@ const curvas = $$('.curva').map(c => ({ c, b: crearBorde(c, +c.dataset.fase || 0
 function pintaBordes(y, vh) {
   for (const q of curvas) {
     const r = q.c.getBoundingClientRect();
-    if (r.bottom < -50 || r.top > vh + 50) continue;
+    if (!quieto && (r.bottom < -50 || r.top > vh + 50)) continue;   // sin movimiento se dibujan todos de una vez
     // La del inicio no se ve con la página quieta arriba: la ola se levanta al empezar a bajar y se calma al subir.
     // Las demás entran con toda su forma por abajo de la pantalla y se calman hasta llegar arriba.
     const p = q.sube ? (quieto ? 0 : suave(entre(y / (vh * 0.18))) * entre(r.bottom / vh)) : quieto ? 0.6 : entre(r.top / (vh * 0.96));
@@ -245,9 +249,11 @@ function medir() {
     tam = paradas.map(li => [li.offsetWidth, li.offsetHeight]);
     figX = figura.getBoundingClientRect().left; lado = (figura.clientWidth - lienzoMundo.clientWidth) / 2; altoG = lienzoMundo.offsetTop;
   }
-  if (quieto) { if (mini) pintaMini(0); if (mundo) pintaMundo(1, 0, true); pintaBordes(scrollY, innerHeight); }
+  if (quieto) { if (mini) pintaMini(0); if (mundo) pintaMundo(1, 0, true); pintaBordes(0, innerHeight); }
 }
-addEventListener('resize', medir);
+// En teléfono la barra del navegador aparece y se esconde al bajar: eso no es un cambio de tamaño
+let anchoV = innerWidth;
+addEventListener('resize', () => { if (calmo && innerWidth === anchoV) return; anchoV = innerWidth; medir(); });
 d.fonts?.ready.then(medir);
 addEventListener('load', medir);
 
@@ -336,7 +342,7 @@ const giraRol = () => {
   entra.style.transition = 'none'; entra.classList.remove('va'); void entra.offsetWidth; entra.style.transition = ''; entra.classList.add('on');
   giroRol = performance.now();
 };
-const andaRol = () => { clearInterval(relojRol); if (!quieto && palabrasRol.length) relojRol = setInterval(giraRol, 1900); };
+const andaRol = () => { clearInterval(relojRol); if (!sinMov && palabrasRol.length) relojRol = setInterval(giraRol, 1900); };
 andaRol();
 
 // Con el mouse encima se ven las tres a la vez: la ventana se abre y la lista baja entera hasta su orden
