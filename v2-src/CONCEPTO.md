@@ -121,4 +121,4 @@ Se cerraron las últimas opciones: al picar un proyecto abre **hacia abajo** y l
 - **En desarrollo** no dice nombres ni giros, a propósito.
 - Pasar un proyecto al frente = quitarle la clase `resto` y subirlo en la lista.
 - El botón vive en un script corto en `v2/index.html`, antes de `app.js`, para que un enlace directo (`#/acuna`) abra la lista completa.
-- Portada: foto de camisa azul (`v2/img/hero-camisa.webp` y `-760`), cuadrada, centrada en la cara y con tope de 62vw para no tocar el texto de la derecha. La anterior sigue en `v2/img/hero.webp` y `hero-760.webp`; para volver: esas rutas (1400×1171), `height:83%`, `aspect-ratio:2265/1894` y `translateX(-55.9%)`.
+- Portada: foto de camisa azul (`v2/img/hero-camisa-calida.webp` y `-760`), cuadrada, centrada en la cara y con tope de 62vw para no tocar el texto de la derecha. La anterior sigue en `v2/img/hero.webp` y `hero-760.webp`; para volver: esas rutas (1400×1171), `height:83%`, `aspect-ratio:2265/1894` y `translateX(-55.9%)`.
