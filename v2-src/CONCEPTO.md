@@ -121,7 +121,8 @@ Se cerraron las últimas opciones: al picar un proyecto abre **hacia abajo** y l
 - **En desarrollo** no dice nombres ni giros, a propósito.
 - Pasar un proyecto al frente = quitarle la clase `resto` y subirlo en la lista.
 - El botón vive en un script corto en `v2/index.html`, antes de `app.js`, para que un enlace directo (`#/acuna`) abra la lista completa.
-- Portada: foto de camisa azul (`v2/img/hero-camisa-calida.webp` y `-760`), cuadrada, centrada en la cara y con tope de 62vw para no tocar el texto de la derecha. La anterior sigue en `v2/img/hero.webp` y `hero-760.webp`; para volver: esas rutas (1400×1171), `height:83%`, `aspect-ratio:2265/1894` y `translateX(-55.9%)`.
+- Portada: foto de cerca con camisa azul (`v2/img/hero-portada.webp`, 864×888, cortada donde empieza el hombro para que no se vea el borde de la foto). Centrada en la cara; en ventanas de menos de 1200px se corre a la izquierda para que la cabeza quede arriba sin tocar el texto. En el historial de git están las anteriores.
+- Creador: el mundo de los países va solo, sin foto encima, hasta tener la nueva (`v2/img/figura*.webp` es la anterior). La orilla azul de la entrada es un planeta de radio `max(2×ancho, 1500px)` (`bordes.js`).
 
 ## Teléfono (2026-12-31): versión tranquila
 
