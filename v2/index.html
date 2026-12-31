@@ -176,6 +176,13 @@ html:not(.js) .det{ grid-template-rows:1fr; } html:not(.js) .det>div{ visibility
 .det-img p{ font-size:clamp(24px,2.8vw,44px); line-height:1.1; padding:10%; color:var(--mar); letter-spacing:-.02em; }
 .obra-img{ display:none; }
 .mas{ display:flex; justify-content:center; padding-top:clamp(44px,9vh,90px); }
+.mas .pastilla{ cursor:pointer; }
+/* Al frente va solo Berri; lo demás (.resto) aparece con "Ver todos los proyectos". Sin JS se ve todo. */
+.js .obras:not(.todas)>.resto{ display:none; }
+.obras.todas>.resto{ animation:sale-fila .7s var(--e) backwards; animation-delay:calc(var(--n,0)*60ms); }
+@keyframes sale-fila{ from{ opacity:0; transform:translateY(34px); } }
+html:not(.js) .mas,.t-menos,[aria-expanded="true"]>.t-ver{ display:none; }
+[aria-expanded="true"]>.t-menos{ display:inline; }
 .pastilla{ display:inline-block; padding:1.25em 2.3em; border:1px solid var(--linea); border-radius:99px; text-decoration:none; background:none; position:relative; overflow:hidden; isolation:isolate; transition:color .4s,border-color .4s; }
 .pastilla::before{ background:var(--relleno,var(--tinta)); }
 .pastilla.entra,.pastilla:focus-visible{ color:var(--sobre,var(--papel)); border-color:transparent; }
@@ -291,7 +298,7 @@ html:not(.js) .paradas{ display:none; }
 
 @media (prefers-reduced-motion:reduce){
   .pre{ display:none !important; }
-  .sello,.obra-img::after,.vuela>*{ animation:none !important; }
+  .sello,.obra-img::after,.vuela>*,.obras.todas>.resto{ animation:none !important; }
   *,*::before,*::after{ transition-duration:.01s !important; }
   .js .pal .w span,.js .hero-foto img{ transform:none; }
 }
@@ -369,7 +376,49 @@ html:not(.js) .paradas{ display:none; }
         </ul><a class="pastilla" href="https://berri.co.in" target="_blank" rel="noopener">berri.co.in</a></div>
       </div></div></div>
     </li>
-    <li data-id="acuna" style="--c:#1d4a33; --t:var(--papel); --img:url('/assets/img/acuna-grupo-1000.webp')" data-mas="/assets/img/acuna-letrero-500.webp,/assets/img/acuna-arboles-500.webp,/assets/img/acuna-fundadores-600.webp">
+    <li data-id="pronto" class="resto" style="--c:#15151b; --t:var(--papel)">
+      <div class="obra-img"><p data-es="Shhh.">Shhh.</p></div>
+      <button type="button" class="fila"><h3 data-es="En desarrollo">In the works</h3><span data-es="Negocios nuevos">New businesses</span><span data-es="Ahora">Now</span></button>
+      <div class="det"><div><div class="det-in">
+        <p data-es="Hay más de uno, y todavía no puedo contarte de qué van.">There’s more than one, and I can’t say what they are yet.</p>
+        <div><ul>
+          <li data-es="Aparecen aquí cuando estén listos.">They’ll show up here when they’re ready.</li>
+        </ul></div>
+      </div></div></div>
+    </li>
+    <li data-id="paratu" class="resto" style="--c:#ff2d2d; --t:var(--papel); --img:url('/v2/img/obra-paratu.webp')">
+      <div class="obra-img"><img src="/v2/img/obra-paratu.webp" alt="" loading="lazy" /></div>
+      <button type="button" class="fila"><h3>Paratu</h3><span data-es="Diseño y desarrollo">Design &amp; Development</span><span>2025</span></button>
+      <div class="det"><div><div class="det-in">
+        <p data-es="Mi app para iPhone: pendientes, notas y dinero en un solo lugar.">My iPhone app: to-dos, notes and money in one place.</p>
+        <div><ul>
+          <li data-es="La diseñé, la programé y la publiqué en la App Store.">I designed it, built it and shipped it to the App Store.</li>
+          <li data-es="Más de 120 versiones hasta hoy. La uso todos los días.">120+ builds so far. I use it every day.</li>
+        </ul><a class="pastilla" href="https://apps.apple.com/us/app/paratu/id6748326474" target="_blank" rel="noopener">App Store</a></div>
+      </div></div></div>
+    </li>
+    <li data-id="pitchvoice" class="resto" style="--c:#2b1d4f; --t:var(--papel)">
+      <div class="obra-img"><p data-es="Tu voz, bajo presión.">Your voice, under pressure.</p></div>
+      <button type="button" class="fila"><h3>PitchVoice</h3><span data-es="Desarrollo">Development</span><span>2026</span></button>
+      <div class="det"><div><div class="det-in">
+        <p data-es="Una IA de voz para practicar las conversaciones que dan nervios, como una entrevista.">A voice AI for practicing the conversations that make you nervous, like an interview.</p>
+        <div><ul>
+          <li data-es="Te contesta en vivo y al final te dice cómo sonaste.">It talks back live, and tells you how you sounded at the end.</li>
+          <li data-es="Hecha en 48 horas en el hackathon de TETR. Fui el único que programó, en un equipo de cuatro.">Built in 48 hours at TETR’s hackathon. I was the only developer on a team of four.</li>
+        </ul></div>
+      </div></div></div>
+    </li>
+    <li data-id="founderlytics" class="resto" style="--c:#0f3d4c; --t:var(--papel)">
+      <div class="obra-img"><p data-es="Hecho en 48 horas.">Built in 48 hours.</p></div>
+      <button type="button" class="fila"><h3>FounderLytics</h3><span data-es="Producto con IA">AI product</span><span>2026</span></button>
+      <div class="det"><div><div class="det-in">
+        <p data-es="Un copiloto financiero con IA, hecho para emprendedores.">An AI financial co-pilot, made for founders.</p>
+        <div><ul>
+          <li data-es="47 personas lo probaron y le dieron 4.6 de 5.">47 beta users, who rated it 4.6 out of 5.</li>
+        </ul></div>
+      </div></div></div>
+    </li>
+    <li data-id="acuna" class="resto" style="--c:#1d4a33; --t:var(--papel); --img:url('/assets/img/acuna-grupo-1000.webp')" data-mas="/assets/img/acuna-letrero-500.webp,/assets/img/acuna-arboles-500.webp,/assets/img/acuna-fundadores-600.webp">
       <div class="obra-img"><img src="/assets/img/acuna-grupo-1000.webp" alt="" loading="lazy" /></div>
       <button type="button" class="fila"><h3>Acuña Sin Huella</h3><span data-es="Cofundador">Co-founder</span><span>2025</span></button>
       <div class="det"><div><div class="det-in">
@@ -381,7 +430,7 @@ html:not(.js) .paradas{ display:none; }
         </ul></div>
       </div></div></div>
     </li>
-    <li data-id="consejo" style="--c:var(--tinta); --t:var(--papel)">
+    <li data-id="consejo" class="resto" style="--c:var(--tinta); --t:var(--papel)">
       <div class="obra-img"><p data-es="Con honor, México.">With honor, Mexico.</p></div>
       <button type="button" class="fila"><h3 data-es="Consejo Universitario">University Council</h3><span data-es="Representante estudiantil">Student representative</span><span>2024</span></button>
       <div class="det"><div><div class="det-in">
@@ -392,7 +441,7 @@ html:not(.js) .paradas{ display:none; }
       </div></div></div>
     </li>
   </ul>
-  <div class="mas"><a class="pastilla" href="#sobre" data-iman=".3" data-es="Ver mis videos">See my videos</a></div>
+  <div class="mas"><button type="button" class="pastilla" id="todos" aria-expanded="false" data-iman=".3"><span class="t-ver" data-es="Ver todos los proyectos">See all projects</span><span class="t-menos" data-es="Ver menos">See less</span></button></div>
 </section>
 </div>
 
@@ -443,6 +492,21 @@ html:not(.js) .paradas{ display:none; }
 
 <div class="vuela" aria-hidden="true"></div>
 
+<script>
+/* "Ver todos los proyectos": va antes de app.js para que un enlace directo (#/acuna) encuentre su fila a la vista */
+(() => {
+  const lista = document.querySelector('.obras'), boton = document.getElementById('todos'), resto = [...lista.querySelectorAll('.resto')];
+  resto.forEach((li, i) => li.style.setProperty('--n', i));
+  const pon = ver => { lista.classList.toggle('todas', ver); boton.setAttribute('aria-expanded', ver); dispatchEvent(new Event('resize')); };   // con el resize, app.js vuelve a medir las filas
+  if (resto.some(li => '#/' + li.dataset.id === location.hash)) pon(true);
+  boton.addEventListener('click', () => {
+    const ver = !lista.classList.contains('todas');
+    if (!ver) lista.querySelector('.resto.abierta .fila')?.click();
+    pon(ver);
+    if (!ver) { const y = Math.max(0, scrollY + lista.getBoundingClientRect().top - innerHeight * .3), l = window.__v2?.lenis; l ? l.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y); }
+  });
+})();
+</script>
 <script type="module" src="/v2/app.js"></script>
 </body>
 </html>

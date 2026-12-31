@@ -114,3 +114,10 @@ Se cerraron las últimas opciones: al picar un proyecto abre **hacia abajo** y l
 - El inicio dice la promesa: "Impulso mis negocios con IA, y te regalo cada herramienta que uso."
 - Portadas en `v2/img/video-*.webp` (cuadros de sus propios videos). Para cambiar un video: la portada, el enlace y las vistas en `.cortos`.
 - El arrastre del globo ignora los enlaces, para que se puedan picar.
+
+## Décima ronda (2026-12-31): solo Berri al frente
+
+- Trabajo enseña **solo Berri**. El botón "Ver todos los proyectos" abre el resto (`.resto`): En desarrollo, Paratu, PitchVoice, FounderLytics, Acuña Sin Huella y Consejo Universitario.
+- **En desarrollo** no dice nombres ni giros, a propósito: Joaquín no quiere que se sepa de qué van hasta tener ventaja en el mercado. No agregar pistas ahí.
+- Pasar un proyecto al frente = quitarle la clase `resto` y subirlo en la lista.
+- El botón vive en un script corto en `v2/index.html`, antes de `app.js`, para que un enlace directo (`#/acuna`) abra la lista completa.
