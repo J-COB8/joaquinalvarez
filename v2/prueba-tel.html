@@ -1,3 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>prueba</title>
-<style>body{margin:0;display:flex;gap:10px;background:#888}iframe{width:390px;height:760px;border:0;flex:none}</style>
-<body><script>const q=new URLSearchParams(location.search),w=q.get('w')||390;(q.get('h')||'inicio,trabajo,sobre,contacto').split(',').forEach(h=>{const f=document.createElement('iframe');f.style.width=w+'px';f.src='/v2?l='+(q.get('l')||'es')+'&k='+Math.random();document.body.append(f);f.onload=()=>setTimeout(()=>{const W=f.contentWindow,[id,y]=h.split('+'),e=W.document.getElementById(id);W.scrollTo(0,e.getBoundingClientRect().top+W.scrollY+(+y||0))},900)})</script>
