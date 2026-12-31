@@ -159,7 +159,7 @@ for (const n of ['mar', 'tinta', 'papel']) COL[n] = getComputedStyle(R).getPrope
 
 /* ---------- Globo: el chico del inicio y la ruta de "Sobre mí" ---------- */
 const LUGARES = [[-100.9, 29.3], [78.5, 21], [121.5, 31.2]];        // México, India, Shanghái
-const VISTAS = [[-65, 15], [114, 8], [157.5, 17]];                  // hacia dónde ve el globo en cada parada (el lugar queda a la izquierda de la figura)
+const VISTAS = [[-88, 15], [92, 8], [136, 17]];                     // hacia dónde ve el globo en cada parada (el lugar queda cerca del centro, para que su etiqueta no toque los videos)
 const lienzoMini = $('.g-mini'), lienzoMundo = $('.g-mundo'), paradas = $$('.paradas li'), figura = $('.figura'), sobre = $('.sobre');
 // "Con honor, México" se queda quieta con la pantalla toda azul mientras el scroll gira el mundo (ver .pin en el CSS)
 const pin = $('.sobre-pin'), olaFin = $('.curva[data-calada]');
@@ -173,7 +173,7 @@ let pRuta = 0, gLon = VISTAS[0][0], gLat = VISTAS[0][1], nx = 0.5, tiraLon = 0, 
 let tam = [], figX = 0, lado = 0, altoG = 0, viaje = 70;                         // medidas de las etiquetas y del globo, tomadas en medir()
 const ver = [0, 0, 0];
 function vistaMundo(p) {
-  if (calmo) return { lon: 148, lat: 14, a: 1, b: 1 };            // quieto y con India y Shanghái a la vista
+  if (calmo) return { lon: 130, lat: 14, a: 1, b: 1 };            // quieto y con India y Shanghái a la vista
   const a = suave(entre((p - 0.06) / 0.58)), b = suave(entre((p - 0.72) / 0.28));
   const lon = VISTAS[0][0] + (VISTAS[1][0] - VISTAS[0][0]) * a + (VISTAS[2][0] - VISTAS[1][0]) * b;
   const lat = VISTAS[0][1] + (VISTAS[1][1] - VISTAS[0][1]) * a + 22 * Math.sin(Math.PI * a) + (VISTAS[2][1] - VISTAS[1][1]) * b;
