@@ -98,7 +98,7 @@ ul{ list-style:none; padding:0; }
 /* 1. Inicio */
 .hero{ position:relative; height:100vh; height:100svh; min-height:540px; background:var(--mar); overflow:hidden; }
 .hero-in{ position:absolute; inset:0; will-change:transform; }
-.hero-foto{ position:absolute; bottom:0; left:50%; height:94%; aspect-ratio:1; transform:translateX(-52.7%); }
+.hero-foto{ position:absolute; bottom:0; left:50%; height:min(94%,62vw); aspect-ratio:1; transform:translateX(-52.7%); }
 .hero-foto img{ width:100%; height:100%; }
 .js .hero-foto img{ transform:translateY(7%); transition:transform 1.3s var(--e); }
 .js.lista .hero-foto img{ transform:none; }
